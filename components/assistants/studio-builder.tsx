@@ -17,7 +17,7 @@ function Preview({model,talking}:{model:Group;talking:boolean}){
  return <primitive object={model} position={[0,-.85,0]}/>;
 }
 class PreviewBoundary extends React.Component<{children:React.ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<p role="alert">No se pudo iniciar la previsualización 3D. Prueba un navegador con WebGL.</p>:this.props.children;}}
-export default function StudioBuilder({onExport,scope}:{onExport:(file:File,credits:Credits)=>void;scope:string}){
+export default function StudioBuilder({onExport,scope}:{onExport:(file:File,credits:Credits)=>Promise<void>;scope:string}){
  const [recipe,setRecipe]=useState(()=>initialStudioRecipe()),[model,setModel]=useState<Group|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[name,setName]=useState('Mi avatar'),[talking,setTalking]=useState(false),[portrait,setPortrait]=useState(false);
  const cache=useRef(new Map<string,GLTF>()),current=useRef<Group|null>(null),mounted=useRef(true),generation=useRef(0);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;generation.current++;if(current.current)disposeStudioAvatar(current.current);cache.current.forEach(value=>disposeStudioAvatar(value.scene));cache.current.clear();};},[]);
@@ -38,7 +38,7 @@ export default function StudioBuilder({onExport,scope}:{onExport:(file:File,cred
  const credits=studioCredits(recipe);
  const save=async()=>{
   if(!current.current||busy)return;setBusy(true);setError('');const turn=++generation.current;
-  try{const exported=composeStudioAvatar(cache.current,recipe);let bytes;try{bytes=await new GLTFExporter().parseAsync(exported,{binary:true,onlyVisible:true});}finally{disposeStudioAvatar(exported);}if(!(bytes instanceof ArrayBuffer))throw Error('Exportación no válida.');const compact=compactAvatar(new Uint8Array(bytes));if(compact.byteLength>10*1024*1024)throw Error('El avatar supera los 10 MiB.');if(mounted.current&&generation.current===turn)onExport(new File([new Uint8Array(compact)],name.trim().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,80)+'.glb',{type:'model/gltf-binary'}),credits);
+  try{const exported=composeStudioAvatar(cache.current,recipe);let bytes;try{bytes=await new GLTFExporter().parseAsync(exported,{binary:true,onlyVisible:true});}finally{disposeStudioAvatar(exported);}if(!(bytes instanceof ArrayBuffer))throw Error('Exportación no válida.');const compact=compactAvatar(new Uint8Array(bytes));if(compact.byteLength>10*1024*1024)throw Error('El avatar supera los 10 MiB.');if(mounted.current&&generation.current===turn)await onExport(new File([new Uint8Array(compact)],name.trim().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,80)+'.glb',{type:'model/gltf-binary'}),credits);
   }catch(reason){if(mounted.current)setError(reason instanceof Error?reason.message:'No se pudo exportar.');}finally{if(mounted.current)setBusy(false);}
  };
  const draftKey='mentoria.studio.'+scope;
@@ -69,7 +69,7 @@ export default function StudioBuilder({onExport,scope}:{onExport:(file:File,cred
    <div className="min-h-[14rem] flex-1 overflow-hidden rounded-xl bg-gradient-to-b from-slate-200 to-white lg:min-h-0"><PreviewBoundary><Canvas key={portrait?'portrait':'body'} camera={{position:portrait?[0,.68,1.15]:[0,.15,3],fov:portrait?32:40}} dpr={[1,1.5]}><hemisphereLight args={['#e9f2ff','#75695d',1.6]}/><directionalLight position={[3,4,4]} intensity={2.2}/><directionalLight position={[-3,2,-2]} intensity={1.4}/><Suspense fallback={null}>{model&&<Preview model={model} talking={talking}/>}</Suspense><OrbitControls target={portrait?[0,.65,0]:[0,0,0]} minDistance={portrait?.55:1.5} maxDistance={5}/></Canvas></PreviewBoundary></div>
    <label className="flex gap-2 text-sm"><input type="checkbox" checked={talking} onChange={event=>setTalking(event.target.checked)}/>Probar gestos al hablar (sin audio)</label>
    <p role="status" className="text-sm">{busy?'Preparando avatar…':error||'Vista previa lista. La voz del asistente se configura al crear o editar su ficha.'}</p>
-   <button type="button" className="rounded bg-blue-600 px-4 py-3 font-medium text-white disabled:opacity-50" disabled={busy||!model||!name.trim()} onClick={save}>Preparar avatar para mi catálogo</button>
+   <button type="button" className="rounded bg-blue-600 px-4 py-3 font-medium text-white disabled:opacity-50" disabled={busy||!model||!name.trim()} onClick={save}>Crear y usar este avatar</button>
    <p className="text-xs">{studioModels.length} personajes poligonales, {studioHairstyles.length} peinados independientes y ocho paletas. Combina ropa de aventura, campo, verano, fantasía y ciencia ficción dentro de cada familia. Los cascos, coronas y capuchas integrados pertenecen a su rostro base: revisa sus cruces con pelo, gafas y auriculares. Los accesorios siguen la cabeza al animar. Se exporta una copia privada y se conservan los originales.</p>
   </div>
  </div>;

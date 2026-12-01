@@ -5,7 +5,6 @@ import {accessibleAssistant,ownedChat,validId,type Principal} from '@/lib/auth/a
 import {AvatarError,validateAvatar} from './validate';
 import {isApproved} from '@/lib/auth/registration';
 import {z} from 'zod';
-import {inspectVRoid} from './vroid-import';
 export async function currentAvatarActor(actor:Principal){const row=await db.query.users.findFirst({where:eq(users.id,actor.id)});if(!row||!isApproved(row)||row.role!==actor.role||row.centreId!==actor.centreId)throw new AvatarError(403,'Sesión no autorizada.');return row;}
 export async function avatarForSelection(actor:Principal,id:string,centreId:string|null,store:Pick<typeof db,'query'>=db){
  const asset=await store.query.avatarAssets.findFirst({where:eq(avatarAssets.id,id),columns:{id:true,ownerId:true,centreId:true,retired:true}});
@@ -14,13 +13,10 @@ export async function avatarForSelection(actor:Principal,id:string,centreId:stri
 export async function listAvatars(actor:Principal){await currentAvatarActor(actor);if(!['ADMIN','TEACHER'].includes(actor.role)||actor.role==='TEACHER'&&!actor.centreId)throw new AvatarError(403,'Solo docentes y administración.');return db.select({id:avatarAssets.id,name:avatarAssets.name,metadata:avatarAssets.metadata,centreId:avatarAssets.centreId,license:avatarAssets.license,provenance:avatarAssets.provenance,retired:avatarAssets.retired}).from(avatarAssets).where(and(eq(avatarAssets.ownerId,actor.id),eq(avatarAssets.retired,false),actor.role==='ADMIN'?undefined:eq(avatarAssets.centreId,actor.centreId!))).orderBy(desc(avatarAssets.createdAt));}
 export async function uploadAvatar(actor:Principal,file:File,fields:unknown){
  await currentAvatarActor(actor);if(!['ADMIN','TEACHER'].includes(actor.role)||actor.role==='TEACHER'&&!actor.centreId)throw new AvatarError(403,'Solo docentes con centro y administración.');
- const input=z.object({name:z.string().trim().min(1).max(160),provenance:z.string().trim().min(8).max(1000),license:z.string().trim().min(3).max(500),confirmed:z.literal('true'),centreId:z.string().uuid().nullable(),importSource:z.enum(['generic','vroid-studio']).default('generic')}).parse(fields);
+ const input=z.object({name:z.string().trim().min(1).max(160),provenance:z.string().trim().min(8).max(1000),license:z.string().trim().min(3).max(500),confirmed:z.literal('true'),centreId:z.string().uuid().nullable()}).parse(fields);
  const centreId=actor.role==='ADMIN'?input.centreId:actor.centreId??null;if(actor.role!=='ADMIN'&&input.centreId!==centreId)throw new AvatarError(403,'Centro no autorizado.');
+ if(!/\.glb$/i.test(file.name))throw new AvatarError(415,'Crea el avatar desde CharacterStudio en la aplicación web.');
  const bytes=Buffer.from(await file.arrayBuffer()),validated=await validateAvatar(bytes,file.name);
- if(input.importSource==='vroid-studio'){
-  if(!/\.vrm$/i.test(file.name)||validated.metadata.format!=='vrm')throw new AvatarError(422,'VRoid Studio requiere una exportación .vrm, no un GLB renombrado.');
-  try{const info=inspectVRoid(bytes);Object.assign(validated.metadata,{importSource:'vroid-studio',vrmVersion:info.version,vrmTitle:info.title,vrmAuthors:info.authors});}catch(e){throw new AvatarError(422,e instanceof Error?e.message:'Metadatos VRM no válidos.');}
- }
  await currentAvatarActor(actor);
  const [row]=await db.insert(avatarAssets).values({ownerId:actor.id,centreId,name:input.name,bytes,...validated,provenance:input.provenance,license:input.license}).returning({id:avatarAssets.id,name:avatarAssets.name,metadata:avatarAssets.metadata});return row;
 }

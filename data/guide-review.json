@@ -1,6 +1,6 @@
 {
-    "version": "0.1.117",
+    "version": "0.1.118",
     "date": "2026-12-01",
-    "sha256": "945e1899d26296714ab5a88cc4f1f914da7c187185b8d1ecd458ee578a762423",
-    "note": "Se amplía el límite de deformaciones de modelos GLB a 3 millones de vértices y se documenta en la guía."
+    "sha256": "b017d2a0e1f33edb840e7a9c90c80d17ef6147ed9e763ce370544ddc7fcea1e8",
+    "note": "Simplifica el creador de avatares web: los modelos integrados se guardan automáticamente; elimina cargas manuales y VRoid Studio."
 }

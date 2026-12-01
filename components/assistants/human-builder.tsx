@@ -17,7 +17,7 @@ function HumanPreview({model,talking}:{model:Group;talking:boolean}){
  return <primitive object={model} position={[0,-.85,0]}/>;
 }
 class HumanPreviewBoundary extends React.Component<{children:React.ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<p role="alert">No se pudo iniciar el visor. Necesitas un navegador con WebGL.</p>:this.props.children;}}
-export default function HumanBuilder({scope,onExport}:{scope:string;onExport:(file:File,credits:ReturnType<typeof humanCredits>)=>void}){
+export default function HumanBuilder({scope,onExport}:{scope:string;onExport:(file:File,credits:ReturnType<typeof humanCredits>)=>Promise<void>}){
  const [recipe,setRecipe]=useState(initialHumanRecipe),[model,setModel]=useState<Group|null>(null),[busy,setBusy]=useState(true),[notice,setNotice]=useState(''),[name,setName]=useState('Mi avatar humano'),[portrait,setPortrait]=useState(true),[talking,setTalking]=useState(false);
  const cache=useRef(new Map<string,GLTF>()),joints=useRef<Parameters<typeof composeHuman>[1]|null>(null),current=useRef<Group|null>(null),turn=useRef(0),alive=useRef(true);
  const read=async(file:string,signal:AbortSignal)=>{
@@ -36,7 +36,7 @@ export default function HumanBuilder({scope,onExport}:{scope:string;onExport:(fi
   return()=>{cancelled=true;controller.abort();};
  },[recipe]);
  const change=(values:Partial<HumanRecipe>)=>setRecipe(previous=>({...previous,...values}));
- const save=async()=>{if(busy||!joints.current)return;setBusy(true);setNotice('');const generation=++turn.current;try{const output=composeHuman(cache.current,joints.current,recipe,true);let buffer;try{buffer=await new GLTFExporter().parseAsync(output,{binary:true,onlyVisible:true,maxTextureSize:2048});}finally{disposeStudioAvatar(output);}if(!(buffer instanceof ArrayBuffer))throw Error('Exportación no válida.');const bytes=compactAvatar(new Uint8Array(buffer),true);if(bytes.length>10*1024*1024)throw Error('La combinación supera 10 MiB. Prueba otro peinado.');if(alive.current&&turn.current===generation)onExport(new File([new Uint8Array(bytes)],(name.trim().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,80)||'Avatar humano')+'.glb',{type:'model/gltf-binary'}),humanCredits());}catch(error){if(alive.current)setNotice(error instanceof Error?error.message:'No se pudo exportar.');}finally{if(alive.current)setBusy(false);}};
+ const save=async()=>{if(busy||!joints.current)return;setBusy(true);setNotice('');const generation=++turn.current;try{const output=composeHuman(cache.current,joints.current,recipe,true);let buffer;try{buffer=await new GLTFExporter().parseAsync(output,{binary:true,onlyVisible:true,maxTextureSize:2048});}finally{disposeStudioAvatar(output);}if(!(buffer instanceof ArrayBuffer))throw Error('Exportación no válida.');const bytes=compactAvatar(new Uint8Array(buffer),true);if(bytes.length>10*1024*1024)throw Error('La combinación supera 10 MiB. Prueba otro peinado.');if(alive.current&&turn.current===generation)await onExport(new File([new Uint8Array(bytes)],(name.trim().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,80)||'Avatar humano')+'.glb',{type:'model/gltf-binary'}),humanCredits());}catch(error){if(alive.current)setNotice(error instanceof Error?error.message:'No se pudo exportar.');}finally{if(alive.current)setBusy(false);}};
  const draft='mentoria.human.'+scope;
  return <div className="grid min-h-0 flex-1 gap-4 overflow-auto lg:grid-cols-[22rem_1fr] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden">
   <div className="min-h-0 space-y-4 overflow-y-auto p-2">
@@ -68,7 +68,7 @@ export default function HumanBuilder({scope,onExport}:{scope:string;onExport:(fi
    <div className="min-h-[14rem] flex-1 overflow-hidden rounded-xl bg-gradient-to-b from-slate-200 to-white lg:min-h-0"><HumanPreviewBoundary><Canvas key={portrait?'portrait':'body'} camera={{position:portrait?[0,.69,1.05]:[0,.1,3.05],fov:portrait?32:40}} dpr={[1,2]}><hemisphereLight args={['#e9f2ff','#75695d',1.5]}/><directionalLight position={[3,4,4]} intensity={2}/><directionalLight position={[-3,2,-2]} intensity={1}/>{model&&<HumanPreview model={model} talking={talking}/>}<OrbitControls target={portrait?[0,.67,0]:[0,0,0]} minDistance={portrait?.5:1.5} maxDistance={5}/></Canvas></HumanPreviewBoundary></div>
    <label className="flex gap-2 text-sm"><input type="checkbox" checked={talking} onChange={e=>setTalking(e.target.checked)}/>Probar gestos del humano al hablar</label>
    <p role="status" className="text-sm">{busy?'Preparando humano detallado…':notice||'Humano listo. Gira y amplía para revisar cara, pelo y ropa.'}</p>
-   <button type="button" disabled={busy||!model||!name.trim()} className="rounded bg-blue-600 px-4 py-3 font-medium text-white disabled:opacity-50" onClick={save}>Preparar humano para mi catálogo</button>
+   <button type="button" disabled={busy||!model||!name.trim()} className="rounded bg-blue-600 px-4 py-3 font-medium text-white disabled:opacity-50" onClick={save}>Crear y usar este avatar</button>
    <p className="text-xs">Recursos CC0 locales con texturas, esqueleto y decenas de miles de triángulos. Se exporta una copia con los rasgos fijados; después valida y guarda la ficha. Revisa el ajuste de las prendas antes de publicar. No reproduce la identidad de una persona ni genera caras desde fotos.</p>
   </div>
  </div>;

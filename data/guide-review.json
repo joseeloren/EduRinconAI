@@ -1,6 +1,6 @@
 {
-    "version": "0.1.116",
+    "version": "0.1.117",
     "date": "2026-12-01",
-    "sha256": "2b114a7e4772249cba2023c73bb0cd7ecf1802dec47eaae3c5e7efd5c8fb33f1",
-    "note": "Documentada la elección persistente entre Babylon.js y Three.js para la visualización de avatares GLB privados."
+    "sha256": "945e1899d26296714ab5a88cc4f1f914da7c187185b8d1ecd458ee578a762423",
+    "note": "Se amplía el límite de deformaciones de modelos GLB a 3 millones de vértices y se documenta en la guía."
 }

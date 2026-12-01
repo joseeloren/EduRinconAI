@@ -1,0 +1,10 @@
+import {beforeEach,it,expect,vi} from 'vitest';
+const state=vi.hoisted(()=>({role:'TEACHER' as string|null}));
+vi.mock('@/auth',()=>({auth:async()=>state.role?{user:{role:state.role}}:null}));
+import {GET} from './route';
+const request=(query='')=>GET(new Request('http://localhost/api/guide'+query));
+beforeEach(()=>{state.role='TEACHER';});
+it('protege los dos formatos descargables',async()=>{for(const query of ['', '?format=html']){state.role=null;expect((await request(query)).status).toBe(401);state.role='STUDENT';expect((await request(query)).status).toBe(403);}});
+it('descarga HTML con imágenes incrustadas y sin contenido administrativo para el docente',async()=>{const r=await request('?format=html');expect(r.headers.get('content-type')).toContain('text/html');expect(r.headers.get('content-disposition')).toContain('teacher.html');expect(r.headers.get('cache-control')).toBe('private, no-store');const html=await r.text();expect(html).toContain('data:image/jpeg;base64,');expect(html).not.toContain('Gestión administrativa de centros y cursos');});
+it('mantiene Markdown como formato por defecto',async()=>{const r=await request();expect(r.headers.get('content-type')).toContain('text/markdown');expect(await r.text()).toContain('data:image/jpeg;base64,');});
+it('rechaza formatos ajenos y parámetros repetidos',async()=>{for(const query of ['?format=pdf','?format=md&format=html','?role=ADMIN'])expect((await request(query)).status).toBe(400);});

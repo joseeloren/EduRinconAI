@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 2º CFGS Administración y Finanzas — Presencial
+Tema: Simulación empresarial
+Ficha: PRUEBA-029 · Empresa inventada
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Una empresa de aula recibe 15 pedidos ficticios y prepara 11. Cada pedido se cuenta una sola vez. No hay clientes, ventas ni obligaciones reales.
+Actividad: ¿Cuántos pedidos ficticios quedan por preparar?
+Solución del ejercicio: Quedan 4 pedidos por preparar: 15 - 11 = 4.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

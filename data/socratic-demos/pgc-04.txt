@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cómo se registra el pago ficticio de 200 euros al proveedor desde el banco?
+Caso de aula: Aula Cuenta paga 200 euros desde su banco para cancelar parte de una deuda con un proveedor.
+Paso 1: ¿La operación describe una nueva compra o la cancelación de una deuda que ya existía?
+Paso 2: Haz un esquema antes y después del pago. ¿Qué sucede con la deuda y con el banco?
+Paso 3: ¿Cómo representarías en cada cuenta esa reducción sin registrar otra compra?
+Paso 4: ¿Tu propuesta reduce ambos saldos y mantiene la igualdad del asiento?

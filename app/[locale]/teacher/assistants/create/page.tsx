@@ -1,3 +1,4 @@
+import { createAssistant } from '@/lib/assistants/manage';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AssistantForm } from '@/components/assistants/assistant-form';
 import { redirect } from '@/i18n/navigation';
@@ -12,7 +13,7 @@ export default async function CreateAssistantPage({ params }: { params: Promise<
     const session = await auth();
     const { locale } = await params;
 
-    if (!session || !session.user || session.user.role !== 'TEACHER') {
+    if (!session || !session.user || !['TEACHER', 'ADMIN'].includes(session.user.role)) {
         redirect({ href: '/login', locale });
         return;
     }
@@ -27,18 +28,7 @@ export default async function CreateAssistantPage({ params }: { params: Promise<
             throw new Error('Not authenticated');
         }
 
-        // Create assistant directly in database
-        const [assistant] = await db
-            .insert(assistants)
-            .values({
-                name: data.name,
-                description: data.description,
-                systemPrompt: data.systemPrompt,
-                createdById: session.user.id,
-                isPublic: data.isPublic ? 1 : 0,
-                temperature: Math.round(data.temperature * 100), // Convert to 0-100 scale
-            })
-            .returning();
+        await createAssistant(session.user, data);
 
         redirect({ href: '/teacher', locale });
     }
@@ -55,8 +45,8 @@ export default async function CreateAssistantPage({ params }: { params: Promise<
                     </p>
                 </div>
 
-                <div className="w-full">
-                    <AssistantForm onSubmit={handleCreateAssistant} />
+                <div className="bg-card text-card-foreground rounded-xl border shadow-sm p-6">
+                    <AssistantForm defaultCentreId={session.user.centreId} canChooseCentre={session.user.role === 'ADMIN'} onSubmit={handleCreateAssistant} currentUserId={session.user.id} />
                 </div>
             </div>
         </>

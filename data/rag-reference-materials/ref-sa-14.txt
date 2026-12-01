@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGB Servicios Administrativos | Formación en centros de trabajo
+Caso REF-SA-14 · componente informativo de prácticas
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Un diario ficticio registra dos observaciones y una pregunta para la tutoría. Se usa solo como ejemplo de reflexión, sin acreditar prácticas, horas o vigencia de un plan de estudios.
+Actividad: ¿Qué debe llevarse a la tutoría según el diario ficticio?
+Solución del ejercicio: Deben llevarse las dos observaciones y la pregunta pendiente, sin presentarlas como prácticas realizadas.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

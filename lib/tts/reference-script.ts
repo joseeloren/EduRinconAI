@@ -1,0 +1,2 @@
+// Original, reusable reading passage. Duration depends on the speaker's pace.
+export const spanishVoiceReferenceScript='Buenos días. Hoy vamos a aprender con calma y curiosidad. Javier lleva el proyecto mientras Lucía revisa sus apuntes. En la pequeña biblioteca hay libros, dibujos y una guitarra. ¿Qué podemos mejorar? Primero escucha, después pregunta y, por último, explica tu idea con claridad y confianza.';

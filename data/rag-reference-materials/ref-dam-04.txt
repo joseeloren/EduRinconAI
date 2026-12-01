@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Desarrollo de Aplicaciones Multiplataforma | Lenguajes de marcas y sistemas de gestión de información
+Caso REF-DAM-04 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El XML de práctica es <pedido><unidades>4</unidades></pedido>. El único elemento unidades contiene el texto 4.
+Actividad: ¿Qué valor contiene el elemento unidades del XML de práctica?
+Solución del ejercicio: Contiene el valor 4, dentro del elemento pedido.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

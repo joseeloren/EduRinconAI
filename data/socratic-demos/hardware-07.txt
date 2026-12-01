@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuántos puestos quedan por documentar en el inventario ficticio de diez equipos?
+Caso de aula: El inventario ficticio contiene 10 puestos. Ocho ya tienen CPU, RAM y SSD registrados; dos fichas están pendientes.
+Paso 1: ¿Cuántos puestos hay en total y cuántos tienen ya la ficha completa?
+Paso 2: Separa puestos documentados y pendientes. ¿Qué relación deben cumplir con el total?
+Paso 3: ¿Qué operación permite encontrar la parte pendiente usando solo los datos del caso?
+Paso 4: ¿Tu propuesta junto con los documentados recupera el total y evita confundir inventario con funcionamiento?

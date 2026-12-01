@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Cocina y Gastronomía | Postres en restauración
+Caso REF-CG-06 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Una bandeja de práctica contiene doce porciones iguales. Se destinan nueve al montaje y se reservan las restantes para otra actividad.
+Actividad: ¿Cuántas porciones se reservan en la actividad de postres?
+Solución del ejercicio: Se reservan tres porciones: 12 - 9 = 3.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

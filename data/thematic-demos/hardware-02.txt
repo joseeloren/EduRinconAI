@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Memoria y almacenamiento
+Caso de aula: AULA-HW-01 tiene 8 GB de RAM y un SSD de 256 GB. Se cierra y apaga correctamente el equipo de simulación.
+Pregunta de práctica: ¿Qué diferencia hay entre los 8 GB de RAM y el SSD de 256 GB del equipo ficticio?
+Solución del ejercicio: Los 8 GB de RAM son memoria de trabajo volátil: no conservan su contenido al apagar. Los 256 GB del SSD son capacidad de almacenamiento persistente. Aumentar el SSD no aumenta automáticamente la RAM.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

@@ -1,0 +1,20 @@
+{
+    "source": "Original WOFF2 assets from the existing MentorIA-FP build; bytes unchanged",
+    "license": "SIL Open Font License 1.1",
+    "licensePath": "/fonts/OFL.txt",
+    "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/OFL.txt",
+    "fonts": [
+        {
+            "file": "Geist-latin.woff2",
+            "originalBuildAsset": "22a5144ee8d83bca-s.p.woff2",
+            "bytes": 29288,
+            "sha256": "9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608"
+        },
+        {
+            "file": "GeistMono-latin.woff2",
+            "originalBuildAsset": "7d4881bb7e1bf84d-s.p.woff2",
+            "bytes": 23108,
+            "sha256": "5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b"
+        }
+    ]
+}

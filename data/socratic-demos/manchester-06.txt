@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cómo se registra el cambio docente de SIM-F de verde a amarillo en la simulación?
+Caso de aula: El docente cambia la etiqueta de SIM-F de verde a amarillo y pide conservar el registro anterior.
+Paso 1: ¿Por qué conviene conservar la etiqueta anterior en vez de sobrescribirla?
+Paso 2: Dibuja una línea de tiempo del cambio indicado por el docente. ¿Qué falta para reconstruirlo?
+Paso 3: ¿Cómo anotarías la procedencia de la modificación sin atribuir una decisión clínica al asistente?
+Paso 4: ¿Puede otra persona entender qué cambió, cuándo y por indicación de quién?

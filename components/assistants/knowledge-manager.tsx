@@ -1,314 +1,40 @@
 'use client';
-
-import { useState, useEffect } from 'react';
-import { useDropzone } from 'react-dropzone';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { FileText, Upload, Trash2, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { toast } from 'sonner';
-
-import { useTranslations } from 'next-intl';
-
-interface Document {
-    id: string;
-    name: string;
-    type: string;
-    size: number;
-    status: string;
-    createdAt: string;
-}
-
-interface KnowledgeManagerProps {
-    assistantId: string;
-}
-
-export function KnowledgeManager({ assistantId }: KnowledgeManagerProps) {
-    const t = useTranslations('knowledgeManager');
-    const [documents, setDocuments] = useState<Document[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [uploading, setUploading] = useState(false);
-    const [activeDocId, setActiveDocId] = useState<string | null>(null);
-    const [progressMap, setProgressMap] = useState<Record<string, { current: number; total: number; percentage: number }>>({});
-
-    const fetchDocuments = async () => {
-        try {
-            const res = await fetch(`/api/assistants/${assistantId}/documents`);
-            if (!res.ok) throw new Error('Failed to fetch documents');
-            const data = await res.json();
-            setDocuments(data.documents);
-        } catch (error) {
-            console.error('Error fetching documents:', error);
-            toast.error(t('fetchError'));
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        fetchDocuments();
-    }, [assistantId]);
-
-    const onDrop = async (acceptedFiles: File[]) => {
-        if (acceptedFiles.length === 0) return;
-
-        setUploading(true);
-        const file = acceptedFiles[0];
-        const formData = new FormData();
-        formData.append('file', file);
-
-        try {
-            const res = await fetch(`/api/assistants/${assistantId}/documents`, {
-                method: 'POST',
-                body: formData,
-            });
-
-            if (!res.ok) {
-                const data = await res.json();
-                throw new Error(data.error || 'Failed to upload document');
-            }
-
-            // Handle stream
-            const reader = res.body?.getReader();
-            if (!reader) throw new Error('No reader available');
-
-            const decoder = new TextDecoder();
-            let finished = false;
-            let partialLine = '';
-
-            while (!finished) {
-                const { value, done } = await reader.read();
-                if (done) {
-                    finished = true;
-                    break;
-                }
-
-                const chunk = decoder.decode(value, { stream: true });
-                console.log(`[Stream] Raw chunk:`, chunk);
-                const content = partialLine + chunk;
-                const lines = content.split('\n');
-
-                // The last element might be a partial line
-                partialLine = lines.pop() || '';
-
-                for (const line of lines) {
-                    if (!line.trim()) continue;
-                    try {
-                        const data = JSON.parse(line);
-                        console.log(`[Stream] Parsed data:`, data);
-                        if (data.type === 'start') {
-                            setActiveDocId(data.docId);
-                            setProgressMap(prev => ({
-                                ...prev,
-                                [data.docId]: { current: 0, total: data.totalChunks, percentage: 0 }
-                            }));
-                            // Fetch slightly later to ensure DB consistency
-                            setTimeout(fetchDocuments, 500);
-                        } else if (data.type === 'progress') {
-                            const targetId = data.docId || activeDocId;
-                            if (targetId) {
-                                setProgressMap(prev => ({
-                                    ...prev,
-                                    [targetId]: {
-                                        current: data.current,
-                                        total: data.total,
-                                        percentage: data.percentage
-                                    }
-                                }));
-                            }
-                        } else if (data.type === 'error') {
-                            throw new Error(data.message);
-                        } else if (data.type === 'complete') {
-                            if (data.success) {
-                                toast.success(t('uploadSuccess', { name: file.name }));
-                            } else {
-                                toast.error(t('uploadError'));
-                            }
-                        }
-                    } catch (e) {
-                        console.error('Error parsing stream line:', e, line);
-                    }
-                }
-            }
-
-            fetchDocuments();
-        } catch (error: any) {
-            toast.error(error.message || t('uploadError'));
-        } finally {
-            setUploading(false);
-            setActiveDocId(null);
-        }
-    };
-
-    const { getRootProps, getInputProps, isDragActive } = useDropzone({
-        onDrop,
-        accept: {
-            'application/pdf': ['.pdf'],
-            'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
-            'text/plain': ['.txt'],
-        },
-        multiple: false,
-        disabled: uploading,
-    });
-
-    const handleDelete = async (docId: string) => {
-        if (!confirm(t('deleteConfirm'))) return;
-
-        try {
-            const res = await fetch(`/api/assistants/${assistantId}/documents/${docId}`, {
-                method: 'DELETE',
-            });
-
-            if (!res.ok) throw new Error('Failed to delete document');
-
-            toast.success(t('deleteSuccess'));
-            setDocuments(docs => docs.filter(d => d.id !== docId));
-        } catch (error) {
-            toast.error(t('deleteError'));
-        }
-    };
-
-    if (loading) {
-        return (
-            <div className="flex justify-center p-8">
-                <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
-            </div>
-        );
-    }
-
-    return (
-        <div className="space-y-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Upload className="h-5 w-5" />
-                        {t('uploadTitle')}
-                    </CardTitle>
-                    <CardDescription>
-                        {t('uploadDescription')}
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div
-                        {...getRootProps()}
-                        className={`border-2 border-dashed rounded-lg p-10 text-center transition-colors cursor-pointer ${isDragActive ? 'border-blue-500 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
-                            } ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}
-                    >
-                        <input {...getInputProps()} />
-                        <div className="flex flex-col items-center">
-                            {uploading ? (
-                                <>
-                                    <Loader2 className="h-10 w-10 animate-spin text-blue-600 mb-4" />
-                                    <p className="text-sm font-medium">
-                                        {activeDocId && progressMap[activeDocId]
-                                            ? t('processing', {
-                                                current: progressMap[activeDocId].current,
-                                                total: progressMap[activeDocId].total
-                                            })
-                                            : t('uploading')}
-                                    </p>
-
-                                    {activeDocId && progressMap[activeDocId] && (
-                                        <div className="w-full max-w-xs mt-4">
-                                            <div className="bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
-                                                <div
-                                                    className="bg-blue-600 h-2.5 rounded-full transition-all duration-300"
-                                                    style={{ width: `${progressMap[activeDocId].percentage}%` }}
-                                                ></div>
-                                            </div>
-                                            <p className="text-[10px] text-muted-foreground mt-2 text-center">
-                                                {t('generatingVectors', { percentage: progressMap[activeDocId].percentage })}
-                                            </p>
-                                        </div>
-                                    )}
-
-                                    {!(activeDocId && progressMap[activeDocId]) && (
-                                        <p className="text-xs text-muted-foreground mt-1 text-center">
-                                            {t('extractingText')}
-                                        </p>
-                                    )}
-                                </>
-                            ) : (
-                                <>
-                                    <Upload className="h-10 w-10 text-gray-400 mb-4" />
-                                    <p className="text-sm font-medium">
-                                        {isDragActive ? t('dropActive') : t('dropInactive')}
-                                    </p>
-                                    <p className="text-xs text-muted-foreground mt-1">{t('fileLimits')}</p>
-                                </>
-                            )}
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <FileText className="h-5 w-5" />
-                        {t('knowledgeBaseTitle')}
-                    </CardTitle>
-                    <CardDescription>
-                        {t('knowledgeBaseDescription')}
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    {documents.length === 0 ? (
-                        <div className="text-center py-8 text-muted-foreground italic">
-                            {t('noDocuments')}
-                        </div>
-                    ) : (
-                        <div className="divide-y">
-                            {documents.map((doc) => (
-                                <div key={doc.id} className="py-4 flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <div className="p-2 bg-gray-100 rounded">
-                                            <FileText className="h-5 w-5 text-gray-600" />
-                                        </div>
-                                        <div>
-                                            <p className="font-medium text-sm">{doc.name}</p>
-                                            <div className="flex items-center gap-2 mt-1">
-                                                <Badge variant="outline" className="text-[10px] uppercase">
-                                                    {doc.type}
-                                                </Badge>
-                                                <span className="text-[10px] text-muted-foreground">
-                                                    {(doc.size! / 1024).toFixed(1)} KB
-                                                </span>
-                                                <span className="flex items-center gap-1 text-[10px]">
-                                                    {doc.status === 'ready' ? (
-                                                        <span className="text-green-600 flex items-center gap-0.5">
-                                                            <CheckCircle2 className="h-3 w-3" /> {t('statusReady')}
-                                                        </span>
-                                                    ) : doc.status === 'processing' || progressMap[doc.id] ? (
-                                                        <span className="text-blue-600 flex items-center gap-1">
-                                                            <Loader2 className="h-3 w-3 animate-spin" />
-                                                            {progressMap[doc.id]
-                                                                ? `${progressMap[doc.id].current}/${progressMap[doc.id].total} ${t('statusProcessing').toLowerCase()}`
-                                                                : t('statusProcessing')}
-                                                        </span>
-                                                    ) : (
-                                                        <span className="text-red-600 flex items-center gap-0.5">
-                                                            <AlertCircle className="h-3 w-3" /> {t('statusError')}
-                                                        </span>
-                                                    )}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        onClick={() => handleDelete(doc.id)}
-                                        className="text-red-500 hover:text-red-600 hover:bg-red-50"
-                                    >
-                                        <Trash2 className="h-4 w-4" />
-                                    </Button>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </CardContent>
-            </Card>
-        </div>
-    );
+import {OcrDocumentReview} from './ocr-document-review';
+import { useEffect,useState } from 'react';
+import { useRouter } from 'next/navigation';
+import type { listDocuments,documentHistory } from '@/lib/ingestion/store';
+import { errorMessages } from '@/lib/ingestion/messages';
+type Document=Awaited<ReturnType<typeof listDocuments>>[number];
+type History=Awaited<ReturnType<typeof documentHistory>>;
+const button='rounded border px-3 py-2 text-sm disabled:opacity-50';
+const statuses:Record<string,string>={pending:'Pendiente',processing:'Procesando',partial:'Parcial',ready:'Listo',error:'Error',legacy:'Anterior sin verificar',withdrawn:'Retirado',cancelled:'Cancelado'};
+export function KnowledgeManager({assistantId}:{assistantId:string}){
+ const router=useRouter();const [documents,setDocuments]=useState<Document[]>([]);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [message,setMessage]=useState('');const [file,setFile]=useState<File|null>(null);const [provenance,setProvenance]=useState('');const [authorized,setAuthorized]=useState(false);const [replaceId,setReplaceId]=useState('');const [detail,setDetail]=useState<History|null>(null);const [detailId,setDetailId]=useState('');const [versionId,setVersionId]=useState('');
+ const base='/api/assistants/'+assistantId+'/documents';
+ async function read(url:string,options?:RequestInit){const response=await fetch(url,{cache:'no-store',...options});const body=await response.json();if(!response.ok)throw new Error(body.error??'No se pudo completar la operación.');return body;}
+ async function refresh(){const body=await read(base);setDocuments(body.documents);}
+ useEffect(()=>{let live=true;let timer:ReturnType<typeof setTimeout>;const controller=new AbortController();async function poll(){try{const body=await read(base,{signal:controller.signal});if(live){setDocuments(body.documents);setLoading(false);}}catch(e){if(live){setError(e instanceof Error?e.message:'No se pudieron cargar los documentos.');setLoading(false);}}finally{if(live)timer=setTimeout(poll,3000);}}void poll();return()=>{live=false;controller.abort();clearTimeout(timer);};},[base]);
+ async function upload(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!file)return;setBusy(true);setError('');setMessage('');const form=e.currentTarget;
+  try{const body=new FormData();body.set('file',file);body.set('authorized',String(authorized));body.set('provenance',provenance);if(replaceId)body.set('documentId',replaceId);await read(base,{method:'POST',body});setMessage('Original y trabajo guardados. El procesamiento continúa aunque cierres esta página.');setFile(null);form.reset();setAuthorized(false);setReplaceId('');await refresh();router.refresh();}catch(e){setError(e instanceof Error?e.message:'No se pudo cargar el archivo.');}finally{setBusy(false);}
+ }
+ async function change(id:string,action:'retry'|'reindex'|'withdraw'){
+  if(action==='withdraw'&&!window.confirm('¿Retirar esta fuente? Se conservarán los originales y el historial, y se cancelará su procesamiento.'))return;
+  if(action==='reindex'&&!window.confirm('Se creará una nueva versión desde el original privado con la configuración actual de embeddings. ¿Continuar?'))return;
+  setBusy(true);setError('');setMessage('');try{await read(base+'/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...(action==='reindex'?{authorized,provenance}:{})})});setMessage(action==='withdraw'?'Fuente retirada; originales e historial conservados.':'Trabajo guardado. Consulta su progreso.');await refresh();router.refresh();if(detailId===id)setDetail(await read(base+'/'+id));}catch(e){setError(e instanceof Error?e.message:'No se pudo guardar.');}finally{setBusy(false);}
+ }
+ async function inspect(id:string,version?:string,offset=0){setBusy(true);setError('');try{const body=await read(base+'/'+id+'?offset='+offset+(version?'&versionId='+encodeURIComponent(version):''));setDetail(body);setDetailId(id);setVersionId(version??body.document?.currentVersionId??'');}catch(e){setError(e instanceof Error?e.message:'No se pudo consultar el historial.');}finally{setBusy(false);}}
+ return <div className="space-y-6"><section className="space-y-4 rounded-xl border bg-white p-5"><h2 className="text-xl font-semibold">Fuentes documentales</h2><p className="text-sm text-gray-600">Sube PDF, DOCX o TXT UTF-8 de hasta 10 MB, o PNG/JPEG/WebP de hasta 5 MB y 12 megapíxeles. El original se conserva de forma privada y el proceso se ejecuta en segundo plano. Máximo: 200 páginas PDF, 2 millones de caracteres y 1000 fragmentos; un DOCX puede contener hasta 20 MB descomprimidos.</p><p className="rounded bg-amber-50 p-3 text-sm">Para consultar estas fuentes en el chat, espera a que estén Listas, selecciona Fuentes obligatorias en la ficha y guarda una nueva versión. Revisa y publica para el alumnado. La ficha captura las fuentes disponibles en ese momento; las conversaciones anteriores conservan su versión.</p>
+ {error&&<p role="alert" className="rounded border border-red-200 p-3 text-red-800">{error}</p>}{message&&<p role="status" className="text-green-800">{message}</p>}
+ <form onSubmit={upload} className="space-y-4"><fieldset disabled={busy} className="space-y-4"><label className="block text-sm font-medium">Destino<select value={replaceId} onChange={e=>setReplaceId(e.target.value)} className="mt-1 block w-full rounded border p-2"><option value="">Documento nuevo</option>{documents.map(d=><option key={d.id} value={d.id}>Nueva versión de {d.name}</option>)}</select></label><label className="block text-sm font-medium">Archivo<input type="file" required accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp" className="mt-1 block w-full text-sm" onChange={e=>setFile(e.target.files?.[0]??null)}/></label><label className="block text-sm font-medium">Procedencia y permiso de uso<textarea value={provenance} onChange={e=>setProvenance(e.target.value)} minLength={3} maxLength={1000} required rows={2} placeholder="Autoría, origen y autorización para utilizar este material." className="mt-1 block w-full rounded border p-2"/></label><label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={authorized} onChange={e=>setAuthorized(e.target.checked)} required/>Confirmo que tengo autorización para utilizar esta fuente en este asistente.</label><button className={button+' bg-blue-700 text-white'}>{busy?'Guardando…':'Guardar y encolar'}</button></fieldset></form>
+ <p className="text-xs text-gray-500">Para reindexar también debes completar la procedencia y confirmar la autorización. Reindexar crea otra versión; Reintentar conserva la versión y los fragmentos ya completados. El OCR local lee imágenes y páginas PDF sin texto (PDF de hasta 20 páginas). Su resultado requiere revisión docente antes de incorporarlo al RAG.</p></section>
+ <section className="space-y-4 rounded-xl border bg-white p-5"><div className="flex items-center justify-between"><h2 className="text-xl font-semibold">Documentos y progreso</h2><button className={button} disabled={busy} onClick={()=>void refresh().catch(e=>setError(e.message))}>Actualizar</button></div>{loading?<p role="status">Cargando documentos…</p>:!documents.length?<p className="text-sm text-gray-500">Todavía no hay fuentes.</p>:<ul className="divide-y">{documents.map(doc=><li key={doc.id} className="space-y-3 py-4"><div className="flex flex-wrap justify-between gap-2"><strong className="break-all">{doc.name}</strong><span className={doc.status==='ready'?'text-green-700':doc.status==='partial'||doc.status==='legacy'?'text-amber-800':'text-gray-700'}>{statuses[doc.status]??doc.status}</span></div><p className="text-xs text-gray-600">{doc.version?'Versión '+doc.version+' · ':''}{Math.round((doc.size??0)/1024)} KB · {doc.readyChunks}/{doc.totalChunks??0} fragmentos completos {doc.modelId&&'· '+doc.modelId+' · '+doc.dimensions+' dimensiones'}</p>
+ {!!doc.totalChunks&&<progress aria-label={'Progreso de '+doc.name} className="h-2 w-full" max={doc.totalChunks} value={doc.readyChunks}/>}
+ {doc.errorCode&&<p className="text-sm text-amber-900">{errorMessages[doc.errorCode]??'El trabajo necesita revisión.'}</p>}{doc.warning&&doc.warning!==doc.errorCode&&<p className="text-sm text-amber-900">{errorMessages[doc.warning]}</p>}
+ {doc.status==='legacy'&&<p className="text-sm text-amber-900">No se conservó el original de esta carga antigua. Sube una nueva versión para verificarla.</p>}
+ {doc.attempts!==null&&<p className="text-xs text-gray-500">Intentos: {doc.attempts}/3. {(doc.status==='partial'||doc.status==='error')&&doc.attempts<3&&doc.finishedAt===null?'Hay un reintento programado.':''} {doc.status==='processing'?'Si el proceso se interrumpe, otro trabajador podrá recuperarlo al caducar su reserva.':''}</p>}
+ <div className="flex flex-wrap gap-2"><button className={button} disabled={busy} onClick={()=>void inspect(doc.id)}>Versiones y procedencia</button>{['partial','error'].includes(doc.status)&&doc.warning!=='OCR_REVIEW_REQUIRED'&&<button className={button} disabled={busy} onClick={()=>void change(doc.id,'retry')}>Reintentar</button>}{doc.versionId&&doc.status!=='withdrawn'&&<button className={button} disabled={busy||!authorized||provenance.trim().length<3} onClick={()=>void change(doc.id,'reindex')}>Reindexar nueva versión</button>}{doc.status!=='withdrawn'&&<button className={button+' text-red-700'} disabled={busy} onClick={()=>void change(doc.id,'withdraw')}>Retirar fuente</button>}</div></li>)}</ul>}</section>
+ {detail&&<section className="space-y-4 rounded-xl border bg-white p-5"><h2 className="text-xl font-semibold">Versiones de {detail.document?.name}</h2><label className="block text-sm">Versión<select className="mt-1 block w-full rounded border p-2" value={versionId} disabled={busy} onChange={e=>void inspect(detailId,e.target.value)}><option value="">Sin versión verificable</option>{detail.versions.map(v=><option key={v.id} value={v.id}>Versión {v.number} · {statuses[v.status]??v.status} · {v.fileName}</option>)}</select></label>{detail.versions.filter(v=>v.id===versionId).map(v=><div key={v.id} className="space-y-2 text-sm"><p className="whitespace-pre-wrap"><strong>Procedencia:</strong> {v.provenance}</p><p><strong>Autorización registrada:</strong> {new Date(v.createdAt).toLocaleString('es-ES',{timeZone:'Atlantic/Canary'})}</p><p className="break-all font-mono text-xs">SHA-256: {v.sha256}</p><p>Embeddings: {v.modelId} · revisión {v.modelRevision??'no declarada'} · {v.dimensions} dimensiones.</p>{v.errorCode&&<p className="text-amber-900">{errorMessages[v.errorCode]??v.errorCode}</p>}{!!v.ocrData&&!((v.ocrData as any).reviewedBy)&&v.id===detail.document?.currentVersionId&&<OcrDocumentReview base={base+'/'+detailId} versionId={v.id} data={v.ocrData as any} onSaved={()=>{void refresh();void inspect(detailId);}}/>}<a href={base+'/'+detailId+'?download=1&versionId='+v.id} className="inline-block text-blue-700 underline">Descargar original privado</a></div>)}
+ <div className="flex flex-wrap gap-2"><button className={button} disabled={busy} onClick={()=>void inspect(detailId,versionId||undefined,detail.offset)}>Actualizar detalle</button>{detail.offset>0&&<button className={button} disabled={busy} onClick={()=>void inspect(detailId,versionId,Math.max(0,detail.offset-50))}>Fragmentos anteriores</button>}{detail.nextOffset!==null&&<button className={button} disabled={busy} onClick={()=>void inspect(detailId,versionId,detail.nextOffset!)}>Más fragmentos</button>}</div>
+ <ol className="space-y-3">{detail.chunks.map(c=><li key={c.id} className="rounded border p-3 text-sm"><p className="font-medium">Fragmento {(c.ordinal??0)+1} · {c.section} · {statuses[c.status]??c.status}</p><p className="break-all font-mono text-xs">{c.contentHash}</p><pre className="mt-2 whitespace-pre-wrap font-sans">{c.content}</pre></li>)}</ol></section>}
+ </div>;
 }

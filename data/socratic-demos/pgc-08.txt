@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuál es el saldo deudor final de la cuenta bancaria ficticia tras cobrar 350 y pagar 200?
+Caso de aula: El mayor ficticio de 572 parte de 1000 euros deudores; registra un cobro de 350 y un pago de 200.
+Paso 1: ¿Cuál es el saldo inicial y cuáles de los movimientos añaden o retiran dinero?
+Paso 2: Dibuja una línea temporal con saldo inicial, cobro y pago. ¿Qué signo tiene cada movimiento?
+Paso 3: ¿Puedes escribir la expresión completa antes de calcular y separar las columnas de la cuenta?
+Paso 4: ¿Tu saldo final es coherente con el efecto neto de los movimientos? Explica la comprobación.

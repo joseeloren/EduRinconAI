@@ -5,13 +5,14 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
-interface AssistantCardProps {
-    assistant: Assistant;
+export interface AssistantCardProps {
+    assistant: Pick<Assistant, 'id' | 'name' | 'description' | 'isPublic'> & Partial<Pick<Assistant,'workflowStatus'|'isEnabled'>>;
     documentCount?: number;
     userRole?: 'TEACHER' | 'STUDENT' | 'ADMIN';
+    view?: 'cards' | 'list';
 }
 
-export function AssistantCard({ assistant, documentCount, userRole = 'TEACHER' }: AssistantCardProps) {
+export function AssistantCard({ assistant, documentCount, userRole = 'TEACHER',view='cards' }: AssistantCardProps) {
     const t = useTranslations('common');
     // Students go to chat, teachers go to management
     const href = userRole === 'STUDENT'
@@ -20,20 +21,21 @@ export function AssistantCard({ assistant, documentCount, userRole = 'TEACHER' }
 
     return (
         <Link href={href} className="block h-full">
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full flex flex-col">
-                <CardHeader>
-                    <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-2">
+            <Card className={'hover:shadow-lg transition-shadow cursor-pointer h-full flex flex-col '+(view==='list'?'lg:flex-row':'')}>
+                <CardHeader className={view==='list'?'lg:w-1/2 min-w-0':undefined}>
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
                             <Bot className="h-5 w-5 text-primary shrink-0" />
-                            <CardTitle className="text-lg line-clamp-1">{assistant.name}</CardTitle>
+                            <CardTitle className={'text-lg '+(view==='list'?'break-words':'line-clamp-1')} title={assistant.name}>{assistant.name}</CardTitle>
                         </div>
+                        {userRole!=='STUDENT'&&assistant.workflowStatus&&<Badge variant="outline">{{DRAFT:'Borrador',REVIEW:'En revisión',PUBLISHED:'Publicado',DISABLED:'Desactivado'}[assistant.workflowStatus]??assistant.workflowStatus}</Badge>}
                         {assistant.isPublic === 1 && (
                             <Badge variant="secondary" className="shrink-0">{t('public')}</Badge>
                         )}
                     </div>
                 </CardHeader>
 
-                <CardContent className="flex-1 flex flex-col">
+                <CardContent className={'flex-1 min-w-0 flex flex-col '+(view==='list'?'lg:pt-6':'')}>
                     {assistant.description ? (
                         <p className="text-gray-600 text-sm line-clamp-3 mb-auto">{assistant.description}</p>
                     ) : (

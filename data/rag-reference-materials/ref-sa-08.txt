@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGB Servicios Administrativos | Ámbito de Ciencias Aplicadas II
+Caso REF-SA-08 · ámbito
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: La tabla del experimento ficticio registra los valores 2, 4 y 6. Se define media como suma de valores dividida entre número de datos.
+Actividad: ¿Cuál es la media de los tres datos ficticios?
+Solución del ejercicio: La media es 4: (2 + 4 + 6) / 3 = 4.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

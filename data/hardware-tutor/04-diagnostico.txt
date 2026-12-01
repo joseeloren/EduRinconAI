@@ -1,0 +1,4 @@
+Diagnóstico razonado de un equipo ficticio
+Un diagnóstico empieza por describir el síntoma y las condiciones: desde cuándo sucede, qué estaba haciendo el usuario, si es reproducible y qué cambió. Después se propone una hipótesis y una comprobación segura que la pueda apoyar o debilitar. Una comprobación debe cambiar una sola condición cuando sea posible.
+El historial importa: si una pantalla y su cable ya se comprobaron con otro equipo, se parte de ese resultado y se analiza otra posibilidad. No se repite una lista fija de pasos. Si la observación contradice la hipótesis, se revisa el razonamiento en vez de declarar una reparación confirmada.
+La carga de CPU, el uso de memoria, la actividad del disco, el espacio disponible y la temperatura son observaciones posibles según el caso. Una utilización alta no implica automáticamente que el componente esté averiado. Una temperatura se interpreta con las especificaciones del equipo, sin inventar umbrales universales.

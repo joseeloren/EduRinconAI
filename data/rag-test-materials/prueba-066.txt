@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+CIFP Los Gladiolos | 1º CFGS Prótesis Dentales
+Tema: Prótesis Completas
+Ficha: PRUEBA-066 · Inventario del laboratorio ficticio
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Hay 12 modelos de práctica; se incorporan 3 y se retiran 2. Solo se cuenta material de simulación, sin pacientes.
+Actividad: ¿Cuántos modelos quedan en el laboratorio ficticio?
+Solución del ejercicio: Quedan 13 modelos: 12 + 3 - 2 = 13.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

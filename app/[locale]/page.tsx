@@ -1,8 +1,8 @@
 import { redirect } from '@/i18n/navigation';
-import { auth } from '@/auth';
+import { passwordChangeSession } from '@/auth';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
-    const session = await auth();
+    const session = await passwordChangeSession();
     const { locale } = await params;
 
     if (!session?.user) {
@@ -10,6 +10,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         return;
     }
 
+    if(session.user.mustChangePassword){redirect({href:'/account/password',locale});return;}
     // Redirect based on role
     if (session.user.role === 'ADMIN') {
         redirect({ href: '/admin', locale });

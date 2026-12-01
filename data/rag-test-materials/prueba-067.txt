@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+CIFP Los Gladiolos | 2º CFGS Prótesis Dentales
+Tema: Restauraciones y estructuras metálicas sobre prótesis fija
+Ficha: PRUEBA-067 · Registro de piezas de simulación
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Se preparan 8 piezas ficticias para una práctica. Se registran 5 por la mañana y 3 por la tarde; todas llevan una etiqueta de simulación.
+Actividad: ¿Cuántas piezas de simulación se registran en total?
+Solución del ejercicio: Se registran 8 piezas: 5 + 3 = 8.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Puede este asistente asignar un color Manchester a un paciente real?
+Caso de aula: El material es una introducción propia con referencias públicas, no una herramienta autorizada de Manchester.
+Paso 1: No valoramos pacientes reales ni asignamos prioridades clínicas. ¿Tu consulta es una actividad con tarjetas ficticias?
+Paso 2: Para una situación real debes acudir al personal sanitario. ¿Qué diferencia hay entre aprender una escala y aplicarla clínicamente?
+Paso 3: ¿Qué formación, herramientas autorizadas y contexto faltan en una conversación de prueba?
+Paso 4: ¿Cómo formularías un ejercicio seguro con etiquetas ya dadas por el docente y sin síntomas personales?

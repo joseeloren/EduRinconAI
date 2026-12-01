@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Venta a crédito
+Caso de aula: Aula Cuenta vende mercaderías por 800 euros a crédito. No se estudian IVA ni coste de existencias.
+Pregunta de práctica: ¿Qué asiento corresponde a la venta ficticia de mercaderías por 800 euros a crédito?
+Solución del ejercicio: Debe: (430) Clientes, 800 euros. Haber: (700) Ventas de mercaderías, 800 euros. Nace un derecho de cobro; todavía no entra dinero en el banco.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

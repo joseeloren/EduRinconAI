@@ -1,4 +1,4 @@
-# EduRinconAI
+# MentorIA-FP
 
 Plataforma educativa con asistentes IA personalizados para el IES El Rincón.
 
@@ -43,7 +43,7 @@ Edita `.env.local` con tus configuraciones:
 
 ```env
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/edurinconai"
-NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_URL="http://localhost:3301"
 NEXTAUTH_SECRET="tu-clave-secreta-aleatoria-minimo-32-caracteres"
 LLM_API_BASE_URL="http://tu-vdi-ip:11434/v1"
 LLM_MODEL_NAME="llama3.2"
@@ -69,7 +69,7 @@ npm run db:migrate
 npm run dev
 ```
 
-La aplicación estará disponible en [http://localhost:3000](http://localhost:3000)
+La aplicación estará disponible en [http://localhost:3301](http://localhost:3301)
 
 ## 📁 Estructura del Proyecto
 
@@ -101,42 +101,9 @@ EduRinconAI/
 └── package.json          # Dependencies
 ```
 
-## 🔐 Usuarios de Prueba
+## Autenticación y registro
 
-Para probar la aplicación, necesitarás crear usuarios en la base de datos. Aquí hay un script de ejemplo:
-
-```typescript
-import bcrypt from 'bcryptjs';
-import { db } from './db';
-import { users } from './db/schema';
-
-async function seed() {
-  const hashedPassword = await bcrypt.hash('password', 10);
-
-  await db.insert(users).values([
-    {
-      email: 'admin@iesrincon.es',
-      name: 'Admin',
-      role: 'ADMIN',
-      passwordHash: hashedPassword,
-    },
-    {
-      email: 'teacher@iesrincon.es',
-      name: 'Profesor Demo',
-      role: 'TEACHER',
-      passwordHash: hashedPassword,
-    },
-    {
-      email: 'student@iesrincon.es',
-      name: 'Alumno Demo',
-      role: 'STUDENT',
-      passwordHash: hashedPassword,
-    },
-  ]);
-}
-
-seed();
-```
+Configura `ADMIN_PASSWORD` en `.env.local` y ejecuta `npm run db:migrate:registration` y `npm run admin:setup`. El administrador es `josefranciscolorenzo`. Desde Usuarios puedes crear centros y cursos, revisar los registros y aprobar profesores y alumnos. Consulta [la guía de autenticación](docs/AUTHENTICATION.md) para la instalación y las cuentas anteriores.
 
 ## 🎯 Flujo de Trabajo
 
@@ -209,3 +176,7 @@ Este es un proyecto educativo para el IES El Rincón. Para contribuir, contacta 
 ## 📄 Licencia
 
 Proyecto educativo - IES El Rincón © 2026
+
+## Registro y aprobación de cuentas
+
+Consulta [la configuración de autenticación](docs/AUTHENTICATION.md) para activar el administrador `josefranciscolorenzo`, crear centros y cursos y aprobar los registros de profesores y alumnos.

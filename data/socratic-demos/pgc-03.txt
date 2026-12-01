@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué asiento tiene la compra ficticia de mercaderías por 500 euros pendiente de pago?
+Caso de aula: Aula Cuenta recibe mercaderías por 500 euros y deja la factura pendiente. Sin IVA en la simulación.
+Paso 1: ¿Se ha pagado ya la compra o existe una obligación pendiente con otra empresa?
+Paso 2: Distingue adquirir mercaderías de pagar. ¿Qué deuda aparece al aplazar el pago?
+Paso 3: ¿Qué familias de cuentas consultarías para la compra y para la deuda comercial?
+Paso 4: ¿Tu asiento reconoce la deuda sin inventar una salida bancaria? Explica tu razonamiento.

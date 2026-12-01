@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect,useRef } from 'react';
+import { AdmissionProgress } from './admission-progress';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -29,17 +30,21 @@ export function QuizModal({ chatId, onClose }: QuizModalProps) {
     const [score, setScore] = useState(0);
     const [quizCompleted, setQuizCompleted] = useState(false);
     const locale = useLocale();
+    const [requestId,setRequestId]=useState<string|null>(null);
+    const abortRef=useRef<AbortController|null>(null);
 
     const fetchQuiz = async () => {
         setLoading(true);
         setError(null);
         try {
-            const res = await fetch(`/api/chat/${chatId}/quiz`);
-            if (!res.ok) throw new Error('Failed to generate quiz');
+            abortRef.current?.abort();const controller=new AbortController();abortRef.current=controller;
+            const id=crypto.randomUUID();setRequestId(id);
+            const res = await fetch(`/api/chat/${chatId}/quiz`,{headers:{'x-inference-request-id':id},signal:controller.signal});
+            if (!res.ok) {const body=await res.json();throw new Error(body.error??'Failed to generate quiz');}
             const data = await res.json();
             setQuiz(data);
         } catch (err) {
-            setError(locale === 'en' ? 'Could not generate quiz. Try talking more first!' : 'No se pudo generar el quiz. ¡Intenta hablar más primero!');
+            setError(err instanceof Error?err.message:(locale === 'en' ? 'Could not generate quiz.' : 'No se pudo generar el quiz.'));
         } finally {
             setLoading(false);
         }
@@ -47,6 +52,7 @@ export function QuizModal({ chatId, onClose }: QuizModalProps) {
 
     useEffect(() => {
         fetchQuiz();
+        return()=>abortRef.current?.abort();
     }, [chatId]);
 
     const handleOptionSelect = (index: number) => {
@@ -93,6 +99,7 @@ export function QuizModal({ chatId, onClose }: QuizModalProps) {
                 </CardHeader>
 
                 <CardContent className="p-6">
+                    <AdmissionProgress id={requestId} busy={loading} onCancel={()=>abortRef.current?.abort()}/>
                     {loading ? (
                         <div className="flex flex-col items-center justify-center py-12 gap-4">
                             <Loader2 className="w-12 h-12 text-blue-600 animate-spin" />

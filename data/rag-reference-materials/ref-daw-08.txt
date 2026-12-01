@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Desarrollo de Aplicaciones Web | Despliegue de aplicaciones web
+Caso REF-DAW-08 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El despliegue ficticio separa un entorno de pruebas y otro de producción. Una migración solo se ha ensayado en pruebas y no está aprobada para producción.
+Actividad: ¿Puede marcarse la migración como aplicada en producción?
+Solución del ejercicio: No. Haberla ensayado en pruebas no acredita que esté aprobada ni aplicada en producción.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

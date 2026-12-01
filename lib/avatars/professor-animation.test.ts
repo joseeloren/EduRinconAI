@@ -1,0 +1,31 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {Vector3} from 'three';
+import {professorAnimationFiles,professorClip,createProfessorAnimation} from './professor-animation';
+afterEach(()=>vi.unstubAllGlobals());
+it('recupera los clips originales con brazos bajos, sin desplazamientos y pausa sin T-pose',async()=>{
+ vi.stubGlobal('self',globalThis);vi.stubGlobal('createImageBitmap',async()=>({width:1,height:1,close(){}}));
+ const load=async(path:string)=>{const b=readFileSync(path);return new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'');};
+ const original=readFileSync('public/models/profe.glb'),gltf=await load('public/models/profe.glb');
+ const point=(name:string)=>{gltf.scene.updateMatrixWorld(true);return gltf.scene.getObjectByName(name)!.getWorldPosition(new Vector3());};
+ const originalPose=gltf.scene.getObjectByName('LeftArm')!.quaternion.clone(),positions=new Map<string,Vector3>();
+ gltf.scene.traverse(node=>positions.set(node.uuid,node.position.clone()));
+ const clips=await Promise.all([professorAnimationFiles.idle,professorAnimationFiles.talking].map(files=>Promise.all(files.map(async name=>{
+  const data=await load('public/animations/'+name+'.glb'),before=JSON.stringify(data.animations[0].toJSON()),clip=professorClip(data.animations[0],gltf.scene,name);
+  expect(clip.tracks.every(t=>t.name.endsWith('.quaternion'))).toBe(true);expect(clip.duration).toBeGreaterThan(1);
+  expect(JSON.stringify(data.animations[0].toJSON())).toBe(before);return clip;
+ }))));
+ const native=createProfessorAnimation(gltf.scene,clips[0],clips[1]);
+ for(const side of ['Left','Right'])expect(point(side+'Hand').y).toBeLessThan(point(side+'Shoulder').y-.2);
+ const initial=gltf.scene.getObjectByName('LeftArm')!.quaternion.clone();
+ for(let i=0;i<60;i++)native.update(1/60,false,true);
+ expect(gltf.scene.getObjectByName('LeftArm')!.quaternion.equals(initial)).toBe(false);
+ const paused=gltf.scene.getObjectByName('LeftArm')!.quaternion.clone();
+ native.update(10,true,false);expect(gltf.scene.getObjectByName('LeftArm')!.quaternion.equals(paused)).toBe(true);
+ for(let i=0;i<120;i++)native.update(1/60,true,true);
+ expect(gltf.scene.getObjectByName('LeftArm')!.quaternion.equals(paused)).toBe(false);
+ gltf.scene.traverse(node=>expect(node.position.equals(positions.get(node.uuid)!)).toBe(true));
+ native.dispose();expect(gltf.scene.getObjectByName('LeftArm')!.quaternion.equals(originalPose)).toBe(true);
+ expect(readFileSync('public/models/profe.glb').equals(original)).toBe(true);
+});

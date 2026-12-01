@@ -1,0 +1,24 @@
+[Unit]
+Description=MentorIA AVTR-1 portrait renderer
+After=network.target
+
+[Service]
+Type=simple
+User=isard
+WorkingDirectory=/home/isard/avtr1-pilot/source
+Environment=RATTLER_CACHE_DIR=/home/isard/avtr1-pilot/cache
+Environment=HF_HOME=/home/isard/avtr1-pilot/huggingface
+Environment=AVTR1_LOCAL_STORAGE=/home/isard/avtr1-pilot/artifacts
+Environment=HF_HUB_OFFLINE=1
+Environment=AVTR1_PORTRAIT=/home/isard/avtr1-pilot/input/portrait.png
+Environment=AVTR1_IDLE_VIDEO=/home/isard/avtr1-pilot/output/mentoria-idle.mp4
+EnvironmentFile=/etc/mentoria-avtr1.env
+ExecStart=/home/isard/avtr1-pilot/bin/pixi run --locked -e renderer python /home/isard/avtr1-pilot/mentoria-service.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

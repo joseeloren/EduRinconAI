@@ -1,0 +1,16 @@
+import { describe,it,expect } from 'vitest';
+import { INSTRUMENT,answersSchema,commandSchema,observationSchema,allowedCommand,observedSeconds,observationTime } from './instrument';
+const answers={usefulness:1,understanding:5,autonomy:null,satisfaction:3,achievement:'partly',comment:' prueba '};
+const id='c810f48d-e30d-43ad-9a1e-9f943f5ac972';
+describe('voluntary perceived help instrument',()=>{
+ it('keeps old answers compatible and makes cloud consent optional and explicitly boolean',()=>{expect(answersSchema.safeParse(answers).success).toBe(true);expect(answersSchema.safeParse({...answers,wordCloudConsent:true}).success).toBe(true);expect(answersSchema.safeParse({...answers,wordCloudConsent:'true'}).success).toBe(false);});
+ it('interprets raw database observation timestamps as UTC, independently of server locale',()=>{expect(observationTime('2026-10-16 10:00:00.123')?.toISOString()).toBe('2026-10-16T10:00:00.123Z');expect(observationTime(null)).toBeNull();});
+ it('keeps unable to rate distinct from zero',()=>{expect(answersSchema.parse(answers)).toEqual({...answers,comment:'prueba'});expect(answersSchema.safeParse({...answers,usefulness:0}).success).toBe(false);});
+ it('rejects out of range, fractions and coercion',()=>{for(const n of [6,-1,2.5,'5'])expect(answersSchema.safeParse({...answers,satisfaction:n}).success).toBe(false);});
+ it('bounds comments and rejects client scope',()=>{expect(answersSchema.safeParse({...answers,comment:'a'.repeat(1001)}).success).toBe(false);expect(answersSchema.safeParse({...answers,centreId:id}).success).toBe(false);});
+ it('requires the current instrument and an explicit revision',()=>{const cmd={commandId:id,expectedRevision:0,instrument:INSTRUMENT,action:'submit',answers};expect(commandSchema.safeParse(cmd).success).toBe(true);expect(commandSchema.safeParse({...cmd,instrument:'fake'}).success).toBe(false);expect(commandSchema.safeParse({...cmd,expectedRevision:-1}).success).toBe(false);});
+ it('never treats skipped or finish as an answered questionnaire',()=>{const cmd={commandId:id,expectedRevision:0,instrument:INSTRUMENT,action:'skip'};expect(commandSchema.safeParse(cmd).success).toBe(true);expect(commandSchema.safeParse({...cmd,answers}).success).toBe(false);expect(commandSchema.safeParse({...cmd,action:'submit'}).success).toBe(false);});
+ it('requires explicit correction once submitted',()=>{expect(allowedCommand('SUBMITTED','correct')).toBe(true);for(const a of ['draft','skip','submit'])expect(allowedCommand('SUBMITTED',a)).toBe(false);expect(allowedCommand('DRAFT','correct')).toBe(false);expect(allowedCommand('SKIPPED','submit')).toBe(true);});
+ it('accepts only bounded observations with unique IDs and no content',()=>{expect(observationSchema.safeParse({eventId:id,kind:'active'}).success).toBe(true);expect(observationSchema.safeParse({eventId:id,kind:'active',text:'secret'}).success).toBe(false);});
+ it('does not equate elapsed absence with observed activity',()=>{const now=new Date('2026-10-16T10:00:00Z');expect(observedSeconds(null,now)).toBe(0);for(const seconds of [-5,5,60,3600])expect(observedSeconds(new Date(+now-seconds*1000),now)).toBe(0);expect(observedSeconds(new Date(+now-15000),now)).toBe(15);});
+});

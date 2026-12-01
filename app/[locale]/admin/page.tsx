@@ -1,3 +1,5 @@
+import { Link } from '@/i18n/navigation';
+import { GuideCard } from '@/components/guide/guide-card';
 import { auth } from '@/auth';
 import { redirect } from '@/i18n/navigation';
 import { db } from '@/db';
@@ -5,6 +7,7 @@ import { users, assistants } from '@/db/schema';
 import { eq, count } from 'drizzle-orm';
 import { Users, Bot, FileText, GraduationCap } from 'lucide-react';
 import { Navbar } from '@/components/ui/navbar';
+import { VersionHistory } from '@/components/admin/version-history';
 import { getTranslations } from 'next-intl/server';
 
 export default async function AdminDashboard({ params }: { params: Promise<{ locale: string }> }) {
@@ -53,6 +56,10 @@ export default async function AdminDashboard({ params }: { params: Promise<{ loc
                         <p className="text-gray-600">{t('admin.subtitle')}</p>
                     </div>
 
+                    <GuideCard role={session.user.role === 'ADMIN' ? 'ADMIN' : 'TEACHER'} />
+
+                    <Link href="/admin/operations" className="mb-8 block rounded-xl border bg-white p-5 font-semibold text-blue-700 hover:underline">Estado del servicio, copias e incidencias</Link>
+
                     {/* Stats Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
                         <div className="bg-white rounded-xl p-6 shadow-md border border-gray-100">
@@ -91,6 +98,8 @@ export default async function AdminDashboard({ params }: { params: Promise<{ loc
                             </div>
                         </div>
                     </div>
+
+                    <div className="mb-8"><VersionHistory preview /></div>
 
                     {/* Recent Users */}
                     <div className="bg-white rounded-xl shadow-md border border-gray-100">

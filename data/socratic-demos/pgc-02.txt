@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cómo se registra la compra ficticia de mercaderías por 300 euros pagada desde caja?
+Caso de aula: Aula Cuenta compra mercaderías por 300 euros y paga desde caja. El ejercicio omite IVA.
+Paso 1: Antes de escribir el asiento, ¿qué se adquiere y con qué medio se paga?
+Paso 2: Separa la compra y la variación de tesorería. ¿Qué elemento aumenta y cuál disminuye?
+Paso 3: Busca las cuentas adecuadas en el cuadro del PGC. ¿En qué columna situarías cada movimiento?
+Paso 4: ¿Coinciden los importes de ambas columnas y refleja tu propuesta la salida de efectivo?

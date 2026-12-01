@@ -1,0 +1,3 @@
+import {z} from 'zod';import {libraryRoute,libraryJson} from '@/lib/pedagogy/http';import {bindingSelection} from '@/lib/pedagogy/binding';
+export const runtime='nodejs';
+export function GET(request:Request){return libraryRoute(async a=>{const url=new URL(request.url),centre=z.string().uuid().nullable().parse(url.searchParams.get('centreId')),assistant=z.string().uuid().optional().parse(url.searchParams.get('assistantId')??undefined),version=z.string().uuid().optional().parse(url.searchParams.get('versionId')??undefined);return libraryJson(await bindingSelection(a,centre,assistant,version));});}

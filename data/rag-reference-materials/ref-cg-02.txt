@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Cocina y Gastronomía | Preelaboración y conservación de alimentos
+Caso REF-CG-02 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: En una práctica de cálculo se parte de 1000 g y se obtienen 800 g aprovechables. Rendimiento se define como peso aprovechable dividido por peso inicial, por 100.
+Actividad: ¿Cuál es el rendimiento de la preparación ficticia?
+Solución del ejercicio: El rendimiento es del 80 %: 800 / 1000 × 100 = 80 %. No se especifica un procedimiento real de conservación.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

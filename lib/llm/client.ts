@@ -2,7 +2,10 @@ import OpenAI from 'openai';
 
 
 
-// Helper to ensure baseURL ends with /v1 for OpenAI compatibility
+/**
+ * Ensures the API base URL is properly formatted for OpenAI SDK compatibility.
+ * @returns The formatted base URL (always ending with /v1).
+ */
 const getBaseURL = () => {
     let url = process.env.LLM_API_BASE_URL || 'http://localhost:11434';
     if (!url.endsWith('/v1')) {
@@ -11,7 +14,9 @@ const getBaseURL = () => {
     return url;
 };
 
-// Create OpenAI client configured for Ollama/LocalAI
+/**
+ * Global OpenAI client instance configured for local models (e.g., Ollama or LM Studio).
+ */
 export const llmClient = new OpenAI({
     baseURL: getBaseURL(),
     apiKey: process.env.LLM_API_KEY || 'ollama', // Ollama doesn't require a real API key

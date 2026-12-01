@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Asistencia a la Dirección | Organización de eventos empresariales
+Caso REF-AD-09 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El plano ficticio ofrece 30 plazas y registra 22 reservas de simulación. Cada reserva ocupa una plaza.
+Actividad: ¿Cuántas plazas quedan libres en el evento de aula?
+Solución del ejercicio: Quedan ocho plazas libres: 30 - 22 = 8.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

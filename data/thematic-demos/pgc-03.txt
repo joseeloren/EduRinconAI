@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Compra a crédito
+Caso de aula: Aula Cuenta recibe mercaderías por 500 euros y deja la factura pendiente. Sin IVA en la simulación.
+Pregunta de práctica: ¿Qué asiento tiene la compra ficticia de mercaderías por 500 euros pendiente de pago?
+Solución del ejercicio: Debe: (600) Compras de mercaderías, 500 euros. Haber: (400) Proveedores, 500 euros. El ejercicio reconoce una deuda comercial; no registra un pago bancario todavía.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

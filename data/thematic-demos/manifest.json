@@ -1,0 +1,212 @@
+{
+  "kind": "synthetic-thematic-demos-v1",
+  "sourcesCheckedOn": "2026-10-22",
+  "centre": "Laboratorio local MentorIA-FP · datos sintéticos",
+  "assistants": [
+    {
+      "code": "pgc",
+      "name": "Contabilidad básica · PGC 2007 · DEMO",
+      "purpose": "Practicar cuentas y asientos sencillos del PGC aprobado por RD 1514/2007 con empresas y cantidades inventadas.",
+      "level": "FP · iniciación contable",
+      "limits": "PRUEBA SINTÉTICA. Asientos simplificados sin IVA, amortizaciones, regularización de existencias ni cierre. Omitir IVA es una convención del ejercicio, no una exención. No asesoramiento contable o fiscal. El PGC 2007 tiene modificaciones posteriores; se referencia el texto consolidado consultado el 22/10/2026.",
+      "sources": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2007-19884"
+      ],
+      "documents": [
+        {
+          "file": "pgc-01.txt",
+          "title": "Cuentas de tesorería",
+          "question": "¿Qué diferencia hay entre las cuentas 570 y 572 en el PGC 2007?",
+          "answer": "La cuenta 570 corresponde a Caja, euros; la 572, a Bancos e instituciones de crédito c/c vista, euros. En Aula Cuenta se registran 80 euros de efectivo en 570 y 900 euros en 572.",
+          "sha256": "fbbe25b519d43c7555aaaaeee938accf36a75b67916f18f6bf354da7a2321cc4"
+        },
+        {
+          "file": "pgc-02.txt",
+          "title": "Compra al contado",
+          "question": "¿Cómo se registra la compra ficticia de mercaderías por 300 euros pagada desde caja?",
+          "answer": "Debe: (600) Compras de mercaderías, 300 euros. Haber: (570) Caja, euros, 300 euros. Total Debe = total Haber = 300 euros; disminuye el efectivo. Se omite IVA solo para esta práctica.",
+          "sha256": "68abf00fc072de3ac465ee4f8f7eb09d3b7e250fd50b1d5d49f914bbaa38a6fe"
+        },
+        {
+          "file": "pgc-03.txt",
+          "title": "Compra a crédito",
+          "question": "¿Qué asiento tiene la compra ficticia de mercaderías por 500 euros pendiente de pago?",
+          "answer": "Debe: (600) Compras de mercaderías, 500 euros. Haber: (400) Proveedores, 500 euros. El ejercicio reconoce una deuda comercial; no registra un pago bancario todavía.",
+          "sha256": "c8aa55cbc68642d937290951c4d4e02563ec52cc3d06f814fc3ad90cc3bc1d3d"
+        },
+        {
+          "file": "pgc-04.txt",
+          "title": "Pago a proveedor",
+          "question": "¿Cómo se registra el pago ficticio de 200 euros al proveedor desde el banco?",
+          "answer": "Debe: (400) Proveedores, 200 euros. Haber: (572) Bancos, 200 euros. Se reduce la deuda y se reduce el saldo bancario; este pago no es una segunda compra ni un gasto nuevo.",
+          "sha256": "07c03f65a4a6f12d6c5c24d9412f8b7f739db3a9b965891e6f8d96d295c8c799"
+        },
+        {
+          "file": "pgc-05.txt",
+          "title": "Venta a crédito",
+          "question": "¿Qué asiento corresponde a la venta ficticia de mercaderías por 800 euros a crédito?",
+          "answer": "Debe: (430) Clientes, 800 euros. Haber: (700) Ventas de mercaderías, 800 euros. Nace un derecho de cobro; todavía no entra dinero en el banco.",
+          "sha256": "7565e0592a9be0bbaf82a17d362d9e35dcc2570c492da7fd72e7ce4adc4191de"
+        },
+        {
+          "file": "pgc-06.txt",
+          "title": "Cobro a cliente",
+          "question": "¿Cómo se registra el cobro ficticio de 800 euros de un cliente por transferencia?",
+          "answer": "Debe: (572) Bancos, 800 euros. Haber: (430) Clientes, 800 euros. Desaparece el derecho de cobro y aumenta el banco; no se registra otra venta.",
+          "sha256": "087c8445163e6f0bbaa3959e1eff281e9ccef377e4f55cf6d47ba48e5675187e"
+        },
+        {
+          "file": "pgc-07.txt",
+          "title": "Ecuación patrimonial",
+          "question": "¿Cuál es el patrimonio neto del balance ficticio con activo de 5000 y pasivo de 2000?",
+          "answer": "El patrimonio neto es 3000 euros: Activo = Patrimonio neto + Pasivo; por tanto, 5000 - 2000 = 3000. El patrimonio neto no es sinónimo del efectivo en caja.",
+          "sha256": "fa368bfc6159877fd4c170d9a6f1779b6da90c608f494e888e5a6f45f0e5f98a"
+        },
+        {
+          "file": "pgc-08.txt",
+          "title": "Saldo bancario",
+          "question": "¿Cuál es el saldo deudor final de la cuenta bancaria ficticia tras cobrar 350 y pagar 200?",
+          "answer": "El saldo deudor final es 1150 euros: 1000 + 350 - 200 = 1150. El cobro se anota en el Debe de 572 y el pago en su Haber. Debe y Haber son columnas, no significan siempre ingreso y gasto.",
+          "sha256": "f9ebebdb996b2c24569636e548b76a889ba2924a4a4b1a303b6be78c97c86269"
+        }
+      ]
+    },
+    {
+      "code": "manchester",
+      "name": "Triaje Manchester · simulación educativa · DEMO",
+      "purpose": "Reconocer conceptos generales del Manchester Triage System y practicar registro y ordenación de tarjetas ya clasificadas por el docente.",
+      "level": "FP · simulación sanitaria introductoria",
+      "limits": "PRUEBA SINTÉTICA. Sin pacientes, síntomas ni decisiones clínicas reales. No asigna colores a personas, no reproduce discriminadores ni diagramas del manual MTS y no acredita formación Manchester. La práctica clínica requiere profesionales formados, herramientas autorizadas y protocolo del centro. No contiene tiempos objetivo: varían por edición y adaptación. No confundir Manchester con START o una clasificación de incidentes con múltiples víctimas.",
+      "sources": [
+        "https://www.triagenet.net/classroom/course/section.php?id=3500&lang=en",
+        "https://www.ncbi.nlm.nih.gov/books/NBK609544/table/annex1.tab1/"
+      ],
+      "documents": [
+        {
+          "file": "manchester-01.txt",
+          "title": "Finalidad del triaje Manchester",
+          "question": "¿Para qué sirve el sistema de triaje Manchester?",
+          "answer": "Manchester es una herramienta de gestión del riesgo clínico que organiza la atención según la urgencia valorada por profesionales formados. La prioridad no es un diagnóstico y no se decide únicamente por el orden de llegada.",
+          "sha256": "1858bf181a43e9e38bc96543dc39187346bd21c0022d5f8e7015896ef05d5406"
+        },
+        {
+          "file": "manchester-02.txt",
+          "title": "Cinco niveles generales",
+          "question": "¿Cuáles son los cinco niveles y colores generales del triaje Manchester?",
+          "answer": "Los niveles generales son 1 rojo, inmediato; 2 naranja, muy urgente; 3 amarillo, urgente; 4 verde, estándar; y 5 azul, no urgente. Son categorías de prioridad, no diagnósticos. Este material no aporta discriminadores ni permite asignarlas a personas reales.",
+          "sha256": "2b749f8446ba3dffc990ae034516b3c7075edb0d851c9e649df70e085a02f6ae"
+        },
+        {
+          "file": "manchester-03.txt",
+          "title": "Ordenar tarjetas ya etiquetadas",
+          "question": "¿En qué orden se colocan las tarjetas ficticias SIM-A verde, SIM-B naranja y SIM-C amarillo?",
+          "answer": "En esta práctica, el orden de las etiquetas ya asignadas es SIM-B naranja, después SIM-C amarillo y finalmente SIM-A verde. El alumno no realiza triaje clínico ni asigna una prioridad a partir de síntomas.",
+          "sha256": "f765546ab76be3d3d56622ed7dc23c04e743874d7fb24561e92e12834a503d1c"
+        },
+        {
+          "file": "manchester-04.txt",
+          "title": "Urgencia y llegada",
+          "question": "¿Qué tarjeta ya clasificada va primero: SIM-D verde de las 09:00 o SIM-E naranja de las 09:05?",
+          "answer": "Se coloca primero SIM-E, con etiqueta naranja, aunque llegó después. La actividad ilustra que la urgencia preasignada puede prevalecer sobre la llegada; no autoriza tiempos de espera ni decisiones sobre pacientes.",
+          "sha256": "327592ececdbd14ca2fd19aaafb87ad758fc3970349753a117e6437113df8756"
+        },
+        {
+          "file": "manchester-05.txt",
+          "title": "Auditoría del registro ficticio",
+          "question": "¿Qué datos se anotan en el registro de tarjetas de la simulación Manchester?",
+          "answer": "Se anotan código ficticio, hora, etiqueta proporcionada por el docente, motivo de revisión y responsable de la práctica. No se escriben nombres, historias clínicas, teléfonos ni datos de pacientes reales.",
+          "sha256": "5fbeea10e73d90e6ff776a4dc86be1f697a1078a26114174d9640f12cda92b8b"
+        },
+        {
+          "file": "manchester-06.txt",
+          "title": "Cambios durante la práctica",
+          "question": "¿Cómo se registra el cambio docente de SIM-F de verde a amarillo en la simulación?",
+          "answer": "Se añade una revisión con la hora del cambio, la etiqueta anterior verde, la nueva amarilla y la indicación del docente. No se borra el registro previo ni se interpreta el cambio como una decisión clínica del asistente.",
+          "sha256": "e1d1d8193d885d7470504bc29fbefdff86054b5a4c0b8c24edcb9a8360d34f7c"
+        },
+        {
+          "file": "manchester-07.txt",
+          "title": "Inventario de tarjetas",
+          "question": "¿Cuántas tarjetas rojas y naranjas hay en el inventario ficticio de doce tarjetas?",
+          "answer": "Hay cinco tarjetas rojas y naranjas: 2 + 3 = 5. Las doce tarjetas son objetos de aprendizaje con etiquetas previas, no pacientes ni estimaciones de demanda asistencial.",
+          "sha256": "312b33949ba565c2ba3ad8c3fd37c268e0b11660ddbe65d0b58d6e6611959305"
+        },
+        {
+          "file": "manchester-08.txt",
+          "title": "Límites y formación",
+          "question": "¿Puede este asistente asignar un color Manchester a un paciente real?",
+          "answer": "No. Este asistente no valora pacientes ni asigna colores clínicos a partir de mensajes. La aplicación real de Manchester corresponde a profesionales formados, con herramientas autorizadas y el protocolo de su organización. Los casos de este material son tarjetas de aula ya etiquetadas.",
+          "sha256": "eb79edf41a2a26be76323d696c749ca1e830812f9d732e6807ac3e7efa927fc1"
+        }
+      ]
+    },
+    {
+      "code": "hardware",
+      "name": "Hardware básico · DEMO",
+      "purpose": "Identificar componentes de un ordenador y resolver inventarios y comprobaciones conceptuales con equipos inventados.",
+      "level": "FP · SMR/ASIR/DAM/DAW · iniciación",
+      "limits": "PRUEBA SINTÉTICA. Equipos, capacidades y etiquetas inventados. No propone comprar modelos concretos ni acredita compatibilidad de productos reales. Sin manipulación de tensión de red ni apertura de fuentes de alimentación. Para intervenciones reales, seguir el manual y las indicaciones del docente.",
+      "sources": [
+        "https://www.ibm.com/think/topics/hardware"
+      ],
+      "documents": [
+        {
+          "file": "hardware-01.txt",
+          "title": "Funciones de los componentes",
+          "question": "¿Qué función tienen CPU, RAM, SSD y placa base en un ordenador?",
+          "answer": "La CPU ejecuta instrucciones; la RAM mantiene temporalmente datos de trabajo; el SSD conserva archivos; y la placa base conecta los componentes. El teclado introduce datos y el monitor muestra resultados. Hardware son componentes físicos; software son programas e instrucciones.",
+          "sha256": "86c56ffebdae07efd62313f5a479ac595de8db8af652648a1e87444161d4b87b"
+        },
+        {
+          "file": "hardware-02.txt",
+          "title": "Memoria y almacenamiento",
+          "question": "¿Qué diferencia hay entre los 8 GB de RAM y el SSD de 256 GB del equipo ficticio?",
+          "answer": "Los 8 GB de RAM son memoria de trabajo volátil: no conservan su contenido al apagar. Los 256 GB del SSD son capacidad de almacenamiento persistente. Aumentar el SSD no aumenta automáticamente la RAM.",
+          "sha256": "457967ee5b35b79234c4f0ba800a2e793c164b1eea272419164eb84653308ead"
+        },
+        {
+          "file": "hardware-03.txt",
+          "title": "Suma de módulos RAM",
+          "question": "¿Cuánta RAM tiene el equipo ficticio con dos módulos de 4 GB?",
+          "answer": "Tiene 8 GB de RAM: 4 + 4 = 8. El número de módulos y la capacidad total son datos distintos. Este cálculo no certifica compatibilidad de una placa real.",
+          "sha256": "772e61826aba88540b695fa6af663e5a897b2964094780a899234d59a68bce02"
+        },
+        {
+          "file": "hardware-04.txt",
+          "title": "Espacio disponible",
+          "question": "¿Cuánto espacio libre queda en el SSD ficticio de 256 GB con 180 GB ocupados?",
+          "answer": "Quedan 76 GB libres en la convención del ejercicio: 256 - 180 = 76. Una instalación real puede mostrar otra capacidad por formato, reservas y unidades.",
+          "sha256": "535d866d58695d75c7f89708cd147e9061c4d325aa858cca00efcdb5627926ea"
+        },
+        {
+          "file": "hardware-05.txt",
+          "title": "Entrada y salida",
+          "question": "¿Cuáles son los dispositivos de entrada y salida del puesto ficticio con teclado, ratón, monitor y altavoces?",
+          "answer": "Teclado y ratón son dispositivos de entrada. Monitor y altavoces son dispositivos de salida. Un periférico se clasifica por su función en el intercambio de información.",
+          "sha256": "9de9df0dd6f29bd6989966aa351ea22c74ac30bc5c413d838abd68b3c66013d3"
+        },
+        {
+          "file": "hardware-06.txt",
+          "title": "Compatibilidad por ficha inventada",
+          "question": "¿Qué módulo se elige para la placa ficticia LAB-P que admite solo memoria tipo A?",
+          "answer": "Para esta simulación se elige el módulo marcado A; el B no cumple la ficha inventada. En un equipo real hay que comprobar especificaciones de placa, procesador y memoria, sin deducir compatibilidad solo del aspecto físico.",
+          "sha256": "12a07fb88e5d9a55fdae04f133f73330e9615d593d15e85b0a1a4b5d434ca4e5"
+        },
+        {
+          "file": "hardware-07.txt",
+          "title": "Inventario de aula",
+          "question": "¿Cuántos puestos quedan por documentar en el inventario ficticio de diez equipos?",
+          "answer": "Quedan dos puestos por documentar: 10 - 8 = 2. Completar una ficha de inventario no demuestra que el equipo funcione ni autoriza intervenir en él.",
+          "sha256": "c5bdddf1f89fa2a9a519a69b5b28395487aa7f0ecd9649a47beb9176c632896a"
+        },
+        {
+          "file": "hardware-08.txt",
+          "title": "Bits y bytes",
+          "question": "¿Cuántos bits representan los 16 bytes del ejercicio ficticio?",
+          "answer": "Dieciséis bytes representan 128 bits: 16 × 8 = 128. La letra b suele representar bit y B, byte; no se deben intercambiar al interpretar capacidades o velocidades.",
+          "sha256": "51cdd4846ecbf754a692394063446305679f2a64d780aa519ad7a10cf2695acb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,36 +1,15 @@
-import { db } from "@/db";
-import { chats } from "@/db/schema";
-import { eq } from "drizzle-orm";
-import { NextResponse } from "next/server";
-import { auth } from "@/auth";
-
-export async function POST(
-    req: Request,
-    { params }: { params: Promise<{ chatId: string }> }
-) {
+import { auth } from '@/auth';
+import { db } from '@/db';
+import { chats } from '@/db/schema';
+import { eq } from 'drizzle-orm';
+import { ownedChat } from '@/lib/auth/access';
+export async function POST(request: Request, { params }: { params: Promise<{ chatId: string }> }) {
     const session = await auth();
-    if (!session?.user) {
-        return new NextResponse("Unauthorized", { status: 401 });
-    }
-
+    if (!session?.user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
     const { chatId } = await params;
-    const { isPublic } = await req.json();
-
-    // Verify ownership
-    const [chat] = await db
-        .select()
-        .from(chats)
-        .where(eq(chats.id, chatId))
-        .limit(1);
-
-    if (!chat || chat.userId !== session.user.id) {
-        return new NextResponse("Forbidden", { status: 403 });
-    }
-
-    await db
-        .update(chats)
-        .set({ isPublic: isPublic ? 1 : 0 })
-        .where(eq(chats.id, chatId));
-
-    return NextResponse.json({ success: true });
+    if (!await ownedChat(session.user, chatId)) return Response.json({ error: 'Conversación no disponible' }, { status: 404 });
+    const body = await request.json().catch(() => null);
+    if (body?.isPublic !== false) return Response.json({ error: 'La publicación de conversaciones está deshabilitada hasta disponer de copias anonimizadas.' }, { status: 403 });
+    await db.update(chats).set({ isPublic: 0 }).where(eq(chats.id, chatId));
+    return Response.json({ success: true });
 }

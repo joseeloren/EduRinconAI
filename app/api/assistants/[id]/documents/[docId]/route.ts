@@ -1,48 +1,13 @@
+import {boundedBody,BodyLimitError} from '@/lib/http/body';
 import { auth } from '@/auth';
-import { db } from '@/db';
-import { assistantDocuments, assistants } from '@/db/schema';
-import { eq, and } from 'drizzle-orm';
-
-export async function DELETE(
-    request: Request,
-    { params }: { params: Promise<{ id: string; docId: string }> }
-) {
-    try {
-        const session = await auth();
-        if (!session?.user) {
-            return Response.json({ error: 'Unauthorized' }, { status: 401 });
-        }
-
-        const { id: assistantId, docId } = await params;
-
-        // Verify assistant belongs to user (or admin)
-        const [assistant] = await db
-            .select()
-            .from(assistants)
-            .where(eq(assistants.id, assistantId))
-            .limit(1);
-
-        if (!assistant) {
-            return Response.json({ error: 'Assistant not found' }, { status: 404 });
-        }
-
-        if (session.user.role !== 'ADMIN' && assistant.createdById !== session.user.id) {
-            return Response.json({ error: 'Forbidden' }, { status: 403 });
-        }
-
-        // Delete document (cascade will handle chunks)
-        await db
-            .delete(assistantDocuments)
-            .where(
-                and(
-                    eq(assistantDocuments.id, docId),
-                    eq(assistantDocuments.assistantId, assistantId)
-                )
-            );
-
-        return Response.json({ success: true });
-    } catch (error) {
-        console.error('Document deletion error:', error);
-        return Response.json({ error: 'Failed to delete document' }, { status: 500 });
-    }
-}
+import { changeDocument,documentHistory,originalDocument } from '@/lib/ingestion/store';
+import { IngestionError } from '@/lib/ingestion/input';
+import { response,ingestionFailure } from '@/lib/ingestion/http';
+import { z } from 'zod';
+export const runtime='nodejs';
+type Context={params:Promise<{id:string;docId:string}>};
+export async function GET(request:Request,{params}:Context){const session=await auth();if(!session?.user)return response({error:'Inicia sesión.'},401);try{const {id,docId}=await params;const query=new URL(request.url).searchParams;const versionId=query.get('versionId')??undefined;
+ if(query.get('download')==='1'){if(!versionId)throw new IngestionError('SOURCE_NOT_AVAILABLE',404);const source=await originalDocument(session.user,id,docId,versionId);return new Response(new Uint8Array(source.original),{headers:{'Content-Type':'application/octet-stream','Content-Disposition':"attachment; filename=source."+source.fileType+"; filename*=UTF-8''"+encodeURIComponent(source.fileName),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});}
+ const offset=Number(query.get('offset')??0);if(!Number.isInteger(offset)||offset<0||offset>1000)throw new IngestionError('INVALID_FILE');return response(await documentHistory(session.user,id,docId,versionId,offset));}catch(error){return ingestionFailure(error);}}
+export async function POST(request:Request,{params}:Context){const session=await auth();if(!session?.user)return response({error:'Inicia sesión.'},401);try{const {id,docId}=await params;const text=(await boundedBody(request,5*1024*1024).catch(e=>{if(e instanceof BodyLimitError)throw new IngestionError('INVALID_FILE',413);throw e;})).toString('utf8');let body;try{body=JSON.parse(text);}catch{throw new IngestionError('INVALID_FILE');}const data=z.object({action:z.enum(['retry','reindex','withdraw','review-ocr']),authorized:z.boolean().optional(),provenance:z.string().max(1000).optional(),baseVersionId:z.string().uuid().optional(),pages:z.array(z.object({page:z.number().int().min(1).max(20),text:z.string().trim().min(10).max(60000)}).strict()).min(1).max(20).optional()}).strict().safeParse(body);if(!data.success)throw new IngestionError('INVALID_FILE');return response(await changeDocument(session.user,id,docId,data.data));}catch(error){return ingestionFailure(error);}}
+export async function DELETE(_request:Request,{params}:Context){const session=await auth();if(!session?.user)return response({error:'Inicia sesión.'},401);try{const {id,docId}=await params;return response(await changeDocument(session.user,id,docId,{action:'withdraw'}));}catch(error){return ingestionFailure(error);}}

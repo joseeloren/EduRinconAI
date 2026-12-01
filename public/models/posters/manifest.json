@@ -1,0 +1,68 @@
+{
+  "renderer": "local-cpu-triangles-v1",
+  "description": "Vista estática de la geometría y materiales originales, sin animación.",
+  "models": [
+    {
+      "source": "teacher.glb",
+      "sha256": "002f8d269de68e5dce3d25195caf390d1aa359bbfaae3fcf4c8dc78ec36c3ba5",
+      "poster": "teacher.png",
+      "posterSha256": "7e286b1fa791b1da3d86e3777579ccd9c4a74e3176d45f68d57403be4f4abe2d",
+      "triangles": 49112
+    },
+    {
+      "source": "astronaut.glb",
+      "sha256": "313d48882e2ba7bb25a340dbfd3d6f9bbc7f012372d54f518dc52e4299e3a24e",
+      "poster": "astronaut.png",
+      "posterSha256": "d4d0014fa60075c8f6ce1a01468823226f4c43d21f6fb607c17d0674f4d2252c",
+      "triangles": 1604
+    },
+    {
+      "source": "RobotExpressive.glb",
+      "sha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+      "poster": "RobotExpressive.png",
+      "posterSha256": "cd3f14e245ffb0737236b6790963f7334c1274ef16e5f4524fec0e9d1173d0f4",
+      "triangles": 3237
+    },
+    {
+      "source": "CesiumMan.glb",
+      "sha256": "659349b0a374b73d5362a61070039bc8601401bbdeacbece4f3680fb4bfd41b0",
+      "poster": "CesiumMan.png",
+      "posterSha256": "6309873ba2dd5454481f8c3acc1491bff9ffc808849304e11b2da289cc55422e",
+      "triangles": 4672
+    },
+    {
+      "source": "BrainStem.glb",
+      "sha256": "ddda3a53b5c9771f992463034a430340ba2bac571e5869c723f7cba4976e9174",
+      "poster": "BrainStem.png",
+      "posterSha256": "147d0a61e66a7e62f8e715ff971666bafe8c3921fa9d1410d317f1e8c4184f41",
+      "triangles": 61666
+    },
+    {
+      "source": "Soldier.glb",
+      "sha256": "dfb230fc1f942f259dd00281a1186953ad602fc5d69067ce63e24b2aa439736b",
+      "poster": "Soldier.png",
+      "posterSha256": "695cf0d925c6d7752ce321931a4864160932c078651715611da1e71aae061fd2",
+      "triangles": 11376
+    },
+    {
+      "source": "RiggedFigure.glb",
+      "sha256": "d6be85417d3e256861ee733eea6916093a7af7c79c16366181fd8abcaeb38cf5",
+      "poster": "RiggedFigure.png",
+      "posterSha256": "26542b3b7d23565102fa0781f51269e34ec129edca78eb7c16db0a869f58896a",
+      "triangles": 256
+    },
+    {
+      "pose": {
+        "source": "M_Standing_Idle_001.glb",
+        "sha256": "6c664e712fc8939c3e2c2193def28d0bec5231c0e7b3a0cacfdfee427740dff4",
+        "trimStart": 0.33,
+        "sampleTime": 0
+      },
+      "source": "profe.glb",
+      "sha256": "335af174d4cbe88929e7e6723e4aef016884b01d6e3c22b08eb09009cd2d5960",
+      "poster": "profe-idle.png",
+      "posterSha256": "db9bba6ebb667e1f9955b13e703aa79556bb5d9449224f3ed47891b149fb1571",
+      "triangles": 13365
+    }
+  ]
+}

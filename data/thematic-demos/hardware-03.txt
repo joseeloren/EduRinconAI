@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Suma de módulos RAM
+Caso de aula: AULA-HW-02 tiene dos módulos ficticios de 4 GB cada uno.
+Pregunta de práctica: ¿Cuánta RAM tiene el equipo ficticio con dos módulos de 4 GB?
+Solución del ejercicio: Tiene 8 GB de RAM: 4 + 4 = 8. El número de módulos y la capacidad total son datos distintos. Este cálculo no certifica compatibilidad de una placa real.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

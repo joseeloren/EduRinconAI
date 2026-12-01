@@ -1,0 +1,3 @@
+import {z} from 'zod';import {templateConfig} from './config';
+export const pedagogicalBindingSchema=z.object({policy:z.literal('template-binding-v1'),templateId:z.string().uuid(),versionId:z.string().uuid(),number:z.number().int().positive(),sha256:z.string().regex(/^[a-f0-9]{64}$/),centreId:z.string().uuid().nullable(),config:templateConfig,rubric:z.object({revision:z.literal('pedagogical-rubric-v1'),anchors:z.array(z.string().min(1).max(100)).min(2).max(10)}).strict(),review:z.object({id:z.string().uuid(),decision:z.literal('APPROVE'),note:z.string().min(8).max(4000),date:z.string().datetime()}).strict()}).strict();
+export type PedagogicalBinding=z.infer<typeof pedagogicalBindingSchema>;

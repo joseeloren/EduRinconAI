@@ -1,0 +1,4 @@
+Almacenamiento: persistencia, interfaz y pruebas
+Un HDD o SSD conserva archivos sin alimentación, pero necesita un sistema que pueda leerlos. Capacidad y rendimiento son características distintas. La falta de espacio libre, una tarea intensa de entrada y salida o un problema del sistema pueden coincidir con lentitud; no son diagnósticos equivalentes.
+SATA y NVMe son tecnologías distintas. M.2 describe un formato y una conexión física cuyas posibilidades dependen del equipo: una apariencia parecida no garantiza compatibilidad. Se comprueba el manual del equipo y del dispositivo.
+Antes de manipular almacenamiento se protege la información con copias verificadas. No se formatea, borra, reinstala ni ejecuta una prueba destructiva para explorar una hipótesis. En el aula se usan datos ficticios y pruebas de observación. El alumno debe explicar qué espera observar y cómo interpretaría un resultado distinto.

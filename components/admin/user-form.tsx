@@ -1,161 +1,34 @@
 'use client';
-
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { toast } from '@/hooks/use-toast';
-
+import { useRouter } from '@/i18n/navigation';
+import { AcademicFields } from '@/components/academic-fields';
 interface UserFormProps {
-    initialData?: {
-        id: string;
-        name: string;
-        email: string;
-        role: 'ADMIN' | 'TEACHER' | 'STUDENT';
-    };
+    initialData?: { id: string; name: string; email: string; username?: string | null; role: 'ADMIN' | 'TEACHER' | 'STUDENT'; centreId?: string | null; courseId?: string | null };
     isEditing?: boolean;
     onSuccess?: () => void;
 }
-
-export function UserForm({ initialData, isEditing = false, onSuccess }: UserFormProps) {
+export function UserForm({ initialData, isEditing, onSuccess }: UserFormProps) {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
-    const [formData, setFormData] = useState({
-        name: initialData?.name || '',
-        email: initialData?.email || '',
-        password: '',
-        role: initialData?.role || 'STUDENT',
-    });
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setLoading(true);
-
+    const [error, setError] = useState('');
+    async function submit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault(); setLoading(true); setError('');
+        const data = Object.fromEntries(new FormData(event.currentTarget));
         try {
-            const url = '/api/users';
-            const method = isEditing ? 'PUT' : 'POST';
-            const body = isEditing
-                ? { id: initialData?.id, ...formData }
-                : formData;
-
-            const response = await fetch(url, {
-                method,
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(body),
-            });
-
-            if (!response.ok) {
-                const error = await response.json();
-                throw new Error(error.error || 'Error al guardar usuario');
-            }
-
-            toast.success(
-                isEditing ? 'Usuario actualizado' : 'Usuario creado',
-                isEditing ? 'Los cambios se han guardado correctamente' : 'El usuario se ha creado correctamente'
-            );
-
-            if (onSuccess) {
-                onSuccess();
-            } else {
-                router.push('/admin');
-                router.refresh();
-            }
-        } catch (error: any) {
-            toast.error('Error', error.message);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    return (
-        <form onSubmit={handleSubmit}>
-            <Card>
-                <CardHeader>
-                    <CardTitle>{isEditing ? 'Editar Usuario' : 'Crear Nuevo Usuario'}</CardTitle>
-                    <CardDescription>
-                        {isEditing
-                            ? 'Modifica los detalles del usuario'
-                            : 'Completa los datos para crear un nuevo usuario'}
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    {/* Nombre */}
-                    <div className="space-y-2">
-                        <Label htmlFor="name">Nombre *</Label>
-                        <Input
-                            id="name"
-                            value={formData.name}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, name: e.target.value })}
-                            placeholder="Juan Pérez"
-                            required
-                        />
-                    </div>
-
-                    {/* Email */}
-                    <div className="space-y-2">
-                        <Label htmlFor="email">Email *</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            value={formData.email}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, email: e.target.value })}
-                            placeholder="juan@ieselrincon.es"
-                            required
-                        />
-                    </div>
-
-                    {/* Password */}
-                    <div className="space-y-2">
-                        <Label htmlFor="password">
-                            Contraseña {isEditing && '(dejar en blanco para no cambiar)'}
-                        </Label>
-                        <Input
-                            id="password"
-                            type="password"
-                            value={formData.password}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, password: e.target.value })}
-                            placeholder="••••••••"
-                            required={!isEditing}
-                        />
-                    </div>
-
-                    {/* Role */}
-                    <div className="space-y-2">
-                        <Label htmlFor="role">Rol *</Label>
-                        <Select
-                            value={formData.role}
-                            onValueChange={(value) => setFormData({ ...formData, role: value as any })}
-                        >
-                            <SelectTrigger>
-                                <SelectValue placeholder="Selecciona un rol" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="STUDENT">Estudiante</SelectItem>
-                                <SelectItem value="TEACHER">Profesor</SelectItem>
-                                <SelectItem value="ADMIN">Administrador</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                </CardContent>
-                <CardFooter className="flex justify-between">
-                    <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => router.back()}
-                        disabled={loading}
-                    >
-                        Cancelar
-                    </Button>
-                    <Button type="submit" disabled={loading}>
-                        {loading ? 'Guardando...' : isEditing ? 'Guardar Cambios' : 'Crear Usuario'}
-                    </Button>
-                </CardFooter>
-            </Card>
-        </form>
-    );
+            const response = await fetch('/api/users', { method: isEditing ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, id: initialData?.id }) });
+            if (!response.ok) throw new Error((await response.json()).error);
+            if (onSuccess) onSuccess(); else { router.push('/admin/users'); router.refresh(); }
+        } catch (err) { setError(err instanceof Error ? err.message : 'No se pudo guardar'); }
+        finally { setLoading(false); }
+    }
+    if (initialData?.username === 'josefranciscolorenzo') return <p>La cuenta del administrador está protegida. La contraseña se configura con el comando de administración del servidor.</p>;
+    return <form onSubmit={submit} className="bg-white p-6 rounded-lg border space-y-4"><fieldset disabled={loading} className="space-y-4">
+        <label className="block">Usuario<input name="username" defaultValue={initialData?.username ?? ''} disabled={isEditing} required={!isEditing} minLength={3} maxLength={40} className="block border rounded p-2 w-full" /></label>
+        <label className="block">Nombre de pila<input name="name" defaultValue={initialData?.name} required maxLength={80} className="block border rounded p-2 w-full" /></label>
+        <label className="block">Contraseña {isEditing && '(en blanco para conservarla)'}<input name="password" type="password" autoComplete="new-password" required={!isEditing} minLength={8} maxLength={72} className="block border rounded p-2 w-full" /></label>
+        <label className="block">Rol<select name="role" defaultValue={initialData?.role === 'ADMIN' ? 'TEACHER' : initialData?.role ?? 'STUDENT'} className="block border rounded p-2 w-full"><option value="STUDENT">Alumno</option><option value="TEACHER">Profesor</option></select></label>
+        <AcademicFields initialCentre={initialData?.centreId ?? ''} initialCourse={initialData?.courseId ?? ''} />
+        {error && <p role="alert" className="text-red-700">{error}</p>}
+        <button className="bg-blue-600 text-white px-4 py-2 rounded">{loading ? 'Guardando…' : 'Guardar usuario'}</button>
+    </fieldset></form>;
 }

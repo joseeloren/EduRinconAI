@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Compatibilidad por ficha inventada
+Caso de aula: La ficha de la placa ficticia LAB-P acepta solo memoria tipo A; los módulos de la caja están marcados A o B. No son nombres de productos reales.
+Pregunta de práctica: ¿Qué módulo se elige para la placa ficticia LAB-P que admite solo memoria tipo A?
+Solución del ejercicio: Para esta simulación se elige el módulo marcado A; el B no cumple la ficha inventada. En un equipo real hay que comprobar especificaciones de placa, procesador y memoria, sin deducir compatibilidad solo del aspecto físico.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

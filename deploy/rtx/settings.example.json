@@ -1,0 +1,10 @@
+{
+    "capacity": 1,
+    "queueLimit": 50,
+    "maxWaitMs": 300000,
+    "runTimeoutMs": 300000,
+    "maxOutputTokens": 512,
+    "maxInputChars": 12000,
+    "paused": true,
+    "ingestionPaused": true
+}

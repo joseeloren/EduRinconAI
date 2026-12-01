@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué datos se anotan en el registro de tarjetas de la simulación Manchester?
+Caso de aula: El registro del aula guarda código de tarjeta, hora, etiqueta dada por el docente, motivo de revisión y responsable de la práctica.
+Paso 1: ¿Para qué serviría poder reconstruir después lo ocurrido con una tarjeta ficticia?
+Paso 2: Distingue datos de la actividad y datos personales. ¿Cuáles no deben aparecer en esta práctica?
+Paso 3: Piensa en identificación ficticia, secuencia y responsable. ¿Qué campos propondrías tú?
+Paso 4: ¿Permite tu registro seguir la revisión sin incluir información de pacientes?

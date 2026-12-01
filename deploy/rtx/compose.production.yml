@@ -1,0 +1,96 @@
+# Linux only. All listeners remain on host loopback; Caddy publishes only the web.
+# Copy source/ and private app.env, database.env, models/, inference-key and assets/
+# beside this file. Never commit those private files. Existing RTX service stays separate.
+name: mentoria-production
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: always
+    network_mode: host
+    env_file: database.env
+    command: [postgres, -c, listen_addresses=127.0.0.1]
+    volumes: ["./postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U mentoria -d mentoria"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+  app:
+    build: {context: ./source, dockerfile: deploy/rtx/Dockerfile.app}
+    image: mentoria-app:${APP_VERSION:?Set APP_VERSION}
+    restart: always
+    network_mode: host
+    env_file:
+      - {path: app.env, format: raw}
+    environment:
+      NODE_ENV: production
+      APP_HOST: 127.0.0.1
+      LOCAL_INFERENCE_ENABLED: "0"
+      RTX_SSH_TUNNEL_PROFILE: ""
+      BACKUP_PG_DRIVER: native
+      BACKUP_DIR: /app/backups
+      OCR_CONCURRENCY: ${OCR_CONCURRENCY:-4}
+      OCR_QUEUE_LIMIT: ${OCR_QUEUE_LIMIT:-32}
+      OCR_QUEUE_WAIT_MS: ${OCR_QUEUE_WAIT_MS:-120000}
+      TTS_CONCURRENCY: ${TTS_CONCURRENCY:-4}
+      TTS_QUEUE_LIMIT: ${TTS_QUEUE_LIMIT:-32}
+      TTS_QUEUE_WAIT_MS: ${TTS_QUEUE_WAIT_MS:-120000}
+    volumes:
+      - ./assets/uploads:/app/public/models/uploads
+      - ./assets/character-studio:/app/public/character-studio:ro
+      - ./backups:/app/backups
+    depends_on:
+      postgres: {condition: service_healthy}
+      embeddings: {condition: service_healthy}
+      historical-qwen: {condition: service_healthy}
+      historical-coder: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3301/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+  embeddings:
+    image: ${LLAMACPP_IMAGE:?Pin llama.cpp by digest}
+    restart: always
+    network_mode: host
+    gpus: all
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    volumes: ["./models:/models:ro", "./inference-key:/run/api-key:ro"]
+    command: [-m, /models/nomic-embed-text.gguf, --alias, mentoria-embed, --host, 127.0.0.1, --port, "8082", -ngl, "0", -c, "2048", -np, "1", -t, "4", -b, "2048", -ub, "2048", --embeddings, --pooling, mean, -fa, "off", --api-key-file, /run/api-key, --no-ui, --log-disable]
+    healthcheck: {test: [CMD, curl, -fsS, "http://127.0.0.1:8082/health"], interval: 10s, timeout: 5s, start_period: 90s, retries: 5}
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+  historical-qwen:
+    image: ${LLAMACPP_IMAGE:?Pin llama.cpp by digest}
+    restart: always
+    network_mode: host
+    gpus: all
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    volumes: ["../mentoria-rtx/models:/models:ro", "./inference-key:/run/api-key:ro"]
+    command: [-m, /models/Qwen3.5-4B-Q4_K_M.gguf, --alias, mentoria-qwen35-4b-q4km, --host, 127.0.0.1, --port, "8081", -ngl, "99", -c, "8192", -np, "1", -t, "6", -b, "256", -ub, "128", -fa, "off", --jinja, --reasoning-budget, "0", --chat-template-kwargs, '{"enable_thinking":false}', --api-key-file, /run/api-key, --no-ui, --log-disable]
+    healthcheck: {test: [CMD, curl, -fsS, "http://127.0.0.1:8081/health"], interval: 10s, timeout: 5s, start_period: 120s, retries: 10}
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+  historical-coder:
+    image: ${LLAMACPP_IMAGE:?Pin llama.cpp by digest}
+    restart: always
+    network_mode: host
+    gpus: all
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    volumes: ["./models:/models:ro", "./inference-key:/run/api-key:ro"]
+    command: [-m, /models/qwen2.5-coder-1.5b.gguf, --alias, mentoria-qwen-coder-1.5b, --host, 127.0.0.1, --port, "8083", -ngl, "0", -c, "8192", -np, "1", -t, "2", -b, "256", -ub, "128", -fa, "off", --api-key-file, /run/api-key, --no-ui, --log-disable]
+    healthcheck: {test: [CMD, curl, -fsS, "http://127.0.0.1:8083/health"], interval: 10s, timeout: 5s, start_period: 120s, retries: 10}
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}

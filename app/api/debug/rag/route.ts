@@ -6,7 +6,7 @@ import { sql } from 'drizzle-orm';
 export async function GET() {
     try {
         const session = await auth();
-        if (!session?.user || session.user.role !== 'ADMIN' && session.user.role !== 'TEACHER') {
+        if (!session?.user || session.user.role !== 'ADMIN') {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
         }
 

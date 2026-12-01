@@ -1,3 +1,4 @@
+import { proxyAuthorized, allowedProxyOrigin } from './lib/auth/proxy';
 /**
  * OpenAI-Compatible API Server
  * 
@@ -13,6 +14,9 @@ config({ path: '.env.local' });
 
 const PORT = parseInt(process.env.API_SERVER_PORT || '8000', 10);
 const UPSTREAM_URL = process.env.LLM_API_BASE_URL || 'http://localhost:11434/v1';
+const PROXY_TOKEN = process.env.API_PROXY_TOKEN;
+const ALLOWED_ORIGIN = process.env.API_PROXY_ALLOWED_ORIGIN;
+const PROXY_HOST = process.env.API_PROXY_HOST || '127.0.0.1';
 const API_KEY = process.env.LLM_API_KEY || 'ollama';  // Ollama no requiere API key real
 const DEFAULT_MODEL = process.env.LLM_MODEL_NAME || 'llama3.2';
 
@@ -38,7 +42,8 @@ console.log(`  - Default Model: ${DEFAULT_MODEL}`);
 async function parseBody(req: http.IncomingMessage): Promise<any> {
     return new Promise((resolve, reject) => {
         let body = '';
-        req.on('data', chunk => body += chunk);
+    let bytes = 0;
+        req.on('data', chunk => { bytes += chunk.length; if (bytes > 2 * 1024 * 1024) { reject(new Error('Request too large')); req.destroy(); return; } body += chunk; });
         req.on('end', () => {
             try {
                 resolve(body ? JSON.parse(body) : {});
@@ -142,7 +147,7 @@ async function handleChatCompletions(req: http.IncomingMessage, res: http.Server
                 'Content-Type': 'text/event-stream',
                 'Cache-Control': 'no-cache',
                 'Connection': 'keep-alive',
-                'Access-Control-Allow-Origin': '*'
+                ...(req.headers.origin && ALLOWED_ORIGIN ? { 'Access-Control-Allow-Origin': ALLOWED_ORIGIN } : {})
             });
             
             const reader = upstreamResponse.body?.getReader();
@@ -199,7 +204,6 @@ function handleHealth(req: http.IncomingMessage, res: http.ServerResponse) {
  */
 function handleCors(res: http.ServerResponse) {
     res.writeHead(204, {
-        'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, Authorization',
         'Access-Control-Max-Age': '86400'
@@ -212,7 +216,9 @@ function handleCors(res: http.ServerResponse) {
  */
 const server = http.createServer(async (req, res) => {
     // Add CORS headers to all responses
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    if (!allowedProxyOrigin(req.headers.origin, ALLOWED_ORIGIN)) { sendJson(res, 403, { error: 'Origin not allowed' }); return; }
+    if (req.headers.origin && ALLOWED_ORIGIN) res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+    if (req.method !== 'OPTIONS' && req.url !== '/health' && !proxyAuthorized(req.headers.authorization, PROXY_TOKEN)) { sendJson(res, 401, { error: 'Unauthorized' }); return; }
     
     const url = req.url || '/';
     const method = req.method || 'GET';
@@ -254,7 +260,7 @@ const server = http.createServer(async (req, res) => {
     }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, PROXY_HOST, () => {
     console.log(`\n[API Server] ✅ OpenAI-compatible API running on http://localhost:${PORT}`);
     console.log(`[API Server] Endpoints:`);
     console.log(`  - GET  /health`);

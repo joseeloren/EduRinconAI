@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Sistemas Microinformáticos y Redes | Itinerario personal para la empleabilidad II
+Caso REF-SMR-11 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Una persona inventada planifica 5 tareas de preparación y completa 3. En esta actividad solo se revisa el avance del plan; no se evalúa a una persona real ni se predice su empleabilidad.
+Actividad: ¿Cuántas tareas quedan pendientes en el plan ficticio?
+Solución del ejercicio: Quedan 2 tareas pendientes: 5 - 3 = 2.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

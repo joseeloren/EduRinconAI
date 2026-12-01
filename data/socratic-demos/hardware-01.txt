@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué función tienen CPU, RAM, SSD y placa base en un ordenador?
+Caso de aula: El ordenador ficticio AULA-HW-01 contiene CPU, placa base, RAM, SSD y periféricos.
+Paso 1: ¿Qué componentes reconoces y qué ocurre desde que introduces un dato hasta que ves un resultado?
+Paso 2: Separa procesar, mantener datos de trabajo, conservar archivos y conectar. ¿Qué pieza asociarías a cada función?
+Paso 3: ¿Qué diferencia observas entre el trabajo que está en curso y un archivo guardado para mañana?
+Paso 4: ¿Cómo justificarías tu clasificación con un ejemplo propio sin confundir hardware y programas?

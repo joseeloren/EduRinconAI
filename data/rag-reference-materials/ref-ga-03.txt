@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Gestión Administrativa | Empresa y Administración
+Caso REF-GA-03 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El expediente ficticio contiene solicitud y justificante, pero falta la revisión interna. La regla del aula exige los tres pasos antes del cierre; no es normativa administrativa.
+Actividad: ¿Qué paso falta para cerrar el expediente ficticio?
+Solución del ejercicio: Falta la revisión interna antes de cerrar el expediente, según la regla del aula.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

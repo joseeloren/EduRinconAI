@@ -1,0 +1,31 @@
+# Overlay for compose.production.yml, next to private models/large and inference-key.
+# Run with the same pinned LLAMACPP_IMAGE in deploy.env. No public model listeners.
+services:
+  qwen35-35b-a3b:
+    image: ${LLAMACPP_IMAGE:?Pin the official image by digest}
+    restart: always
+    network_mode: host
+    gpus: all
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    volumes: ["./models/large:/models:ro", "./inference-key:/run/api-key:ro"]
+    command: ["-m", "/models/Qwen3.5-35B-A3B-Q4_K_M.gguf", "--alias", "mentoria-rtx-qwen35-35b-a3b-q4km", "--host", "127.0.0.1", "--port", "8085", "-ngl", "99", "-c", "16384", "-np", "1", "-t", "6", "-b", "256", "-ub", "128", "-fa", "on", "--jinja", "--reasoning-budget", "0", "--chat-template-kwargs", "{\"enable_thinking\":false}", "--api-key-file", "/run/api-key", "--no-ui", "--log-disable"]
+    healthcheck: {test: [CMD, curl, -fsS, "http://127.0.0.1:8085/health"], interval: 15s, timeout: 5s, start_period: 240s, retries: 10}
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+  qwen35-27b:
+    image: ${LLAMACPP_IMAGE:?Pin the official image by digest}
+    restart: always
+    network_mode: host
+    gpus: all
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    volumes: ["./models/large:/models:ro", "./inference-key:/run/api-key:ro"]
+    command: ["-m", "/models/Qwen3.5-27B-Q4_K_M.gguf", "--alias", "mentoria-rtx-qwen35-27b-q4km", "--host", "127.0.0.1", "--port", "8086", "-ngl", "99", "-c", "16384", "-np", "1", "-t", "6", "-b", "256", "-ub", "128", "-fa", "on", "--jinja", "--reasoning-budget", "0", "--chat-template-kwargs", "{\"enable_thinking\":false}", "--api-key-file", "/run/api-key", "--no-ui", "--log-disable"]
+    healthcheck: {test: [CMD, curl, -fsS, "http://127.0.0.1:8086/health"], interval: 15s, timeout: 5s, start_period: 240s, retries: 10}
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}

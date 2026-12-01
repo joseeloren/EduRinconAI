@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Saldo bancario
+Caso de aula: El mayor ficticio de 572 parte de 1000 euros deudores; registra un cobro de 350 y un pago de 200.
+Pregunta de práctica: ¿Cuál es el saldo deudor final de la cuenta bancaria ficticia tras cobrar 350 y pagar 200?
+Solución del ejercicio: El saldo deudor final es 1150 euros: 1000 + 350 - 200 = 1150. El cobro se anota en el Debe de 572 y el pago en su Haber. Debe y Haber son columnas, no significan siempre ingreso y gasto.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

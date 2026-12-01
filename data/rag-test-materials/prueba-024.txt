@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 1º CFGS Administración y Finanzas — Presencial
+Tema: Digitalización aplicada a los sectores productivos
+Ficha: PRUEBA-024 · Campaña ficticia de aula
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Una campaña de simulación registra 100 visitas y 10 solicitudes. Para este ejercicio, la tasa se define como solicitudes divididas entre visitas, multiplicado por 100. No son métricas de personas reales.
+Actividad: ¿Cuál es la tasa de solicitudes de la campaña ficticia?
+Solución del ejercicio: La tasa es del 10 %: 10 / 100 × 100 = 10 %.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

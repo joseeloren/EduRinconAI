@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Asistencia a la Dirección | Gestión avanzada de la información
+Caso REF-AD-10 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El conjunto de prueba contiene cinco registros, dos de ellos idénticos entre sí. Se conserva uno de ese par y los otros tres registros diferentes.
+Actividad: ¿Cuántos registros quedan tras eliminar el duplicado ficticio?
+Solución del ejercicio: Quedan cuatro registros únicos: se retira una copia de los cinco registros iniciales.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

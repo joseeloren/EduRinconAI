@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Administración y Finanzas | Proceso integral de la actividad comercial
+Caso REF-AF-08 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El pedido ficticio pide seis unidades. El comprobante de preparación muestra cuatro y todavía no se ha cerrado el envío.
+Actividad: ¿Cuántas unidades faltan por preparar en el pedido ficticio?
+Solución del ejercicio: Faltan dos unidades: 6 - 4 = 2. El envío no debe marcarse completo en el ejercicio.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

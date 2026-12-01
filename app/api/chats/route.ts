@@ -1,3 +1,4 @@
+import { chatScope } from '@/lib/auth/access';
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { db } from '@/db';
@@ -12,7 +13,7 @@ export async function GET(request: Request) {
         }
 
         const userChats = await db.query.chats.findMany({
-            where: eq(chats.userId, session.user.id),
+            where: chatScope(session.user),
             with: {
                 assistant: {
                     columns: {

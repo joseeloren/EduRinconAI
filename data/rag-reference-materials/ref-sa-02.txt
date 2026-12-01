@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGB Servicios Administrativos | Archivo y comunicación
+Caso REF-SA-02 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: La norma del archivo ficticio ordena códigos de menor a mayor. Las carpetas disponibles son A-03, A-01 y A-02.
+Actividad: ¿En qué orden deben archivarse las tres carpetas ficticias?
+Solución del ejercicio: El orden es A-01, A-02 y A-03, siguiendo la regla de la práctica.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

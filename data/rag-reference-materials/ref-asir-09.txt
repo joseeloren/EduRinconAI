@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Administración de Sistemas Informáticos en Red | Administración de sistemas gestores de bases de datos
+Caso REF-ASIR-09 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: En el ensayo existen una copia y una lista de dos tablas esperadas. La restauración de prueba solo muestra una de ellas.
+Actividad: ¿Puede darse por correcta la restauración ficticia de la base?
+Solución del ejercicio: No. Falta una de las dos tablas esperadas; debe revisarse la restauración de prueba antes de aceptarla.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

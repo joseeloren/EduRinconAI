@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Funciones de los componentes
+Caso de aula: El ordenador ficticio AULA-HW-01 contiene CPU, placa base, RAM, SSD y periféricos.
+Pregunta de práctica: ¿Qué función tienen CPU, RAM, SSD y placa base en un ordenador?
+Solución del ejercicio: La CPU ejecuta instrucciones; la RAM mantiene temporalmente datos de trabajo; el SSD conserva archivos; y la placa base conecta los componentes. El teclado introduce datos y el monitor muestra resultados. Hardware son componentes físicos; software son programas e instrucciones.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

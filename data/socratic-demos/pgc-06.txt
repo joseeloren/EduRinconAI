@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cómo se registra el cobro ficticio de 800 euros de un cliente por transferencia?
+Caso de aula: El cliente ficticio paga por transferencia los 800 euros que debía por una venta anterior.
+Paso 1: ¿El cliente está comprando otra vez o pagando una cantidad que ya debía?
+Paso 2: Compara el derecho pendiente y el saldo del banco antes y después. ¿Cuál cambia en cada sentido?
+Paso 3: ¿Qué cuentas reutilizarías del asiento anterior y qué cuenta de tesorería interviene?
+Paso 4: ¿Cómo comprobarías que no has registrado una segunda venta al anotar el cobro?

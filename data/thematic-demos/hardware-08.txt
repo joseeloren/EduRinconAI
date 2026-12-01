@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Bits y bytes
+Caso de aula: Una etiqueta ficticia expresa 16 bytes de datos y se pide convertirlos usando ocho bits por byte.
+Pregunta de práctica: ¿Cuántos bits representan los 16 bytes del ejercicio ficticio?
+Solución del ejercicio: Dieciséis bytes representan 128 bits: 16 × 8 = 128. La letra b suele representar bit y B, byte; no se deben intercambiar al interpretar capacidades o velocidades.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

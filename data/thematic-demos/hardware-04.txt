@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Espacio disponible
+Caso de aula: El SSD ficticio dispone de 256 GB de capacidad de ejercicio y 180 GB ocupados; se ignoran reservas y diferencias de unidades.
+Pregunta de práctica: ¿Cuánto espacio libre queda en el SSD ficticio de 256 GB con 180 GB ocupados?
+Solución del ejercicio: Quedan 76 GB libres en la convención del ejercicio: 256 - 180 = 76. Una instalación real puede mostrar otra capacidad por formato, reservas y unidades.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

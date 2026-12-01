@@ -1,0 +1,278 @@
+[
+    {
+        "sourceName": "avatar-1784576005886-507813201.glb",
+        "originalSha256": "54191f33471d519c6208da5538a923389a6f6eb3d7c407ef15bc75e16058da2c",
+        "candidateSha256": "9154b659184ed747d7197d45094e5e54c16e8ea035ea950f6d637f52eb550295",
+        "date": "2026-10-19",
+        "status": "needs-repair",
+        "summary": "Carga WebGL comprobada por delante y por detrás, con incidencias visuales pendientes de corrección.",
+        "findings": [
+            "Brazos excesivamente alargados en la pose renderizada y piezas separadas del cuerpo.",
+            "El candidato conserva la geometría y las matrices de piel de la exportación original; abrir el fichero no acredita un aspecto correcto.",
+            "Revisar y corregir el skinning en una nueva copia antes de aprobar su aspecto. Los permisos de uso también siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "glb-1-front.png",
+                "sha256": "b090768a65441fe9218f1ed6d5deffcd7faaa4b36456d8a17acde4f46c3e3f8e"
+            },
+            {
+                "file": "glb-1-back.png",
+                "sha256": "a25a97411bfc814a71ccef7cc935f2f9f8ddeb9ea6d2e89b99b5f3aaf37369d8"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784576391196-733603186.glb",
+        "originalSha256": "5e0e274f9cd5b3678e1c127f292634677617fbe3dd2750bacd0f7de73419382d",
+        "candidateSha256": "1884edaf3c1ddb7f5c91968f3ce7684f3195be41bdfa28a0145615ddd681ef37",
+        "date": "2026-10-19",
+        "status": "needs-repair",
+        "summary": "Carga WebGL comprobada por delante y por detrás, con incidencias visuales pendientes de corrección.",
+        "findings": [
+            "Brazos excesivamente alargados en la pose renderizada y piezas separadas del cuerpo.",
+            "El candidato conserva la geometría y las matrices de piel de la exportación original; abrir el fichero no acredita un aspecto correcto.",
+            "Revisar y corregir el skinning en una nueva copia antes de aprobar su aspecto. Los permisos de uso también siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "glb-2-front.png",
+                "sha256": "c6575eec14bbcd84ae93e32adfc25faf4fd012fcaa42f1f402dfbab4f95eac8c"
+            },
+            {
+                "file": "glb-2-back.png",
+                "sha256": "3e5ea704b2a20bc1bd97ec9a713ca16e2febfb219e5cb6b94556b53791f7b624"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784577922806-88834158.glb",
+        "originalSha256": "6d74358e3a8ecae18cff9f9cf1a3181913c60e1f64f8ff01ce59e552993ced56",
+        "candidateSha256": "e1e41d5678568ba3c48de05a24913a679e5495ad7b30da79866d66c867840828",
+        "date": "2026-10-19",
+        "status": "needs-repair",
+        "summary": "Carga WebGL comprobada por delante y por detrás, con incidencias visuales pendientes de corrección.",
+        "findings": [
+            "Brazos excesivamente alargados en la pose renderizada y piezas separadas del cuerpo.",
+            "El candidato conserva la geometría y las matrices de piel de la exportación original; abrir el fichero no acredita un aspecto correcto.",
+            "Revisar y corregir el skinning en una nueva copia antes de aprobar su aspecto. Los permisos de uso también siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "glb-3-front.png",
+                "sha256": "2c2e27448a5b022b520765eb1ca139e4c01118e035dd01bbc84c7168eeb25281"
+            },
+            {
+                "file": "glb-3-back.png",
+                "sha256": "8bbba31bfe90532fc9c861800fc91aa47c2ab53d66774ce9e51e1fd7ad5c4e41"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784578238062-459527207.glb",
+        "originalSha256": "b5a0fc0297f5c29d6fde9afb3c9268bf5e64d4343662a1c592ae528d598f76ac",
+        "candidateSha256": "949c32aa845a39efa4436f3cd69d877162e91ccbf2da8b188922f2152534fe24",
+        "date": "2026-10-19",
+        "status": "needs-repair",
+        "summary": "Carga WebGL comprobada por delante y por detrás, con incidencias visuales pendientes de corrección.",
+        "findings": [
+            "Brazos excesivamente alargados en la pose renderizada y piezas separadas del cuerpo.",
+            "El candidato conserva la geometría y las matrices de piel de la exportación original; abrir el fichero no acredita un aspecto correcto.",
+            "Revisar y corregir el skinning en una nueva copia antes de aprobar su aspecto. Los permisos de uso también siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "glb-4-front.png",
+                "sha256": "c0005d64fe7df69f43c3406d9d18eabb3943847db6a2717ed7d81e74ddaa52c3"
+            },
+            {
+                "file": "glb-4-back.png",
+                "sha256": "3b0558169f900f6905808bc6ebedec7323ac877f48bab68a6bc590d52ff4fa7b"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784576005886-507813201.glb",
+        "originalSha256": "54191f33471d519c6208da5538a923389a6f6eb3d7c407ef15bc75e16058da2c",
+        "candidateSha256": "eeb15249a99395e8a4116335e875a52eb56aa3524807eb0088b9e811e9d20d99",
+        "date": "2026-10-19",
+        "status": "corrected-with-observations",
+        "summary": "Pose base reconstruida y comprobada con WebGL por delante y por detrás: corregido el alargamiento de brazos; quedan observaciones geométricas.",
+        "findings": [
+            "Las matrices nuevas eliminan la deformación de la pose base. Geometría, pesos, materiales y versiones anteriores conservados.",
+            "Persisten pequeñas piezas separadas y ajustes de vestuario procedentes de la geometría original; no se han eliminado ni rediseñado.",
+            "Copia estática sin animaciones ni morphs faciales. Licencia, responsable y centro siguen pendientes antes de incorporarla y publicarla."
+        ],
+        "evidence": [
+            {
+                "file": "bind-1-front.png",
+                "sha256": "5011d6c60cbd8cc70ef735a33a2382bf366c94ee41d3d1d8781f1d9edd4e5630"
+            },
+            {
+                "file": "bind-1-back.png",
+                "sha256": "ab7c32adf288e7fc57f9a7c6d0a74e8854fb753cbcf89d0cdf7a44b11526595c"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784576391196-733603186.glb",
+        "originalSha256": "5e0e274f9cd5b3678e1c127f292634677617fbe3dd2750bacd0f7de73419382d",
+        "candidateSha256": "609fcfade1b9a9ada84bf3d005fbe971b4848092ff786ef2036f11206fe3bf65",
+        "date": "2026-10-19",
+        "status": "corrected-with-observations",
+        "summary": "Pose base reconstruida y comprobada con WebGL por delante y por detrás: corregido el alargamiento de brazos; quedan observaciones geométricas.",
+        "findings": [
+            "Las matrices nuevas eliminan la deformación de la pose base. Geometría, pesos, materiales y versiones anteriores conservados.",
+            "Persisten pequeñas piezas separadas y ajustes de vestuario procedentes de la geometría original; no se han eliminado ni rediseñado.",
+            "Copia estática sin animaciones ni morphs faciales. Licencia, responsable y centro siguen pendientes antes de incorporarla y publicarla."
+        ],
+        "evidence": [
+            {
+                "file": "bind-2-front.png",
+                "sha256": "386bb70cad4e3d56f83b4345f29b262aeb6eb8948e8a1efb1c6281c78ad9c96a"
+            },
+            {
+                "file": "bind-2-back.png",
+                "sha256": "b72ffb66b75acb4817ceffb3b539bdda0e8ec6d7148ad55a1b06bad9b81c823b"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784577922806-88834158.glb",
+        "originalSha256": "6d74358e3a8ecae18cff9f9cf1a3181913c60e1f64f8ff01ce59e552993ced56",
+        "candidateSha256": "8c4de27c291f25402efb2cccb29ea54ed17a5e577aaf58170fa6a68f7ba9be4e",
+        "date": "2026-10-19",
+        "status": "corrected-with-observations",
+        "summary": "Pose base reconstruida y comprobada con WebGL por delante y por detrás: corregido el alargamiento de brazos; quedan observaciones geométricas.",
+        "findings": [
+            "Las matrices nuevas eliminan la deformación de la pose base. Geometría, pesos, materiales y versiones anteriores conservados.",
+            "Persisten pequeñas piezas separadas y ajustes de vestuario procedentes de la geometría original; no se han eliminado ni rediseñado.",
+            "Copia estática sin animaciones ni morphs faciales. Licencia, responsable y centro siguen pendientes antes de incorporarla y publicarla."
+        ],
+        "evidence": [
+            {
+                "file": "bind-3-front.png",
+                "sha256": "1540703bf8a6907acddbb23b998a0e8fd82d138ee5ea835d7bba1bf4775d23aa"
+            },
+            {
+                "file": "bind-3-back.png",
+                "sha256": "1d90608db282396fef65cefd967a3247b04f1ad5b1d4bc7efaad2ecd2b527670"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784578238062-459527207.glb",
+        "originalSha256": "b5a0fc0297f5c29d6fde9afb3c9268bf5e64d4343662a1c592ae528d598f76ac",
+        "candidateSha256": "af4ee69f9a3c29d6d69ee926c122a83a465cdc9f19bbd29b5f7bd7d6bf275d1e",
+        "date": "2026-10-19",
+        "status": "corrected-with-observations",
+        "summary": "Pose base reconstruida y comprobada con WebGL por delante y por detrás: corregido el alargamiento de brazos; quedan observaciones geométricas.",
+        "findings": [
+            "Las matrices nuevas eliminan la deformación de la pose base. Geometría, pesos, materiales y versiones anteriores conservados.",
+            "Persisten pequeñas piezas separadas y ajustes de vestuario procedentes de la geometría original; no se han eliminado ni rediseñado.",
+            "Copia estática sin animaciones ni morphs faciales. Licencia, responsable y centro siguen pendientes antes de incorporarla y publicarla."
+        ],
+        "evidence": [
+            {
+                "file": "bind-4-front.png",
+                "sha256": "5d0a28da6a334b2c2a58918bdbb04887c48987632dbdbe157bcb289438d0271a"
+            },
+            {
+                "file": "bind-4-back.png",
+                "sha256": "59cd42f9e3b5b4b09e1ed8cf7019cb3c028a77dc0c46116839c243c5894e192a"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784576005886-507813201.glb",
+        "originalSha256": "54191f33471d519c6208da5538a923389a6f6eb3d7c407ef15bc75e16058da2c",
+        "candidateSha256": "81df07948100787f1f5bd9ec82b59dd93a601e708076cc001119e4d9922ee6f0",
+        "date": "2026-10-20",
+        "status": "corrected-with-observations",
+        "summary": "Geometría y vestuario revisados por delante y por detrás con WebGL: sin accesorios aislados junto al suelo; hombreras reajustadas donde procede y bajo del abrigo separado de las botas.",
+        "findings": [
+            "Se excluyen 1 componentes aislados (1088 triángulos) de los índices de dibujo, conservando los datos anteriores.",
+            "Hombreras reajustadas en altura para alinearse con los brazos.",
+            "Revisión estática, sin garantía para animaciones futuras. Originales y revisiones conservados; licencia, responsable y centro siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "wardrobe-1-front.png",
+                "sha256": "809e4e088de9c83799d406a11b27204d67d66f6ca3c1846b88fffd0dbfbc8ca8"
+            },
+            {
+                "file": "wardrobe-1-back.png",
+                "sha256": "3872b3bec3243ae2b2b2570f823db76b4a89002cb08c9fa82c2f6b581489926b"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784576391196-733603186.glb",
+        "originalSha256": "5e0e274f9cd5b3678e1c127f292634677617fbe3dd2750bacd0f7de73419382d",
+        "candidateSha256": "7680699eeb168e1c2c3962ae8e6bd75b26dbfd8ce0ca9095860c469bd5f641d1",
+        "date": "2026-10-20",
+        "status": "corrected-with-observations",
+        "summary": "Geometría y vestuario revisados por delante y por detrás con WebGL: sin accesorios aislados junto al suelo; hombreras reajustadas donde procede y bajo del abrigo separado de las botas.",
+        "findings": [
+            "Se excluyen 25 componentes aislados (5754 triángulos) de los índices de dibujo, conservando los datos anteriores.",
+            "Bajo del abrigo con holgura gradual para evitar que las botas atraviesen la espalda.",
+            "Revisión estática, sin garantía para animaciones futuras. Originales y revisiones conservados; licencia, responsable y centro siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "wardrobe-2-front.png",
+                "sha256": "d1d8ce66b4e3bdbb7833c1360c53b0d0357a296d4854d1954398c073c2caf2b2"
+            },
+            {
+                "file": "wardrobe-2-back.png",
+                "sha256": "c4c4afd3666643e60d91dd75019373ab1c87b20671f74dce3e6d36eea0e35523"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784577922806-88834158.glb",
+        "originalSha256": "6d74358e3a8ecae18cff9f9cf1a3181913c60e1f64f8ff01ce59e552993ced56",
+        "candidateSha256": "3da7372e7b714b26eaac4e2e69ab83a8e4bcbaf405e157906a720369df20d957",
+        "date": "2026-10-20",
+        "status": "corrected-with-observations",
+        "summary": "Geometría y vestuario revisados por delante y por detrás con WebGL: sin accesorios aislados junto al suelo; hombreras reajustadas donde procede y bajo del abrigo separado de las botas.",
+        "findings": [
+            "Se excluyen 34 componentes aislados (17408 triángulos) de los índices de dibujo, conservando los datos anteriores.",
+            "Prendas alineadas conservadas sin recolocación adicional.",
+            "Revisión estática, sin garantía para animaciones futuras. Originales y revisiones conservados; licencia, responsable y centro siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "wardrobe-3-front.png",
+                "sha256": "a3e176345912ea6ddcb5e50cfadce5608ea7953cf05c28d6b53581e647988bd2"
+            },
+            {
+                "file": "wardrobe-3-back.png",
+                "sha256": "dd570410316f254a20043e6bc09c655904fc14600c5b94f7aa60d3470ee2273a"
+            }
+        ]
+    },
+    {
+        "sourceName": "avatar-1784578238062-459527207.glb",
+        "originalSha256": "b5a0fc0297f5c29d6fde9afb3c9268bf5e64d4343662a1c592ae528d598f76ac",
+        "candidateSha256": "551500c41ea1d7df7c91b2213abdcf23180ee40b158217c49e83bdb2869ece6e",
+        "date": "2026-10-20",
+        "status": "corrected-with-observations",
+        "summary": "Geometría y vestuario revisados por delante y por detrás con WebGL: sin accesorios aislados junto al suelo; hombreras reajustadas donde procede y bajo del abrigo separado de las botas.",
+        "findings": [
+            "Se excluyen 4 componentes aislados (2248 triángulos) de los índices de dibujo, conservando los datos anteriores.",
+            "Hombreras reajustadas en altura para alinearse con los brazos.",
+            "Revisión estática, sin garantía para animaciones futuras. Originales y revisiones conservados; licencia, responsable y centro siguen pendientes."
+        ],
+        "evidence": [
+            {
+                "file": "wardrobe-4-front.png",
+                "sha256": "10d933a40ffd2ad9e1687ce612917b48423acaab12fd5a2590be5fb15d9a6d7b"
+            },
+            {
+                "file": "wardrobe-4-back.png",
+                "sha256": "2489cb76afcc395adf6d7103904b6f5a223d9657b1390916595e10dda146b91e"
+            }
+        ]
+    }
+]

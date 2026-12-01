@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 2º CFGS Asistencia a la Dirección — Semipresencial
+Tema: Proyecto Inter modular
+Ficha: PRUEBA-059 · Organización de una actividad ficticia
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: El equipo propone 6 entregables de simulación y termina 2. Para este ejercicio, cada entregable cuenta una vez. El tema específico de este proyecto u optativa queda pendiente del docente.
+Actividad: ¿Cuántos entregables quedan pendientes en el proyecto ficticio?
+Solución del ejercicio: Quedan 4 entregables pendientes: 6 - 2 = 4.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

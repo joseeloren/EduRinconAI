@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Dirección de Cocina | Gestión de la producción en cocina
+Caso REF-DC-05 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Dos equipos ficticios preparan seis y ocho raciones respectivamente. El objetivo de la práctica es disponer de veinte raciones.
+Actividad: ¿Cuántas raciones faltan para el objetivo ficticio?
+Solución del ejercicio: Faltan seis raciones: 20 - (6 + 8) = 6.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

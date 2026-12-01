@@ -1,0 +1,69 @@
+name: mentoria-development
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: always
+    env_file: database.env
+    volumes: ["database:/var/lib/postgresql/data"]
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U mentoria_development -d mentoria_development"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  app:
+    build: {context: ./source, dockerfile: deploy/rtx/Dockerfile.app}
+    image: mentoria-development:${APP_VERSION:?Set APP_VERSION}
+    restart: always
+    env_file:
+      - {path: app.env, format: raw}
+    environment:
+      APP_HOST: 0.0.0.0
+      LOCAL_INFERENCE_ENABLED: "0"
+      BACKUP_DIR: /app/backups
+      BACKUP_PG_DRIVER: native
+    ports: ["127.0.0.1:3301:3301"]
+    volumes:
+      - uploads:/app/public/models/uploads
+      - ./assets/character-studio:/app/public/character-studio:ro
+      - backups:/app/backups
+    mem_limit: 1536m
+    depends_on:
+      postgres: {condition: service_healthy}
+      llm: {condition: service_healthy}
+      embeddings: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3301/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+  llm:
+    image: ${LLAMACPP_IMAGE:?Pin llama.cpp by digest}
+    restart: always
+    volumes: ["./models:/models:ro"]
+    mem_limit: 1800m
+    command: [-m, /models/qwen2.5-coder-1.5b.gguf, --alias, mentoria-dev-qwen-coder, --host, 0.0.0.0, --port, "8080", -ngl, "0", -c, "4096", -np, "1", -t, "3", -b, "256", -ub, "128", --no-ui, --log-disable]
+    healthcheck: {test: [CMD, curl, -fsS, http://127.0.0.1:8080/health], interval: 15s, timeout: 5s, start_period: 120s, retries: 10}
+  embeddings:
+    image: ${LLAMACPP_IMAGE:?Pin llama.cpp by digest}
+    restart: always
+    volumes: ["./models:/models:ro"]
+    mem_limit: 700m
+    command: [-m, /models/nomic-embed-text.gguf, --alias, mentoria-dev-embed, --host, 0.0.0.0, --port, "8080", -ngl, "0", -c, "2048", -np, "1", -t, "2", -b, "2048", -ub, "512", --embeddings, --pooling, mean, --no-ui, --log-disable]
+    healthcheck: {test: [CMD, curl, -fsS, http://127.0.0.1:8080/health], interval: 15s, timeout: 5s, start_period: 120s, retries: 10}
+  web:
+    image: caddy:2
+    network_mode: host
+    restart: always
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+    mem_limit: 128m
+volumes:
+  database:
+  uploads:
+  backups:
+  certificates:
+  caddy_config:

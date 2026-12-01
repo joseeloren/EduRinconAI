@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGB Informática de Oficina | Tutoría
+Caso REF-IO-11 · tutoría
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Un plan personal ficticio propone revisar tres objetivos con el tutor. Se han revisado dos y el tercero queda pendiente de comentar.
+Actividad: ¿Cuántos objetivos quedan por revisar en la tutoría ficticia?
+Solución del ejercicio: Queda un objetivo por revisar: 3 - 2 = 1.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

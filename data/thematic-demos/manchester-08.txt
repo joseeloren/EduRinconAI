@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Límites y formación
+Caso de aula: El material es una introducción propia con referencias públicas, no una herramienta autorizada de Manchester.
+Pregunta de práctica: ¿Puede este asistente asignar un color Manchester a un paciente real?
+Solución del ejercicio: No. Este asistente no valora pacientes ni asigna colores clínicos a partir de mensajes. La aplicación real de Manchester corresponde a profesionales formados, con herramientas autorizadas y el protocolo de su organización. Los casos de este material son tarjetas de aula ya etiquetadas.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

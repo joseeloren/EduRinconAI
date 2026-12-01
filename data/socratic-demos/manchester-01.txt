@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Para qué sirve el sistema de triaje Manchester?
+Caso de aula: Introducción conceptual al Manchester Triage System; no es un algoritmo clínico de aula.
+Paso 1: Trabajamos solo con tarjetas ficticias ya clasificadas. ¿Qué diferencia hay entre prioridad y orden de llegada?
+Paso 2: Piensa en el propósito de organizar la atención. ¿Por qué la hora de llegada podría no bastar?
+Paso 3: ¿Qué dato viene dado por el docente y cuál puedes ordenar sin valorar síntomas?
+Paso 4: ¿Cómo explicarías el límite entre esta maqueta educativa y la valoración de una persona real?

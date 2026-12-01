@@ -46,7 +46,15 @@ uploads/
 
 # IDE
 .vscode/
+.gemini/
 .idea/
 *.swp
 *.swo
 *~
+
+# Private database backups and restoration evidence
+backups/
+!.env.docker.example
+
+# Local inference binaries, weights and runtime state
+.local-inference/

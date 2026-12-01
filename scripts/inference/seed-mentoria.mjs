@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import postgres from 'postgres';import {parse} from 'dotenv';import {verifyBackup} from '../operations/backup.mjs';
+const env=parse(fs.readFileSync('.env.local','utf8'));for(const [k,v] of Object.entries(env))if(process.env[k]===undefined)process.env[k]=v;
+const apply=process.argv.includes('--apply');
+if(apply){const id=process.argv.find(a=>a.startsWith('--backup='))?.slice(9);if(!/^backup-\d+-[a-f0-9]{12}$/.test(id??''))throw Error('Indica --backup= con la copia privada previa.');await verifyBackup(path.join(process.env.BACKUP_DIR||'backups',id));}
+const {seedMentoriaAssistants}=await import('../../lib/assistants/seed-mentoria.ts');const {allowedModel}=await import('../../lib/llm/providers.ts');const {client}=await import('../../db/index.ts');
+const sql=postgres(process.env.DATABASE_URL,{max:1});
+try{const manifest=JSON.parse(fs.readFileSync('.local-inference/manifest.json','utf8'));const target={providerId:'llamacpp',modelId:manifest.chat.modelId,modelRevision:manifest.chat.sha256};if(!allowedModel(target.providerId,target.modelId,target.modelRevision))throw Error('Modelo local no permitido.');const result=await seedMentoriaAssistants(sql,JSON.parse(fs.readFileSync('data/mentoria-assistant-catalogue.json','utf8')),target,apply);fs.writeFileSync('.local-inference/mentoria-seed-'+(apply?'applied':'preview')+'.json',JSON.stringify({at:new Date().toISOString(),...result},null,2));console.log(JSON.stringify(result));}finally{await sql.end({timeout:2});await client.end({timeout:2});}

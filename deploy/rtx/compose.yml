@@ -1,0 +1,33 @@
+# Preparación de un nodo Linux/NVIDIA. No se despliega automáticamente.
+services:
+  llm:
+    image: ${VLLM_IMAGE:?Fija vllm/vllm-openai por digest y valida su compatibilidad con Blackwell}
+    restart: unless-stopped
+    gpus: all
+    ipc: host
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      VLLM_API_KEY: ${RTX_LLM_API_KEY:?Configura una clave privada}
+    volumes:
+      - weights:/root/.cache/huggingface
+    command:
+      - --model
+      - ${RTX_MODEL_ID:?Modelo validado}
+      - --revision
+      - ${RTX_MODEL_REVISION:?Revision exacta validada}
+      - --served-model-name
+      - ${RTX_SERVED_MODEL:?Alias exclusivo del despliegue RTX}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "25"
+      - --gpu-memory-utilization
+      - "0.85"
+      - --disable-log-requests
+volumes:
+  weights:

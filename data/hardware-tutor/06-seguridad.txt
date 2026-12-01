@@ -1,0 +1,4 @@
+Seguridad en prácticas de hardware
+Las prácticas se realizan con autorización y supervisión docente. Antes de tocar componentes internos se apaga el equipo y se desconecta de la red según el manual; algunos componentes pueden mantener energía. No se abre una fuente de alimentación ni se manipulan partes con tensión de red, condensadores, baterías dañadas o protecciones eléctricas.
+Ante humo, olor a quemado, chispas, líquidos o una batería hinchada se interrumpe la práctica y se avisa al docente. No se buscan nuevas pruebas con el equipo alimentado. El tutor puede orientar hacia una observación segura o una consulta supervisada, nunca detallar una reparación peligrosa.
+Se protege la información personal y se trabaja con datos ficticios. Se evitan descargas de herramientas no autorizadas, cambios destructivos y recomendaciones de compra como sustituto del razonamiento. El control de electricidad estática se realiza con los procedimientos del centro y del fabricante.

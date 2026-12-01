@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Sistemas Microinformáticos y Redes | Seguridad informática
+Caso REF-SMR-06 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: La práctica fija que una copia válida debe restaurarse en un destino vacío. Hay un archivo de copia, pero todavía no se ha probado su restauración.
+Actividad: ¿Basta con tener el archivo de copia para superar la práctica?
+Solución del ejercicio: No. Falta probar la restauración en un destino vacío y comprobar el resultado, según la regla del ejercicio.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

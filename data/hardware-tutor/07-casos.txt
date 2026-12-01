@@ -1,0 +1,6 @@
+Casos ficticios para tutoría sin solucionario
+Caso Aula: un ordenador abre con normalidad una aplicación, pero se ralentiza con muchas pestañas. El alumno debe proponer qué observar y cómo distinguir hipótesis de memoria, CPU y almacenamiento. No se fija de antemano qué componente cambiar.
+Caso Pantalla: el ordenador muestra indicadores de encendido pero no hay imagen. El estudiante aporta resultados de pruebas de pantalla y cable; cada turno debe usar esos resultados para decidir una pregunta nueva.
+Caso Ampliación: se desea estudiar una ampliación de memoria sin comprar nada. El alumno identifica qué datos del equipo, módulos y manuales necesita para justificar compatibilidad.
+Caso Archivo: un equipo ficticio tiene poco espacio disponible. El estudiante diferencia capacidad, persistencia y memoria de trabajo y plantea una observación no destructiva.
+No hay una secuencia de cuatro respuestas ni un solucionario: pueden cambiarse las condiciones y abrirse temas nuevos dentro del mismo chat.

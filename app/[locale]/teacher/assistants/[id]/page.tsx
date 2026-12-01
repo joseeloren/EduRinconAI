@@ -1,3 +1,10 @@
+import { versionHistory } from '@/lib/assistants/versions';
+import { VersionPanel } from '@/components/assistants/version-panel';
+import { FeedbackSummary } from '@/components/assistants/feedback-summary';
+import { accessibleAssistant, canManageResource } from '@/lib/auth/access';
+import { reviewerOptions, setAssistantReviewer } from '@/lib/assistants/reviewers';
+import { revalidatePath } from 'next/cache';
+import { updateAssistant, deleteAssistant } from '@/lib/assistants/manage';
 import { redirect } from '@/i18n/navigation';
 import { auth } from '@/auth';
 import { db } from '@/db';
@@ -52,12 +59,24 @@ export default async function AssistantManagementPage({ params }: PageProps) {
     }
 
     // Check permissions
-    if (
-        session.user.role !== 'ADMIN' &&
-        assistant.createdById !== session.user.id
-    ) {
+    if (!await accessibleAssistant(session.user, id, 'edit')) {
         redirect({ href: '/teacher', locale });
         return;
+    }
+    const canManage = canManageResource(session.user, { ownerId: assistant.createdById, centreId: assistant.centreId });
+    const reviewers = session.user.role === 'ADMIN' && assistant.centreId
+        ? await reviewerOptions(session.user, id, assistant.centreId)
+        : null;
+    const availableReviewers = reviewers?.filter(r => !r.assigned && r.id !== assistant.createdById) ?? [];
+
+    async function changeReviewer(formData: FormData) {
+        'use server';
+        const session = await auth();
+        if (!session?.user) throw new Error('Sesión no autorizada.');
+        const action = formData.get('action');
+        if (action !== 'grant' && action !== 'revoke') throw new Error('Acción no válida.');
+        await setAssistantReviewer(session.user, id, formData.get('teacherId'), action === 'grant');
+        revalidatePath(`/${locale}/teacher/assistants/${id}`);
     }
 
     async function handleUpdateAssistant(data: AssistantFormData) {
@@ -68,17 +87,7 @@ export default async function AssistantManagementPage({ params }: PageProps) {
             throw new Error('Not authenticated');
         }
 
-        // Update assistant directly in database
-        await db
-            .update(assistants)
-            .set({
-                name: data.name,
-                description: data.description,
-                systemPrompt: data.systemPrompt,
-                isPublic: data.isPublic ? 1 : 0,
-                temperature: Math.round(data.temperature * 100),
-            })
-            .where(eq(assistants.id, id));
+        await updateAssistant(session.user, id, data);
 
         redirect({ href: '/teacher', locale });
     }
@@ -91,12 +100,13 @@ export default async function AssistantManagementPage({ params }: PageProps) {
             throw new Error('Not authenticated');
         }
 
-        // Delete assistant
-        await db.delete(assistants).where(eq(assistants.id, id));
+        await deleteAssistant(session.user, id);
 
         redirect({ href: '/teacher', locale });
     }
 
+    const history=await versionHistory(session.user,id);
+    const latest=history.versions.find(v=>v.id===assistant.latestVersionId);
     const t = await getTranslations('assistantManagement');
 
     return (
@@ -121,11 +131,11 @@ export default async function AssistantManagementPage({ params }: PageProps) {
                                 {t('createdBy')} {assistant.creator.name}
                             </div>
                         </div>
-                        <DeleteAssistantButton
+                        {canManage && <DeleteAssistantButton
                             assistantId={assistant.id}
                             assistantName={assistant.name}
                             onDelete={handleDeleteAssistant}
-                        />
+                        />}
                         <Link href={`/chat/${assistant.id}`}>
                             <Button variant="outline" size="sm" className="ml-2">
                                 <MessageSquare className="h-4 w-4 mr-2" />
@@ -135,28 +145,61 @@ export default async function AssistantManagementPage({ params }: PageProps) {
                     </div>
                 </div>
 
+                <VersionPanel initial={history} admin={session.user.role==='ADMIN'} canManage={canManage} />
+                {reviewers && <section className="mb-6 space-y-3 rounded-xl border p-5">
+                    <h2 className="text-xl font-semibold">Docentes revisores</h2>
+                    <p>Los docentes asignados pueden editar, probar y publicar desde su cuenta, gestionar documentos y cambiar las asignaciones del asistente.</p>
+                    <ul className="space-y-2">
+                        {reviewers.filter(r => r.assigned).map(r => <li key={r.id}>
+                            <form action={changeReviewer} className="flex items-center gap-3">
+                                <input type="hidden" name="teacherId" value={r.id} />
+                                <span>{r.name} · {r.username}</span>
+                                <Button variant="outline" name="action" value="revoke">Retirar permiso</Button>
+                            </form>
+                        </li>)}
+                    </ul>
+                    <form action={changeReviewer} className="flex flex-wrap items-end gap-3">
+                        <label className="grid gap-1">Docente aprobado del centro
+                            <select name="teacherId" required defaultValue="" className="rounded border p-2">
+                                <option value="" disabled>Selecciona un docente</option>
+                                {availableReviewers.map(r =>
+                                    <option key={r.id} value={r.id}>{r.name} · {r.username}</option>
+                                )}
+                            </select>
+                        </label>
+                        <Button name="action" value="grant" disabled={!availableReviewers.length}>Asignar revisor</Button>
+                    </form>
+                </section>}
+                {canManage && <FeedbackSummary assistantId={id} />}
                 {/* Tabs */}
                 <Tabs defaultValue="info" className="space-y-6">
                     <TabsList className="grid w-full grid-cols-3">
                         <TabsTrigger value="info">{t('tabInfo')}</TabsTrigger>
                         <TabsTrigger value="knowledge">{t('tabDocuments')}</TabsTrigger>
-                        <TabsTrigger value="students">{t('tabStudents')}</TabsTrigger>
+                        <TabsTrigger value="students">{locale==='en'?'Assignments':'Asignaciones'}</TabsTrigger>
                     </TabsList>
 
                     {/* Information Tab */}
                     <TabsContent value="info">
                         <div className="w-full">
-                            <AssistantForm
+                            <AssistantForm canChooseCentre={session.user.role === 'ADMIN'} delegatedReview={!canManage}
                                 initialData={{
+                                    ...latest?.config,
                                     id: assistant.id,
+                                    baseVersionId: assistant.latestVersionId,
+                                    centreId: assistant.centreId,
+                                    courseId: assistant.courseId,
+                                    activityId: assistant.activityId,
                                     name: assistant.name,
                                     description: assistant.description || '',
                                     systemPrompt: assistant.systemPrompt,
                                     temperature: assistant.temperature / 100,
                                     isPublic: assistant.isPublic === 1,
+                                    avatar: assistant.avatar || undefined,
                                 }}
                                 onSubmit={handleUpdateAssistant}
                                 isEditing
+                                currentUserId={session.user.id}
                             />
                         </div>
                     </TabsContent>                    {/* Knowledge Tab */}
@@ -168,9 +211,9 @@ export default async function AssistantManagementPage({ params }: PageProps) {
                     <TabsContent value="students">
                         <Card>
                             <CardHeader>
-                                <CardTitle>{t('assignStudents')}</CardTitle>
+                                <CardTitle>{locale==='en'?'Assign students and groups':'Asignar estudiantes y grupos'}</CardTitle>
                                 <CardDescription>
-                                    {t('assignDescription')}
+                                    {locale==='en'?'Add or remove access assignments.':'Añade o retira asignaciones de acceso.'}
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>

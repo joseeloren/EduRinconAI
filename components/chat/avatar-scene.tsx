@@ -3,7 +3,7 @@
 import React, { useRef, useEffect, useState, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations } from '@react-three/drei';
-import { AnimationClip, Object3D, AnimationUtils } from 'three';
+import { AnimationClip, Object3D, AnimationUtils, MeshStandardMaterial } from 'three';
 
 type BoneRotation = { x: number; y: number; z: number };
 
@@ -118,6 +118,9 @@ function AvatarModel({ isSpeaking, modelUrl = DEFAULT_AVATAR_URL, debugPose }: A
     // Track the active action to cross-fade from it
     const activeActionRef = useRef<any>(null);
 
+    // Cache bone references for custom avatars to force A-pose in useFrame
+    const customBones = useRef<{ leftArm?: any, rightArm?: any, leftElbow?: any, rightElbow?: any }>({});
+
     // Randomizer effect
     useEffect(() => {
         let timeout: NodeJS.Timeout;
@@ -175,50 +178,150 @@ function AvatarModel({ isSpeaking, modelUrl = DEFAULT_AVATAR_URL, debugPose }: A
     useFrame((state) => {
         if (!group.current) return;
 
-        // Lip-sync logic
-        const head = scene.getObjectByName('Wolf3D_Head') as any;
-        const teeth = scene.getObjectByName('Wolf3D_Teeth') as any;
+        const time = state.clock.getElapsedTime();
 
-        if (head && head.morphTargetInfluences) {
-            // Index of morph targets in RPM models:
-            // 0: mouthOpen, 1: viseme_sil, 2: viseme_PP, 3: viseme_FF, 4: viseme_TH, 5: viseme_DD, 
-            // 6: viseme_kk, 7: viseme_CH, 8: viseme_SS, 9: viseme_nn, 10: viseme_RR, 11: viseme_aa, 
-            // 12: viseme_E, 13: viseme_I, 14: viseme_O, 15: viseme_U
-
+        // Procedural Fallback Breathing (applies to the whole group, gives life to custom avatars)
+        // Subtle vertical movement and slight rotation
+        const isCustom = modelUrl.toLowerCase().endsWith('.vrm') || modelUrl.includes('avatar-');
+        if (isCustom) {
+            group.current.position.y = Math.sin(time * 2) * 0.01;
+            
+            // Subtle head/chest rotation if speaking
             if (isSpeaking) {
-                // Procedural "talking" movement
-                const time = state.clock.getElapsedTime();
-
-                // Main mouth opening (sin wave + some noise)
-                const mouthOpen = 0.2 + Math.sin(time * 15) * 0.4 + Math.random() * 0.1;
-                head.morphTargetInfluences[0] = Math.max(0, mouthOpen);
-                if (teeth && teeth.morphTargetInfluences) teeth.morphTargetInfluences[0] = Math.max(0, mouthOpen);
-
-                // Add some viseme variety
-                const visemeAA = 0.1 + Math.sin(time * 12) * 0.2;
-                const visemeOO = 0.1 + Math.cos(time * 10) * 0.2;
-
-                head.morphTargetInfluences[11] = Math.max(0, visemeAA); // AA
-                head.morphTargetInfluences[14] = Math.max(0, visemeOO); // O
+                group.current.rotation.x = Math.sin(time * 4) * 0.02;
+                group.current.rotation.z = Math.cos(time * 3) * 0.02;
             } else {
-                // Smoothly return to neutral
-                head.morphTargetInfluences[0] = Math.max(0, head.morphTargetInfluences[0] - 0.1);
-                head.morphTargetInfluences[11] = Math.max(0, head.morphTargetInfluences[11] - 0.1);
-                head.morphTargetInfluences[14] = Math.max(0, head.morphTargetInfluences[14] - 0.1);
+                group.current.rotation.x = Math.sin(time) * 0.01;
+                group.current.rotation.z = 0;
+            }
 
-                if (teeth && teeth.morphTargetInfluences) {
-                    teeth.morphTargetInfluences[0] = Math.max(0, teeth.morphTargetInfluences[0] - 0.1);
+            // Force arms down to break T-pose every frame (overriding AnimationMixer)
+            if (customBones.current.leftArm) {
+                customBones.current.leftArm.rotation.z = 1.2;
+                customBones.current.leftArm.rotation.x = 0.2;
+            }
+            if (customBones.current.rightArm) {
+                customBones.current.rightArm.rotation.z = -1.2;
+                customBones.current.rightArm.rotation.x = 0.2;
+            }
+            if (customBones.current.leftElbow) customBones.current.leftElbow.rotation.z = 0.2;
+            if (customBones.current.rightElbow) customBones.current.rightElbow.rotation.z = -0.2;
+        }
+
+        // --- Lip-sync logic ---
+        // 1. RPM standard
+        const rpmHead = scene.getObjectByName('Wolf3D_Head') as any;
+        const rpmTeeth = scene.getObjectByName('Wolf3D_Teeth') as any;
+        
+        // 2. VRM / Generic Standard
+        // Many VRMs have a mesh called 'Face' or 'Body' that contains blendshapes
+        let vrmFace = scene.getObjectByName('Face') || scene.getObjectByName('Body') as any;
+        
+        // Helper to safely set blendshape
+        const setMorph = (mesh: any, dict: Record<string, number>, value: number) => {
+            if (!mesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+            for (const [key, idx] of Object.entries(dict)) {
+                if (mesh.morphTargetDictionary[key] !== undefined) {
+                    mesh.morphTargetInfluences[mesh.morphTargetDictionary[key]] = value;
+                }
+            }
+        };
+
+        if (isSpeaking) {
+            // Main mouth opening (sin wave + some noise)
+            const mouthOpen = 0.2 + Math.sin(time * 15) * 0.4 + Math.random() * 0.1;
+            const visemeAA = 0.1 + Math.sin(time * 12) * 0.2;
+            const visemeOO = 0.1 + Math.cos(time * 10) * 0.2;
+
+            if (rpmHead && rpmHead.morphTargetInfluences) {
+                rpmHead.morphTargetInfluences[0] = Math.max(0, mouthOpen);
+                rpmHead.morphTargetInfluences[11] = Math.max(0, visemeAA); // AA
+                rpmHead.morphTargetInfluences[14] = Math.max(0, visemeOO); // O
+                if (rpmTeeth && rpmTeeth.morphTargetInfluences) rpmTeeth.morphTargetInfluences[0] = Math.max(0, mouthOpen);
+            }
+
+            if (vrmFace && vrmFace.morphTargetInfluences) {
+                // Common VRM blendshapes
+                setMorph(vrmFace, { 'Fcl_MTH_A': 0, 'A': 0, 'MouthOpen': 0 }, Math.max(0, mouthOpen));
+                setMorph(vrmFace, { 'Fcl_MTH_O': 0, 'O': 0 }, Math.max(0, visemeOO));
+            }
+        } else {
+            // Smoothly return to neutral
+            if (rpmHead && rpmHead.morphTargetInfluences) {
+                rpmHead.morphTargetInfluences[0] = Math.max(0, rpmHead.morphTargetInfluences[0] - 0.1);
+                rpmHead.morphTargetInfluences[11] = Math.max(0, rpmHead.morphTargetInfluences[11] - 0.1);
+                rpmHead.morphTargetInfluences[14] = Math.max(0, rpmHead.morphTargetInfluences[14] - 0.1);
+                if (rpmTeeth && rpmTeeth.morphTargetInfluences) rpmTeeth.morphTargetInfluences[0] = Math.max(0, rpmTeeth.morphTargetInfluences[0] - 0.1);
+            }
+            if (vrmFace && vrmFace.morphTargetInfluences) {
+                // VRM neutral
+                if (vrmFace.morphTargetDictionary['Fcl_MTH_A'] !== undefined) {
+                    const idx = vrmFace.morphTargetDictionary['Fcl_MTH_A'];
+                    vrmFace.morphTargetInfluences[idx] = Math.max(0, vrmFace.morphTargetInfluences[idx] - 0.1);
+                }
+                if (vrmFace.morphTargetDictionary['MouthOpen'] !== undefined) {
+                    const idx = vrmFace.morphTargetDictionary['MouthOpen'];
+                    vrmFace.morphTargetInfluences[idx] = Math.max(0, vrmFace.morphTargetInfluences[idx] - 0.1);
                 }
             }
         }
     });
+
+    // Fix flat materials and T-pose for custom avatars
+    useEffect(() => {
+        if (scene) {
+            const isCustom = modelUrl.toLowerCase().endsWith('.vrm') || modelUrl.includes('avatar-');
+
+            scene.traverse((node: any) => {
+                if (node.isMesh && node.material) {
+                    // Convert unlit materials from VRM/GLB to Standard so they receive light
+                    if (node.material.type === 'MeshBasicMaterial' || node.material.type === 'MeshPhongMaterial') {
+                        const newMat = new MeshStandardMaterial({
+                            map: node.material.map,
+                            color: node.material.color,
+                            transparent: node.material.transparent,
+                            opacity: node.material.opacity,
+                            alphaTest: node.material.alphaTest,
+                            side: node.material.side,
+                            roughness: 0.9,
+                            metalness: 0.1,
+                        });
+                        node.material = newMat;
+                    }
+                    node.castShadow = true;
+                    node.receiveShadow = true;
+                }
+
+                // Cache arm bones for custom VRM to force A-pose in useFrame
+                if (isCustom && node.isBone) {
+                    const name = node.name.toLowerCase();
+                    // Left arm (VRM: j_bip_l_upperarm, Mixamo: mixamorigleftarm)
+                    if (name.includes('leftarm') || name.includes('l_upperarm') || name.includes('arm_l')) {
+                        customBones.current.leftArm = node;
+                    }
+                    // Right arm
+                    else if (name.includes('rightarm') || name.includes('r_upperarm') || name.includes('arm_r')) {
+                        customBones.current.rightArm = node;
+                    }
+                    // Left elbow
+                    else if (name.includes('leftforearm') || name.includes('l_lowerarm')) {
+                        customBones.current.leftElbow = node;
+                    }
+                    // Right elbow
+                    else if (name.includes('rightforearm') || name.includes('r_lowerarm')) {
+                        customBones.current.rightElbow = node;
+                    }
+                }
+            });
+        }
+    }, [scene, modelUrl]);
 
     return (
         <group ref={group}>
             <primitive
                 object={scene}
                 position={[0, -1.6, 0]}
-                rotation={[0, modelUrl.includes('Soldier.glb') ? Math.PI : 0, 0]}
+                rotation={[0, (modelUrl.includes('Soldier.glb') || modelUrl.toLowerCase().endsWith('.vrm') || modelUrl.includes('avatar-')) ? Math.PI : 0, 0]}
                 scale={1.5}
             />
         </group>
@@ -230,13 +333,16 @@ function AvatarModel({ isSpeaking, modelUrl = DEFAULT_AVATAR_URL, debugPose }: A
 IDLE_FILES.forEach(url => useGLTF.preload(url));
 TALKING_FILES.forEach(url => useGLTF.preload(url));
 
-export function Avatar3DWrapper({ isSpeaking }: { isSpeaking: boolean }) {
-    // Hardcoded model
-    const startModel = '/models/profe.glb';
-
+export function Avatar3DWrapper({ isSpeaking, modelUrl = '/models/profe.glb' }: { isSpeaking: boolean, modelUrl?: string }) {
     return (
-        <div className="w-full h-full min-h-[400px] flex flex-col relative">
-            <Canvas className="flex-1 bg-transparent" camera={{ position: [0, 0.2, 5.5], fov: 45 }} gl={{ alpha: true }} dpr={[1, 2]}>
+        <div className="w-full h-full relative overflow-hidden bg-transparent">
+            <Canvas 
+                className="absolute inset-0" 
+                style={{ width: '100%', height: '100%', display: 'block' }}
+                camera={{ position: [0, 0.2, 5.5], fov: 45 }} 
+                gl={{ alpha: true, antialias: true }} 
+                dpr={[1, 2]}
+            >
 
                 <ambientLight intensity={1.8} />
                 <directionalLight position={[0, 5, 5]} intensity={3} color="white" />
@@ -244,7 +350,7 @@ export function Avatar3DWrapper({ isSpeaking }: { isSpeaking: boolean }) {
 
                 <AvatarModel
                     isSpeaking={isSpeaking}
-                    modelUrl={startModel}
+                    modelUrl={modelUrl}
                 />
             </Canvas>
         </div>

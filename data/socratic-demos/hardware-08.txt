@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuántos bits representan los 16 bytes del ejercicio ficticio?
+Caso de aula: Una etiqueta ficticia expresa 16 bytes de datos y se pide convertirlos usando ocho bits por byte.
+Paso 1: ¿Qué magnitud expresa el dato inicial y a qué unidad pide convertirlo el ejercicio?
+Paso 2: Recuerda la relación entre las dos unidades. ¿Cómo la escribirías como un factor de conversión?
+Paso 3: ¿Debes multiplicar o dividir para que las unidades se cancelen correctamente? Justifica tu elección.
+Paso 4: ¿La magnitud del resultado y sus unidades son coherentes? Explica también la diferencia entre b y B.

@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Finalidad del triaje Manchester
+Caso de aula: Introducción conceptual al Manchester Triage System; no es un algoritmo clínico de aula.
+Pregunta de práctica: ¿Para qué sirve el sistema de triaje Manchester?
+Solución del ejercicio: Manchester es una herramienta de gestión del riesgo clínico que organiza la atención según la urgencia valorada por profesionales formados. La prioridad no es un diagnóstico y no se decide únicamente por el orden de llegada.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

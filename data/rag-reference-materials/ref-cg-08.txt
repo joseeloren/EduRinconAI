@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Cocina y Gastronomía | Inglés Profesional (Grado Medio)
+Caso REF-CG-08 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Read this fictional message: "We have six blue folders and four green folders." In this exercise, folders means carpetas. Add both quantities; no real order is involved.
+Actividad: How many folders are there in the fictional message?
+Solución del ejercicio: There are ten folders: six plus four equals ten.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Inventario de aula
+Caso de aula: El inventario ficticio contiene 10 puestos. Ocho ya tienen CPU, RAM y SSD registrados; dos fichas están pendientes.
+Pregunta de práctica: ¿Cuántos puestos quedan por documentar en el inventario ficticio de diez equipos?
+Solución del ejercicio: Quedan dos puestos por documentar: 10 - 8 = 2. Completar una ficha de inventario no demuestra que el equipo funcione ni autoriza intervenir en él.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

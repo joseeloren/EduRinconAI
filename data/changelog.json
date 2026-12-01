@@ -1,0 +1,921 @@
+[
+    {
+        "version": "0.1.116",
+        "date": "2026-12-01",
+        "changes": [
+            "Añade Babylon.js como motor alternativo para avatares GLB privados"
+        ]
+    },
+    {
+        "version": "0.1.115",
+        "date": "2026-12-01",
+        "changes": [
+            "Añade importación de modelos rigged de MakeHuman y Ekza mediante Ara 3D Gen"
+        ]
+    },
+    {
+        "version": "0.1.114",
+        "date": "2026-12-01",
+        "changes": [
+            "Integra Ara 3D Gen en el creador con previsualización y exportación GLB"
+        ]
+    },
+    {
+        "version": "0.1.113",
+        "date": "2026-12-01",
+        "changes": [
+            "Añade Ara 3D Gen como opción de creación de personajes 3D"
+        ]
+    },
+    {
+        "version": "0.1.112",
+        "date": "2026-11-10",
+        "changes": [
+            "Añade pruebas iniciales y finales de Hardware y Colab para CEIABD, con resultados agregados y apertura docente."
+        ]
+    },
+    {
+        "version": "0.1.111",
+        "date": "2026-11-10",
+        "changes": [
+            "CharacterStudio exporta humanos GLB con los 15 visemas de MakeHuman para sincronizar la boca con Piper u OmniVoice en el chat."
+        ]
+    },
+    {
+        "version": "0.1.110",
+        "date": "2026-11-10",
+        "changes": [
+            "Integra AVTR-1 como retrato animado opcional, con bucle de reposo y vídeo hablado al recibir respuestas, control de reproducción y audio de respaldo."
+        ]
+    },
+    {
+        "version": "0.1.109",
+        "date": "2026-11-10",
+        "changes": [
+            "Sincroniza la boca de avatares GLB compatibles con TalkingHead y la apertura de Profesor Base a partir del audio de Piper u OmniVoice en el navegador."
+        ]
+    },
+    {
+        "version": "0.1.108",
+        "date": "2026-11-10",
+        "changes": [
+            "El chat inicia la lectura bajo demanda y permite activar la lectura automática por conversación.",
+            "La voz local se sintetiza al escuchar y prepara cada fragmento después de reproducir el anterior."
+        ]
+    },
+    {
+        "version": "0.1.107",
+        "date": "2026-11-10",
+        "changes": [
+            "Corregidas las consultas prematuras que devolvían 404 en el chat y evitados los saludos duplicados.",
+            "La observación de la sesión espera al primer mensaje del alumnado."
+        ]
+    },
+    {
+        "version": "0.1.106",
+        "date": "2026-11-10",
+        "changes": [
+            "Añadidas las pruebas previas y posteriores de CRON y del diagrama relacional AA2.8, con observación docente, comparación con una IA convencional y comentario libre."
+        ]
+    },
+    {
+        "version": "0.1.105",
+        "date": "2026-11-09",
+        "changes": [
+            "Permite indexar y consultar las fuentes autorizadas por revisores mientras conserven su permiso."
+        ]
+    },
+    {
+        "version": "0.1.104",
+        "date": "2026-11-09",
+        "changes": [
+            "Permite a los docentes revisores gestionar las fuentes RAG y las asignaciones a grupos y alumnos de sus asistentes delegados."
+        ]
+    },
+    {
+        "version": "0.1.103",
+        "date": "2026-11-09",
+        "changes": [
+            "Registra la migración de los cuestionarios de LND en el despliegue versionado."
+        ]
+    },
+    {
+        "version": "0.1.102",
+        "date": "2026-11-09",
+        "changes": [
+            "Añade los cuestionarios previo y posterior de Git y GitHub para LND y permite elegir el conjunto de pruebas por grupo."
+        ]
+    },
+    {
+        "version": "0.1.101",
+        "date": "2026-11-09",
+        "changes": [
+            "Corrige el envío de los cuestionarios de aula mediante formularios compatibles con el acceso de Isard."
+        ]
+    },
+    {
+        "version": "0.1.100",
+        "date": "2026-11-09",
+        "changes": [
+            "Muestra al profesorado la puntuación media de cada prueba previa desde cinco respuestas del alumnado, antes de abrir la fase posterior."
+        ]
+    },
+    {
+        "version": "0.1.99",
+        "date": "2026-11-09",
+        "changes": [
+            "Añade pruebas de aula previas y posteriores para las cuatro actividades de Express, con evaluación de conocimientos y encuestas de alumnado y profesorado"
+        ]
+    },
+    {
+        "version": "0.1.98",
+        "date": "2026-11-09",
+        "changes": [
+            "Permite a administración asignar varios docentes revisores por asistente y a los docentes autorizados editar, probar y publicar versiones revisadas"
+        ]
+    },
+    {
+        "version": "0.1.97",
+        "date": "2026-11-09",
+        "changes": [
+            "Documenta la publicación privada de DSW 1 y DSW 2 para el grupo 2º DAW tras las pruebas simuladas"
+        ]
+    },
+    {
+        "version": "0.1.96",
+        "date": "2026-11-09",
+        "changes": [
+            "Documenta el grupo de 2º DAW y la preparación de DSW 1 y DSW 2 para revisión docente"
+        ]
+    },
+    {
+        "version": "0.1.95",
+        "date": "2026-11-09",
+        "changes": [
+            "Afina la tutoría de Git, separación de capas y registros de Express, y documenta las variantes comprobadas"
+        ]
+    },
+    {
+        "version": "0.1.94",
+        "date": "2026-11-07",
+        "changes": [
+            "Aclara la diferencia entre estado HTTP y cuerpo JSON en el tutor de errores de Express"
+        ]
+    },
+    {
+        "version": "0.1.93",
+        "date": "2026-11-07",
+        "changes": [
+            "Documenta la vinculación de los borradores del piloto a 1º ASIR y 2º DAW y las pruebas de diálogo con alumnado simulado"
+        ]
+    },
+    {
+        "version": "0.1.92",
+        "date": "2026-11-07",
+        "changes": [
+            "Separa la tutoría de Express en cuatro fichas, una por actividad, con pruebas de transferencia específicas"
+        ]
+    },
+    {
+        "version": "0.1.91",
+        "date": "2026-11-07",
+        "changes": [
+            "Añade dos fichas de tutoría para el piloto de Git con VS Code y arquitectura Express, con casos de prueba y pauta de evaluación"
+        ]
+    },
+    {
+        "version": "0.1.90",
+        "date": "2026-11-05",
+        "changes": [
+            "Plantilla de desarrollo independiente para Isard con PostgreSQL, llama.cpp CPU, embeddings, HTTPS y cuentas ficticias de pruebas; sin copiar datos de producción.",
+            "Actualización de Next.js a 15.5.29 y perfil opcional CUDA para el chat de desarrollo con RTX, con embeddings y voz locales en CPU."
+        ]
+    },
+    {
+        "version": "0.1.89",
+        "date": "2026-10-29",
+        "changes": [
+            "Recupera el acceso a la GPU del servicio OmniVoice y verifica la síntesis estándar y las voces privadas de los tutores conservando Piper.",
+            "La comprobación privada de OmniVoice detecta pérdida de GPU y el chat vuelve a comprobar disponibilidad al reintentar audio; guía y pruebas actualizadas."
+        ]
+    },
+    {
+        "version": "0.1.88",
+        "date": "2026-10-27",
+        "changes": [
+            "Amplía la compatibilidad VRM con 300.000 triángulos, 64 imágenes de hasta 4096×4096, más materiales, morphs y física de pelo; mantiene 50 MiB y los controles de acceso, archivos y recursos externos.",
+            "Sustituye rechazos genéricos por cantidades y límites concretos y prueba una muestra real de pixiv sin modificar el original. Guía y captura actualizadas; GLB conserva sus presupuestos anteriores."
+        ]
+    },
+    {
+        "version": "0.1.87",
+        "date": "2026-10-27",
+        "changes": [
+            "Corrige el bloqueo silencioso de Validar y añadir: muestra archivo preparado, datos pendientes y errores concretos, y enfoca el primer campo incompleto sin subirlo.",
+            "Evita que el selector parezca vacío tras preparar un avatar de VRoid o CharacterStudio; mantiene la revisión de licencia y la confirmación de derechos. Guía actualizada."
+        ]
+    },
+    {
+        "version": "0.1.86",
+        "date": "2026-10-27",
+        "changes": [
+            "Amplía a 50 MiB el tamaño máximo de los VRM en la importación, API, almacenamiento privado y exportación del editor original mediante una migración versionada; los GLB conservan 10 MiB.",
+            "Mantiene permisos, originales y límites de geometría, texturas y física; comprueba las fronteras de tamaño y la carga multipart y actualiza guía y captura."
+        ]
+    },
+    {
+        "version": "0.1.85",
+        "date": "2026-10-27",
+        "changes": [
+            "Añade Usar avatar de VRoid Studio junto a CharacterStudio, con instrucciones de exportación, lectura local de metadatos VRM 0.0 y 1.0 y preparación explícita sin subida automática.",
+            "Valida el VRM completo en el servidor y conserva sus bytes originales, permisos por docente y centro y versiones anteriores; identifica las importaciones VRoid en el catálogo privado. Guía ilustrada y pruebas actualizadas."
+        ]
+    },
+    {
+        "version": "0.1.84",
+        "date": "2026-10-26",
+        "changes": [
+            "Adapta fotos grandes antes del envío, gestiona fallos de lectura y conserva pregunta y adjuntos para reintentar; permite cerrar avisos de chat, audio, fuentes y OCR.",
+            "La tutoría contextual combina una pista mínima con una pregunta y comprueba el alcance del último turno para abstenerse sobre materias ajenas; conserva historial y actualiza la guía."
+        ]
+    },
+    {
+        "version": "0.1.83",
+        "date": "2026-10-26",
+        "changes": [
+            "Simplifica la conversación con controles de audio compactos, sin procedencia de voz ni párrafos técnicos permanentes; reúne detalles, créditos y fuentes en paneles plegados.",
+            "Añade reproducción 2× para navegador y voces locales, conserva etiquetas accesibles, dictado, adjuntos y avisos de error; actualiza la guía de uso."
+        ]
+    },
+    {
+        "version": "0.1.82",
+        "date": "2026-10-26",
+        "changes": [
+            "Reúne la asignación y desasignación de estudiantes y grupos en la pestaña Asignaciones del asistente, con buscadores, controles explícitos y recuperación de errores.",
+            "Valida compatibilidad de grupos y permisos, admite asistentes del administrador y permite retirar vínculos individuales inactivos sin revelar datos ajenos; conserva historial y otras vías de acceso. Guía actualizada."
+        ]
+    },
+    {
+        "version": "0.1.81",
+        "date": "2026-10-26",
+        "changes": [
+            "Obliga al alumnado a cambiar su contraseña inicial antes de acceder a asistentes, chats e historial; bloquea también las APIs y los enlaces directos mientras esté pendiente.",
+            "Aplica el requisito a nuevas altas de registro, administración y CSV y a restablecimientos; activa las cuentas existentes que aún no habían cambiado la contraseña y conserva las ya actualizadas. Guía revisada."
+        ]
+    },
+    {
+        "version": "0.1.80",
+        "date": "2026-10-26",
+        "changes": [
+            "Permite al alumnado, profesorado y administrador cambiar su propia contraseña desde el menú de usuario, comprobando la actual y limitando los intentos.",
+            "Invalida las sesiones anteriores al cambiar o restablecer la contraseña; conserva cuentas, permisos e historial. Las contraseñas iniciales se mantienen y el cambio al primer acceso es voluntario. Guía actualizada."
+        ]
+    },
+    {
+        "version": "0.1.79",
+        "date": "2026-10-26",
+        "changes": [
+            "CharacterStudio permite combinar gafas redondas o rectangulares, pendientes de aro y auriculares de diadema en humanos detallados, con colores independientes y seguimiento de la cabeza.",
+            "Los accesorios se guardan en el borrador y en una copia GLB validada; los originales y las versiones anteriores se conservan. Guía ilustrada y pruebas de cuerpos, peinados, movimiento y exportación actualizadas."
+        ]
+    },
+    {
+        "version": "0.1.78",
+        "date": "2026-10-25",
+        "changes": [
+            "Añade un texto español original para grabar una referencia vocal de unos 20–25 segundos y copiarlo explícitamente a la transcripción antes de grabar.",
+            "Incluye indicaciones para una toma natural y limpia, sin iniciar el micrófono ni guardar automáticamente; protege la transcripción de las muestras ya preparadas. Guía revisada; la duración es orientativa y no garantiza parecido vocal."
+        ]
+    },
+    {
+        "version": "0.1.77",
+        "date": "2026-10-25",
+        "changes": [
+            "El chat analiza fotografías y diagramas mediante Qwen3.5 4B: guarda observaciones visuales e incertidumbres, las recupera en el contexto y conserva las fuentes docentes separadas; los adjuntos anteriores no se recalculan."
+        ]
+    },
+    {
+        "version": "0.1.76",
+        "date": "2026-10-25",
+        "changes": [
+            "La lectura de imágenes y PDF escaneados utiliza un modelo visual local Qwen3.5 4B con proyector verificado, en lugar de Tesseract; conserva adjuntos históricos y revisión docente, sin inventar confianza ni coordenadas.",
+            "Se despliega el selector nativo de imágenes y sus avisos de disponibilidad; las versiones sin adjuntos requieren una ficha nueva para habilitarlos."
+        ]
+    },
+    {
+        "version": "0.1.75",
+        "date": "2026-10-23",
+        "changes": [
+            "El selector de imágenes del chat recibe la pulsación directamente y muestra el motivo cuando los adjuntos están bloqueados por configuración, OCR o una respuesta en curso; las versiones anteriores conservan sus permisos de imagen."
+        ]
+    },
+    {
+        "version": "0.1.74",
+        "date": "2026-10-23",
+        "changes": [
+            "Añade Escuchar voz seleccionada al crear o editar asistentes: frase de ejemplo con la voz y velocidad elegidas, sin guardar versiones ni crear chats; incluye Navegador, Piper, OmniVoice y referencias personales autorizadas.",
+            "Preescucha privada con texto fijo, permisos por propietario y centro y cola compartida; cancelación al cambiar selección o salir y reproducción manual si el navegador bloquea el inicio automático. Guía y pruebas actualizadas, conservando las voces y avatares existentes."
+        ]
+    },
+    {
+        "version": "0.1.73",
+        "date": "2026-10-23",
+        "changes": [
+            "CharacterStudio añade vestido, falda, chaqueta y gabardina humanos con composición por capas y conservación de borradores anteriores.",
+            "El catálogo poligonal pasa a 21 bases, 15 peinados y ocho paletas, con gafas rectangulares, pendientes y auriculares vinculados a la cabeza; originales y licencias conservados.",
+            "Docente y robot geométricos incorporan ropa y accesorios locales; el docente añade pelo corto, rizado y cresta. Guía ampliada con capturas de laboratorio."
+        ]
+    },
+    {
+        "version": "0.1.72",
+        "date": "2026-10-23",
+        "changes": [
+            "Permite grabar o subir la voz propia, guardarla con un nombre y elegirla con OmniVoice al crear o editar asistentes, conservando Piper y las versiones anteriores.",
+            "Referencias privadas en PostgreSQL con permisos por propietario y centro, conversión local acotada, transcripción y autorización explícita; retirada definitiva que bloquea también la síntesis histórica. Guía y pruebas actualizadas; no se certifica identidad ni parecido vocal."
+        ]
+    },
+    {
+        "version": "0.1.71",
+        "date": "2026-10-23",
+        "changes": [
+            "CharacterStudio incorpora Humanos detallados con recursos gráficos CC0 de MakeHuman/CharacterCreator: anatomía texturizada, cinco rasgos faciales, ocho peinados y prendas modernas, conservando los editores y avatares anteriores.",
+            "Exportación privada con rasgos fijados, texturas y un esqueleto compartido; gestos corporales y mayor calidad de dibujo en el chat. Hasta 16 imágenes de textura sin ampliar el presupuesto total de píxeles; guía, procedencia e historial actualizados. No incluye animación facial ni generación desde fotos."
+        ]
+    },
+    {
+        "version": "0.1.70",
+        "date": "2026-10-23",
+        "changes": [
+            "Permite cambiar fuente, voz y velocidad inicial al editar un asistente autorizado, guardando una nueva versión sin modificar conversaciones anteriores.",
+            "Restaurar recupera la voz de la versión histórica. Se mantienen permisos por docente y centro, validación de catálogos y disponibilidad al elegir OmniVoice; la guía explica revisión, publicación y nuevos chats."
+        ]
+    },
+    {
+        "version": "0.1.69",
+        "date": "2026-10-23",
+        "changes": [
+            "Añade OmniVoice local en Isard con cuatro perfiles sintéticos en español e inglés, seleccionables solo al crear; conserva Piper y las voces de versiones y chats anteriores.",
+            "Servicio privado con arranque automático, modelo fijado y verificado, cola acotada y cancelación; corrige atributos de voz y supervisión del trabajador entre peticiones. Disco ampliado sin borrar datos ni imágenes anteriores.",
+            "Guía y operación actualizadas: cuatro muestras RTX y 138 comprobaciones de integración con Piper y OmniVoice reales. Español experimental y pesos CC-BY-NC; calidad con oyentes y capacidad de 25 alumnos de OmniVoice pendientes."
+        ]
+    },
+    {
+        "version": "0.1.68",
+        "date": "2026-10-23",
+        "changes": [
+            "CharacterStudio separa siete peinados de los nueve rostros base y añade tres variantes de anchura facial, conservando originales, avatares guardados y borradores anteriores.",
+            "Acabado suave de rostro y pelo, materiales diferenciados, cuatro paletas modernas, colores independientes de pantalón y calzado y encuadre de rostro. El estilo sigue siendo de baja poligonización, sin generación desde fotografías."
+        ]
+    },
+    {
+        "version": "0.1.67",
+        "date": "2026-10-22",
+        "changes": [
+            "CharacterStudio incorpora creador modular con nueve personajes, prendas intercambiables, colores, gafas, borradores y previsualización; exportación con créditos al catálogo privado, conservando el editor original y los avatares anteriores."
+        ]
+    },
+    {
+        "version": "0.1.66",
+        "date": "2026-10-22",
+        "changes": [
+            "Avatares siempre en 3D y animados en chats y previsualizaciones, incluido Profesor Base; retirados modo ligero y controles de activación, con panel visible también en móvil."
+        ]
+    },
+    {
+        "version": "0.1.65",
+        "date": "2026-10-22",
+        "changes": [
+            "La voz se elige únicamente al crear el asistente; edición y restauración la conservan, y el chat usa su versión guardada con controles de reproducción."
+        ]
+    },
+    {
+        "version": "0.1.64",
+        "date": "2026-10-22",
+        "changes": [
+            "Añadidas voces locales masculinas y femeninas en español e inglés: Sharvard M/F, Cori y Ryan junto a Davefx; selección en chat y asistente, créditos, instalación verificada y permisos conservados."
+        ]
+    },
+    {
+        "version": "0.1.63",
+        "date": "2026-10-22",
+        "changes": [
+            "El chat recuerda por usuario y navegador la vista 3D y el movimiento del Profesor Base, incluida la pausa o el modo ligero; mantiene accesibilidad, permisos y versiones del asistente."
+        ]
+    },
+    {
+        "version": "0.1.62",
+        "date": "2026-10-22",
+        "changes": [
+            "Recuperadas las animaciones originales de reposo y conversación del Profesor Base, con postura inicial y miniatura sin T-pose, transiciones suaves y pausa que conserva la postura."
+        ]
+    },
+    {
+        "version": "0.1.61",
+        "date": "2026-10-22",
+        "changes": [
+            "Avatares con torso, cabeza, brazos y antebrazos articulados en rigs compatibles; reposo y habla diferenciados con transiciones suaves, pausa restaurable y originales conservados."
+        ]
+    },
+    {
+        "version": "0.1.60",
+        "date": "2026-10-22",
+        "changes": [
+            "Permitida la activación expresa del avatar 3D y su movimiento sin desactivar la accesibilidad del sistema; inicio estático y controles de seguridad conservados."
+        ]
+    },
+    {
+        "version": "0.1.59",
+        "date": "2026-10-22",
+        "changes": [
+            "Avatares 3D con respiración y balanceo suaves, parpadeo y gestos de habla según el modelo; movimiento configurable y pausa temporal, respetando movimiento reducido y originales."
+        ]
+    },
+    {
+        "version": "0.1.58",
+        "date": "2026-10-22",
+        "changes": [
+            "Corregido el cierre de sesión para volver al login del dominio público y conservar el idioma, ignorando direcciones internas devueltas por la autenticación.",
+            "Añadida comprobación pública puntual de DNS, TLS, redirecciones y protección anónima; guía actualizada."
+        ]
+    },
+    {
+        "version": "0.1.57",
+        "date": "2026-10-22",
+        "changes": [
+            "El tutor de hardware utiliza Qwen3.5 35B-A3B en una nueva ficha, conservando versiones, conversaciones, corpus RAG y permisos anteriores.",
+            "Revisadas la continuidad del contexto y la orientación socrática con fuentes; guía de uso actualizada."
+        ]
+    },
+    {
+        "version": "0.1.56",
+        "date": "2026-10-22",
+        "changes": [
+            "Añadidos Qwen3.5 35B-A3B y 27B Q4_K_M para pruebas individuales en Isard, con pesos y revisiones verificables y motores anteriores conservados.",
+            "Selector de modelos mediante nuevas versiones, RAG socrático y contexto del chat; guía actualizada y motores incluidos en el arranque automático."
+        ]
+    },
+    {
+        "version": "0.1.55",
+        "date": "2026-10-22",
+        "changes": [
+            "Tutoría socrática adaptativa con historial guardado por el servidor, preguntas contextualizadas, cambios de tema y citas de materiales autorizados.",
+            "Sustitución administrativa respaldada de los asistentes anteriores por un único tutor de hardware con siete materiales conceptuales; se conservan usuarios, centros, biblioteca y avatares.",
+            "Envío del mensaje actual para conversaciones largas y orientación de seguridad ante intentos eléctricos peligrosos."
+        ]
+    },
+    {
+        "version": "0.1.54",
+        "date": "2026-10-22",
+        "changes": [
+            "Corregida la vista ligera de los avatares: cada modelo del catálogo anterior muestra su propia imagen, sin sustituirse por el docente inicial.",
+            "El visor identifica la selección, permite activar 3D en pantallas pequeñas compatibles y no sustituye modelos privados sin acceso; originales y versiones conservados."
+        ]
+    },
+    {
+        "version": "0.1.53",
+        "date": "2026-10-22",
+        "changes": [
+            "Tutoría socrática con preguntas y pistas progresivas recuperadas de guías autorizadas, sin devolver el solucionario ni generar cuestionarios con soluciones",
+            "Nuevos materiales socráticos para contabilidad PGC 2007, Manchester educativo y hardware, conservando originales e historial"
+        ]
+    },
+    {
+        "version": "0.1.52",
+        "date": "2026-10-22",
+        "changes": [
+            "Buscador de asistentes por nombre y descripción con filtros de curso, estado, visibilidad y centro administrativo, ordenación y enlaces que conservan la búsqueda",
+            "Filtrado previo a la paginación con aislamiento por docente y centro, y búsqueda del alumnado limitada a fichas publicadas autorizadas",
+            "Tipografías Geist conservadas como archivos locales con su licencia para compilar sin descargar fuentes de Google"
+        ]
+    },
+    {
+        "version": "0.1.51",
+        "date": "2026-10-22",
+        "changes": [
+            "Permite elegir los ocho avatares del catálogo anterior al crear o editar asistentes, con vista previa y elección conservada en cada versión",
+            "Conserva los originales y el aislamiento del catálogo privado por docente y centro"
+        ]
+    },
+    {
+        "version": "0.1.50",
+        "date": "2026-10-22",
+        "changes": [
+            "Creados tres borradores privados de prueba: contabilidad básica PGC 2007, simulación de triaje Manchester y hardware básico, con 24 fichas originales, fuentes vinculadas y 30 consultas documentales verificadas."
+        ]
+    },
+    {
+        "version": "0.1.49",
+        "date": "2026-10-22",
+        "changes": [
+            "Listados de asistentes con paginación, tamaños de 12/24/48 y vistas por tarjetas o lista, conservando opciones en la dirección y permisos por docente y centro."
+        ]
+    },
+    {
+        "version": "0.1.48",
+        "date": "2026-10-22",
+        "changes": [
+            "Corregido el error 500 de CharacterStudio detrás del proxy HTTPS de Isard y de las descargas privadas heredadas, conservando autenticación y permisos."
+        ]
+    },
+    {
+        "version": "0.1.47",
+        "date": "2026-10-22",
+        "changes": [
+            "Corregidas las colas compartidas de OCR y Piper: turnos cancelables entre procesos y perfil Isard con cuatro trabajadores por servicio, 32 admitidos y 120 segundos de espera.",
+            "Ensayo real de 25 alumnos ficticios durante 30 minutos: 4881 ciclos con RAG, imagen OCR y voz, sin errores; resultados y límites en la guía administrativa con gráfica agregada."
+        ]
+    },
+    {
+        "version": "0.1.46",
+        "date": "2026-10-21",
+        "changes": [
+            "MentorIA-FP desplegada en Isard: aplicación, PostgreSQL, embeddings, OCR y voz, conservando datos, modelos y versiones anteriores, con arranque y reinicio automáticos.",
+            "Login real por ambos dominios HTTPS; certificado de mentoriafp.ieselrincon.es corregido y redirecciones mantenidas en el dominio público.",
+            "Guía actualizada con acceso de producción, sesiones independientes, copias, recuperación y alcance de las pruebas."
+        ]
+    },
+    {
+        "version": "0.1.45",
+        "date": "2026-10-21",
+        "changes": [
+            "Corregido el dominio público: se sustituye el proxy a Ollama que devolvía 403 por una página temporal de preparación con HTTP 503, conservando HTTPS. La aplicación continúa en Windows hasta ampliar el disco y completar el traslado.",
+            "Guía administrativa actualizada con el dominio real de IsardVDI, certificado verificado, configuración recuperable y límites del despliegue."
+        ]
+    },
+    {
+        "version": "0.1.44",
+        "date": "2026-10-21",
+        "changes": [
+            "RTX PRO 6000 operativa tras reparar el controlador abierto y reiniciar; motor privado llama.cpp/CUDA 13 con Qwen3.5 4B fijado por imagen y huella, sin borrar modelos anteriores.",
+            "Ensayo real aislado de 30 minutos con 25 usuarios ficticios: 11 475 solicitudes sostenidas sin errores, p95 4,364 s y evidencias RAG por centro; calidad y cancelación verificadas, sin extrapolar a tareas o cargas mixtas no medidas.",
+            "Catálogo RTX adicional, clave por modelo y túnel SSH supervisado; capacidad global 25 con rutas locales limitadas a 1, historial conservado, auditoría OCR_BUSY diferenciada y guía ilustrada con resultados y limitaciones."
+        ]
+    },
+    {
+        "version": "0.1.43",
+        "date": "2026-10-21",
+        "changes": [
+            "Comparaciones locales automatizadas con dos modelos Qwen y cuatro configuraciones sobre casos sintéticos; recuperación documental compartida y control generalista sin corpus.",
+            "Informes privados con solicitudes, respuestas, huellas, vectores, latencias y comprobaciones literales/abstención; mantenimiento obligatorio, conexión de solo lectura y bloqueo contra tandas simultáneas, sin cambiar asistentes ni versiones anteriores.",
+            "Plan y guía actualizados con ejecución e interpretación de los ensayos; siguen pendientes evaluación ciega, revisión metodológica, ampliación del banco y pruebas reales RTX."
+        ]
+    },
+    {
+        "version": "0.1.42",
+        "date": "2026-10-20",
+        "changes": [
+            "Banco privado de respuestas sintéticas con casos, corpus y rúbrica versionados, procedencias manuales o configuraciones propias conservadas y revisión por docente autorizado",
+            "Historial inmutable de valoraciones, corrección sin duplicar muestras, denominadores observables y exportación privada con diccionario; sin llamadas a modelos ni cambios en asistentes",
+            "Guía y plan actualizados con dos capturas sintéticas; comparación real, automatización, cegamiento y validación metodológica siguen pendientes"
+        ]
+    },
+    {
+        "version": "0.1.41",
+        "date": "2026-10-20",
+        "changes": [
+            "Umbrales revisables por centro para las cinco señales de percepción, con motivos, historial inmutable y restauración como nueva revisión",
+            "Cada decisión conserva sus criterios; los cambios no recalculan publicaciones ni borran seguimientos y los formularios obsoletos requieren recarga",
+            "Guía y plan actualizados con capturas sintéticas del panel y del historial conservado; calibración y validación docente siguen pendientes"
+        ]
+    },
+    {
+        "version": "0.1.40",
+        "date": "2026-10-20",
+        "changes": [
+            "Guía ilustrada con cuatro capturas reales de un entorno ficticio: asistentes, biblioteca y rúbricas, seguimiento docente y administración",
+            "Capturas protegidas por perfil, ampliación, impresión y descarga HTML autónoma; Markdown con imágenes incrustadas y validación de huellas al revisar/publicar"
+        ]
+    },
+    {
+        "version": "0.1.39",
+        "date": "2026-10-20",
+        "changes": [
+            "Patrones y seguimiento docente: cinco señales explicables sobre percepciones mensuales publicadas, con motivos, acciones, descartes e historial inmutable",
+            "Aislamiento por responsable y centro, control de concurrencia y retirada de acceso al excluir asistentes o retirar publicaciones; umbrales fijos pendientes de calibración docente"
+        ]
+    },
+    {
+        "version": "0.1.38",
+        "date": "2026-10-20",
+        "changes": [
+            "Vinculación de plantilla y rúbrica aprobadas a versiones de asistentes mediante copias fijas con origen, SHA-256, instrucciones originales y revisión obtenidos por el servidor.",
+            "Selector por responsable y centro, adaptación de instrucciones, retirada explícita y restauración desde el historial propio; versiones y conversaciones anteriores conservadas sin actualización automática.",
+            "Historial y guía actualizados; rúbricas de referencia sin notas automáticas, sin migración SQL nueva ni cambios de modelo o RAG; ampliadas las pruebas de permisos, concurrencia y conservación."
+        ]
+    },
+    {
+        "version": "0.1.37",
+        "date": "2026-10-20",
+        "changes": [
+            "Nueva biblioteca pedagógica y rúbricas con versiones inmutables, revisión con observaciones y motivo y exportación privada de la versión exacta.",
+            "Revisor solicitado y reutilización de instrucciones aprobadas con permisos vigentes por docente y centro, archivo reversible y protección frente a cambios concurrentes; gestor anterior y asistentes conservados.",
+            "Guía y plan actualizados para T08-A: sin asociación automática a asistentes ni acreditación de validación pedagógica; migración SQL versionada y pruebas de aislamiento, interfaz y PostgreSQL."
+        ]
+    },
+    {
+        "version": "0.1.36",
+        "date": "2026-10-20",
+        "changes": [
+            "Recomprobado el acceso RTX el 20/10/2026: DNS correcto, SSH al puerto externo 443 y web publicada con timeout previo a autenticación.",
+            "Despliegue y ensayo real de 25 alumnos pendientes por falta de acceso; sin cambios de motores, asistentes ni capacidad local. Guía y procedimiento de diagnóstico actualizados."
+        ]
+    },
+    {
+        "version": "0.1.35",
+        "date": "2026-10-20",
+        "changes": [
+            "Corregida la geometría y el vestuario de cuatro GLB: accesorios aislados excluidos del dibujo, hombreras alineadas y bajo del abrigo separado de las botas.",
+            "Originales, datos binarios de partida y revisiones anteriores conservados con comparación privada e informes visuales por huella; sin publicación automática.",
+            "Guía actualizada con revisión estática, operación reproducible y permisos pendientes; pruebas de geometría y conservación ampliadas."
+        ]
+    },
+    {
+        "version": "0.1.34",
+        "date": "2026-10-19",
+        "changes": [
+            "Corrección de la pose base de cuatro GLB mediante nuevas matrices de piel: desaparece el alargamiento de brazos y se conservan originales, geometría, materiales y revisiones anteriores.",
+            "Selector administrativo de copias históricas con descarga, previsualización e informe por huella; la incorporación utiliza la revisión elegida y exige reconfirmar permisos al cambiarla.",
+            "Guía actualizada; permanecen piezas geométricas y ajustes de vestuario observados, así como las licencias y la asignación pendientes."
+        ]
+    },
+    {
+        "version": "0.1.33",
+        "date": "2026-10-19",
+        "changes": [
+            "Revisión técnica y visual de los cuatro GLB conservando originales y candidatos: geometría, materiales y piel comparados y carga WebGL verificada por delante y por detrás.",
+            "Los cuatro GLB presentan brazos alargados y piezas desplazadas: informes administrativos por huella, sin aprobación visual ni publicación automática; corrección de skinning pendiente.",
+            "Visor privado con encuadre de inspección, giro y zoom; control aa exclusivo de VRM. Guía de uso actualizada."
+        ]
+    },
+    {
+        "version": "0.1.32",
+        "date": "2026-10-19",
+        "changes": [
+            "Revisión técnica del VRM legado: conserva 16 expresiones dispersas y geometría, reduce índices sin pérdida y texturas a 512 px, corrige el anclaje de primera persona y mantiene el original intacto.",
+            "Revisiones técnicas privadas e inmutables, previsualización y descarga solo para administración e incorporación auditada con revisión explícita de permisos; guía actualizada."
+        ]
+    },
+    {
+        "version": "0.1.31",
+        "date": "2026-10-19",
+        "changes": [
+            "CharacterStudio conservado e integrado con recursos autenticados y exportación al catálogo privado de cada docente y centro.",
+            "Cinco avatares heredados conservados íntegramente en PostgreSQL privado; cuatro candidatos GLB validados y revisión administrativa de responsable, centro y permisos, sin borrar originales ni modificar versiones.",
+            "Rutas antiguas protegidas, evidencia inmutable y guía actualizada; VRM restringido conservado sin candidato válido, pendiente de revisión."
+        ]
+    },
+    {
+        "version": "0.1.30",
+        "date": "2026-10-19",
+        "changes": [
+            "Avatares configurables por versión: figuras locales, apariencia, modo ligero y voz, con recuperación del historial.",
+            "Modelos GLB y VRM privados, validados y limitados por propietario, centro y publicación; créditos y licencia visibles bajo autorización.",
+            "Pruebas de permisos, restauración, RAG, voz y operación; guía actualizada. La retirada de recursos públicos históricos y la validación de rendimiento en aula quedan pendientes."
+        ]
+    },
+    {
+        "version": "0.1.29",
+        "date": "2026-10-19",
+        "changes": [
+            "Lectura con fuentes Navegador y Piper local español seleccionables, velocidad, pausa, reanudación y parada con el avatar actual.",
+            "Voz CPU autenticada para respuestas propias, cola compartida entre instancias y cancelación con revocación de permisos, sin grabaciones de conversaciones.",
+            "Instalación reproducible de Piper, preparación Docker y pruebas de audio real, RAG, aislamiento y controles de reproducción.",
+            "Guía y plan actualizados; evaluación con oyentes y validación de carga mixta de 25 alumnos en RTX pendientes."
+        ]
+    },
+    {
+        "version": "0.1.28",
+        "date": "2026-10-19",
+        "changes": [
+            "Imágenes privadas con validación de formato, tamaño y píxeles, eliminación de metadatos, OCR local español/inglés y abstención ante texto ilegible; permisos por conversación y capacidades por versión.",
+            "OCR de fuentes docentes y PDF escaneados con páginas, hashes y revisión explícita que crea versiones nuevas antes de habilitar embeddings y citas del RAG.",
+            "Adaptador visual para modelos declarados compatibles, sin activar visión en modelos actuales. Evaluación del modelo real y carga mixta RTX pendientes; guía y banco de ensayo actualizados.",
+            "Lectura acotada de las cargas antes de procesarlas, decodificador actualizado y bloqueo de descargas automáticas de imágenes insertadas en Markdown."
+        ]
+    },
+    {
+        "version": "0.1.27",
+        "date": "2026-10-19",
+        "changes": [
+            "Admisión de chat y cuestionarios compartida en PostgreSQL: cuotas, cola visible, cancelación, plazos, límites por motor e identificadores sin reejecución.",
+            "Control administrativo de drenaje, pausa de ingesta con puntos de control y recuperación de reservas huérfanas; verificación de permisos antes de entregar respuestas completas.",
+            "Preparación de despliegue y banco de carga RTX con dos procesos y datos sintéticos. La instalación y validación real de 25 alumnos quedan pendientes hasta disponer del servidor."
+        ]
+    },
+    {
+        "version": "0.1.26",
+        "date": "2026-10-18",
+        "changes": [
+            "Sprint S-B: paneles de indicadores educativos por cohorte mensual, gráficos con tablas accesibles, filtros y exportación JSON con diccionario; permisos por docente propietario y centro, administración entre centros.",
+            "Nubes locales de comentarios autorizados, vocabulario genérico revisado, normalización y presencia por participante; mínimo cinco participantes y supresión de grupos/categorías pequeñas, con publicaciones fijas para limitar deducciones por filtros.",
+            "Migración 0010: informes mensuales inmutables y exclusión de cuentas/asistentes de prueba, con retirada del mes completo. Guía y plan actualizados; sin indicadores en directo ni validación metodológica o capacidad de 25 alumnos."
+        ]
+    },
+    {
+        "version": "0.1.25",
+        "date": "2026-10-16",
+        "changes": [
+            "Sprint S-A: cuestionario voluntario de percepción por tarea o sesión, borrador, confirmación y corrección con historial; reintentos idempotentes y contexto validado en servidor.",
+            "Recuentos de participación por asistente e instrumento para el docente propietario y administración, sin respuestas ni comentarios individuales; eventos mínimos sin textos y observación temporal acotada.",
+            "Migración versionada 0009, copia y restauración de encuestas e historial verificadas; guía y plan actualizados. Instrumento pendiente de revisión metodológica; paneles, nubes y capacidad de 25 alumnos siguen pendientes."
+        ]
+    },
+    {
+        "version": "0.1.24",
+        "date": "2026-10-16",
+        "changes": [
+            "Instalado Qwen3.5-4B Q4_K_M con llama.cpp/Vulkan en GTX 1070, contexto 8192 y carga de pesos ajustada a la memoria; Qwen 9B descargado y probado como candidato, sin activarlo.",
+            "Actualizados 240 asistentes mediante nuevas fichas, conservando 551 versiones previas, corpus, mensajes y permisos; Qwen Coder 1.5B sigue disponible en CPU para chats históricos.",
+            "Selector RAG limitado a los identificadores recuperados, con una cita por fragmento y validación literal; verificados RAG real, citas protegidas, abstención e históricos. Guía y documentación actualizadas; perfil de pruebas individuales, sin certificación de 25 alumnos concurrentes."
+        ]
+    },
+    {
+        "version": "0.1.23",
+        "date": "2026-10-16",
+        "changes": [
+            "Añadida al plan la selección e instalación de Qwen para GTX 1070, priorizando calidad sobre velocidad, con comparación de modelos, RAG, conservación de versiones y reversión; instalación todavía pendiente."
+        ]
+    },
+    {
+        "version": "0.1.22",
+        "date": "2026-10-16",
+        "changes": [
+            "Plan de aula actualizado con RTX PRO 6000 de 96 GB, ampliación a otras máquinas y criterios para separar servicios, replicar inferencia o distribuir un modelo; incluye pruebas de capacidad, aislamiento y fallos. No implementa todavía encuestas, analítica ni despliegue multinodo."
+        ]
+    },
+    {
+        "version": "0.1.21",
+        "date": "2026-10-16",
+        "changes": [
+            "Ampliado el laboratorio con 170 ejemplos sintéticos por módulo o componente de 11 ciclos de Cocina, SMR, ASIR, DAM, DAW y Administración, contrastados con TodoFP; corpus propios y carga reanudable sin sustituir los 69 asistentes anteriores.",
+            "Mejorada la selección de citas de llama.cpp mediante JSON nativo y rechazo de respuestas que solo repiten la pregunta. Índice de ejemplos, guía e historial actualizados; originales corregidos conservan sus versiones."
+        ]
+    },
+    {
+        "version": "0.1.20",
+        "date": "2026-10-16",
+        "changes": [
+            "Ampliado el plan con 25 alumnos concurrentes en RTX, indicadores y nubes de palabras, satisfacción por tarea, visión/OCR, voz local y avatares configurables; prioridades y criterios de aceptación, sin dar las funciones por implementadas.",
+            "Revisado el estado real y las opciones de código abierto; aclarada en la guía la limitación de imágenes del modelo local y el RAG textual."
+        ]
+    },
+    {
+        "version": "0.1.19",
+        "date": "2026-10-16",
+        "changes": [
+            "Añadidas 69 fichas sintéticas con caso, actividad, solución y autoevaluación a los borradores por centro y módulo; ingesta local y nuevas versiones con corpus propio, conservando las anteriores.",
+            "Marcado visible de prueba y herramientas de generación, carga reanudable y comprobación de citas. Ajustado el formato de candidatos para llama.cpp sin relajar la verificación literal. Guía actualizada."
+        ]
+    },
+    {
+        "version": "0.1.18",
+        "date": "2026-10-16",
+        "changes": [
+            "Sustituidos los tres asistentes antiguos y sus datos asociados por 69 borradores privados basados en ciclos y módulos comunicados por docentes; 68 módulos registrados por curso.",
+            "Fichas con llama.cpp y RAG obligatorio sin fuentes didácticas inventadas; carga administrativa atómica, vista previa, copia verificada e idempotencia. Guía actualizada."
+        ]
+    },
+    {
+        "version": "0.1.17",
+        "date": "2026-10-16",
+        "changes": [
+            "Actualización administrativa de asistentes existentes a nuevas versiones con llama.cpp y RAG obligatorio, conservando configuraciones anteriores, permisos y publicación.",
+            "Copias históricas para asistentes e historiales sin versión registrada; los modelos desconocidos se conservan para consulta sin reasignarlos al motor nuevo. Herramienta con vista previa, copia verificada e idempotencia."
+        ]
+    },
+    {
+        "version": "0.1.16",
+        "date": "2026-10-16",
+        "changes": [
+            "Despliegue local de llama.cpp con Vulkan para GTX 1070, Qwen2.5-Coder 1.5B y embeddings Nomic separados de 768 dimensiones; catálogo de modelos y arranque supervisado.",
+            "Prueba real de ingesta, recuperación, citas protegidas y abstención con corpus sintético; prefijos Nomic incluidos en el perfil y laboratorio privado para administración."
+        ]
+    },
+    {
+        "version": "0.1.15",
+        "date": "2026-10-16",
+        "changes": [
+            "Consulta documental opcional con corpus vinculado a la versión del asistente, extractos literales verificados, referencias privadas y abstención ante falta de respaldo o fallos.",
+            "Evidencia persistida e inmutable por ejecución; retirar fuentes revoca su recuperación y resolución. Umbral inicial pendiente de calibración docente."
+        ]
+    },
+    {
+        "version": "0.1.14",
+        "date": "2026-10-15",
+        "changes": [
+            "El cierre de sesión muestra una confirmación con la imagen de MentorIA-FP en el idioma seleccionado y regresa al acceso manteniendo la ruta ES/EN."
+        ]
+    },
+    {
+        "version": "0.1.13",
+        "date": "2026-10-15",
+        "changes": [
+            "El logo y el nombre MentorIA-FP de la barra de navegación abren el panel correspondiente al perfil; se elimina el enlace Dashboard del profesorado y la administración."
+        ]
+    },
+    {
+        "version": "0.1.12",
+        "date": "2026-10-15",
+        "changes": [
+            "Sprint 5: ingesta documental persistente con originales privados, versiones, hashes, procedencia y autorización docente.",
+            "Procesamiento en segundo plano con reservas recuperables, reintentos y concurrencia acotados; validación de tipos, extracción y vectores, sin presentar ingesta parcial como completa.",
+            "Reindexación, retirada y consulta de fragmentos; contador documental real, migración aditiva, pruebas y guía actualizadas. RAG permanece desactivado."
+        ]
+    },
+    {
+        "version": "0.1.11",
+        "date": "2026-10-15",
+        "changes": [
+            "Sprint 4: ficha pedagógica y versiones inmutables de asistentes; borradores, revisión docente, publicación administrativa y desactivación conservando evidencias.",
+            "Saludo literal y proveedor/modelo permitido por versión; conversaciones y cuestionarios conservan su configuración histórica y registran sus ejecuciones.",
+            "Migración aditiva sin publicación automática de asistentes anteriores; guía de uso y pruebas de versiones, permisos y recuperación actualizadas."
+        ]
+    },
+    {
+        "version": "0.1.10",
+        "date": "2026-10-15",
+        "changes": [
+            "Sprint 3: catálogo curricular de familias, ciclos, módulos y periodos, actividades docentes y contexto curricular por asistente.",
+            "Grupos con matrículas y docentes responsables; acceso a asistentes, chat e histórico limitado por centro y curso, con archivo y revocación de permisos.",
+            "Migración aditiva, revisión explícita de grupos anteriores y guía de uso actualizada."
+        ]
+    },
+    {
+        "version": "0.1.9",
+        "date": "2026-10-15",
+        "changes": [
+            "Nueva identidad MentorIA-FP: logo con robot y bombilla, icono de navegación y pestaña, acceso y registro.",
+            "Nombre unificado en títulos, paneles y guías; descarga de la guía identificada como MentorIA-FP."
+        ]
+    },
+    {
+        "version": "0.1.8",
+        "date": "2026-10-15",
+        "changes": [
+            "Creación de alumnos y profesores en bloque desde CSV en Usuarios, con plantilla UTF-8, vista previa por línea y selección de centro y curso o ciclo.",
+            "Validación de duplicados, contraseñas y permisos; cuentas pendientes por defecto o aprobación explícita del administrador, con creación atómica y reintentos sin duplicados.",
+            "Migración del registro mínimo de lotes, pruebas de importación y guía de uso actualizada."
+        ]
+    },
+    {
+        "version": "0.1.7",
+        "date": "2026-10-15",
+        "changes": [
+            "Alta del catálogo confirmado de MentorIA-FP: cuatro centros, seis titulaciones y doce opciones de curso o ciclo, con años y modalidades solo cuando constan en las comunicaciones.",
+            "Importación transaccional reutilizable sin duplicados ni cambios en cuentas o permisos; registro y guía adaptados a la selección de curso o ciclo."
+        ]
+    },
+    {
+        "version": "0.1.6",
+        "date": "2026-10-15",
+        "changes": [
+            "Segundo sprint: panel administrativo de estado de PostgreSQL, modelos de IA, almacenamiento, copias y restauraciones; registro persistente y resolución de incidencias.",
+            "Migraciones versionadas con comprobación de huellas, copias privadas de PostgreSQL y avatares y ensayo de restauración aislado con verificación de integridad.",
+            "Arranque reproducible con perfiles Docker, pruebas operativas y guía de uso actualizada; HTTPS, copias externas programadas y validación del piloto requieren configuración y revisión."
+        ]
+    },
+    {
+        "version": "0.1.5",
+        "date": "2026-10-15",
+        "changes": [
+            "Guía de uso en los paneles de profesorado y administración, con índice, descarga e impresión o PDF desde el navegador.",
+            "Revisión de la guía obligatoria en cada entrega, con control de versión y contenido; instrucciones y límites de las funciones actuales."
+        ]
+    },
+    {
+        "version": "0.1.4",
+        "date": "2026-10-15",
+        "changes": [
+            "Primer sprint: permisos por propiedad y centro en asistentes, asignaciones, documentos, biblioteca y acciones de servidor.",
+            "Aislamiento de páginas e histórico de chat, conversaciones privadas y recursos antiguos sin centro reservados a administración.",
+            "Migración de centros persistentes, restricción del proxy de inferencia y pruebas automáticas con dos centros y PostgreSQL aislado."
+        ]
+    },
+    {
+        "version": "0.1.3",
+        "date": "2026-10-15",
+        "changes": [
+            "Análisis del Anexo III de MentorIA-FP y contraste con el estado real de la aplicación.",
+            "Plan documentado con 21 trabajos, dependencias, prioridades, calendario, criterios de aceptación y trazabilidad de los 13 objetivos."
+        ]
+    },
+    {
+        "version": "0.1.2",
+        "date": "2026-10-15",
+        "changes": [
+            "Activación de PostgreSQL en Docker y aplicación de las migraciones de registro y aprobación.",
+            "Configuración de la cuenta del administrador y comprobación del acceso al historial de versiones.",
+            "Puerto de desarrollo y arranque cambiado a 3301 porque Windows reserva el puerto 3001.",
+            "La configuración del administrador prioriza la contraseña de .env.local para evitar que una variable anterior la sustituya."
+        ]
+    },
+    {
+        "version": "0.1.1",
+        "date": "2026-10-15",
+        "changes": [
+            "Control de versiones: cada cambio entregado incrementa la última cifra de la versión y queda registrado en el historial.",
+            "Historial de cambios visible en el panel del administrador, con una página de versiones protegida.",
+            "Regla permanente del proyecto y comandos para mantener sincronizados la versión y el historial."
+        ]
+    }
+]

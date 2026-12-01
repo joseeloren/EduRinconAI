@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+export async function bindingCases({sql,actors,library,check,config}){
+ process.env.ASSISTANT_PROVIDERS_JSON=JSON.stringify([{id:'binding-test',label:'Synthetic binding tests',baseURL:'http://127.0.0.1:9/v1',models:[{id:'synthetic',label:'Synthetic',revision:'binding-v1'}]}]);
+ const m=await import('../../lib/assistants/manage.ts'),v=await import('../../lib/assistants/versions.ts'),b=await import('../../lib/pedagogy/binding.ts'),c=await import('../../lib/assistants/config.ts'),manage=m.default??m,versions=v.default??v,bindings=b.default??b,configuration=c.default??c;
+ const a=actors.teacher_a,peer=actors.teacher_peer,other=actors.teacher_other,admin=actors.admin,centre=a.centreId;
+ const source=await library.newTemplate(peer,{centreId:centre,reviewerId:a.id,config:{...config,title:'Origen de vínculo sintético'}}),sid=source.templateId,sv1=source.version.id;
+ const payload={name:'Asistente con vínculo sintético',centreId:centre,systemPrompt:config.content,providerId:'binding-test',modelId:'synthetic',modelRevision:'binding-v1',retrievalMode:'disabled',purpose:'Orientación sintética.'};
+ async function reject(name,fn,status){try{await fn();throw Error('No rechazó');}catch(e){check(name,e.status===status);}}
+ await reject('vínculo pendiente no crea asistente',()=>manage.createAssistant(a,{...payload,templateVersionId:sv1}),404);
+ await library.actOnTemplate(a,sid,{action:'review',versionId:sv1,decision:'APPROVE',note:'Plantilla sintética revisada antes de vincular.'});
+ const asst=await manage.createAssistant(a,{...payload,templateVersionId:sv1}),id=asst.id;
+ const read=async()=>{const [row]=await sql`SELECT v.* FROM assistant_versions v JOIN assistants a ON a.latest_version_id=v.id WHERE a.id=${id}`;return row;};
+ const first=await read(),frozen=first.config.pedagogicalBinding;
+ check('versión fija origen huella rúbrica y revisión',frozen.versionId===sv1&&frozen.sha256===source.version.sha256&&frozen.rubric.anchors.length===5&&frozen.config.criteria[0].name===config.criteria[0].name&&frozen.review.decision==='APPROVE');
+ const [chat]=await sql`INSERT INTO chats(user_id,assistant_id,assistant_version_id,title) VALUES(${a.id},${id},${first.id},'Conversación histórica sintética') RETURNING id`;
+ await reject('docente de otro centro no vincula',()=>manage.createAssistant(actors.teacher_b,{...payload,centreId:actors.teacher_b.centreId,templateVersionId:sv1}),404);
+ await reject('administración no cruza centros al vincular',()=>manage.createAssistant(admin,{...payload,centreId:actors.teacher_b.centreId,templateVersionId:sv1}),404);
+ await reject('selector no expone asistente de otro docente',()=>bindings.bindingSelection(other,centre,id),404);
+ await reject('alumnado sin selector de vinculación',()=>bindings.bindingSelection(actors.student_a,centre),403);
+ const originalPrivate=await library.newTemplate(peer,{centreId:centre,reviewerId:a.id,config:{...config,title:'Privada de otro docente para vínculo',isShared:false}});await library.actOnTemplate(a,originalPrivate.templateId,{action:'review',versionId:originalPrivate.version.id,decision:'APPROVE',note:'Revisión privada sin permiso para otros responsables.'});
+ await reject('revisor no vincula la privada ajena',()=>manage.createAssistant(a,{...payload,templateVersionId:originalPrivate.version.id}),404);
+ await reject('administración no distribuye privada a otro responsable',()=>manage.createAssistant(admin,{...payload,templateVersionId:originalPrivate.version.id}),404);
+ const ownPrivate=await manage.createAssistant(peer,{...payload,templateVersionId:originalPrivate.version.id});check('responsable vincula su privada aprobada',Boolean(ownPrivate.latestVersionId));
+ const forged=await manage.createAssistant(a,{...payload,pedagogicalBinding:frozen});const [forgedVersion]=await sql`SELECT config FROM assistant_versions WHERE id=${forged.latestVersionId}`;check('snapshot del cliente no inventa procedencia',forgedVersion.config.pedagogicalBinding===null);
+ const changedConfig={...config,title:'Origen actualizado de vínculo',content:'Instrucciones nuevas revisadas para otra versión.',changeNote:'Cambio explícito de plantilla y rúbrica sintéticas.',criteria:[{name:'Criterio nuevo',guidance:'Orientación nueva, distinta de la histórica.'},config.criteria[1]]};
+ const second=await library.actOnTemplate(peer,sid,{action:'version',baseVersionId:sv1,reviewerId:a.id,config:changedConfig}),sv2=second.version.id;await library.actOnTemplate(a,sid,{action:'review',versionId:sv2,decision:'APPROVE',note:'Nueva fuente revisada sin alterar su antecesora.'});
+ check('cambiar biblioteca no modifica asistente',JSON.stringify((await read()).config.pedagogicalBinding)===JSON.stringify(frozen));
+ await manage.updateAssistant(a,id,{...payload,baseVersionId:first.id,systemPrompt:'Instrucciones adaptadas expresamente por el docente.'});const adapted=await read();check('adaptación conserva origen y rúbrica exactos',adapted.config.pedagogicalBinding.sha256===frozen.sha256&&adapted.config.systemPrompt!==frozen.config.content);
+ const prompt=configuration.configurationPrompt(adapted.config);check('rúbrica no se inyecta como evaluación automática',prompt.includes(adapted.config.systemPrompt)&&!prompt.includes('pedagogical-rubric-v1')&&!prompt.includes(frozen.config.criteria[0].name));
+ await manage.updateAssistant(a,id,{...payload,systemPrompt:changedConfig.content,baseVersionId:adapted.id,templateVersionId:sv2});const linked2=await read();check('actualizar vínculo fija nueva rúbrica en otra versión',linked2.config.pedagogicalBinding.versionId===sv2&&linked2.config.pedagogicalBinding.config.criteria[0].name==='Criterio nuevo');
+ check('conversación histórica ejecuta vínculo anterior',(await versions.executionVersion(a,id,chat.id)).config.pedagogicalBinding.versionId===sv1);
+ const races=await Promise.allSettled([1,2].map(()=>manage.updateAssistant(a,id,{...payload,baseVersionId:linked2.id,templateVersionId:null})));check('retirada concurrente crea una sola versión',races.filter(r=>r.status==='fulfilled').length===1&&races.some(r=>r.status==='rejected'&&r.reason.status===409));const detached=await read();check('retirar vínculo no reescribe histórico',detached.config.pedagogicalBinding===null&&(await sql`SELECT config FROM assistant_versions WHERE id=${first.id}`)[0].config.pedagogicalBinding.versionId===sv1);
+ await library.actOnTemplate(peer,sid,{action:'archive',archived:true});await reject('archivo impide vincular en otro asistente',()=>manage.createAssistant(a,{...payload,templateVersionId:sv2}),404);
+ await sql`UPDATE users SET approval_status='PENDING' WHERE id=${peer.id}`;
+ await versions.lifecycle(a,id,{action:'restore',versionId:first.id,note:'Restaurar snapshot autorizado del propio historial.'});const restored=await read();check('restaurar conserva copia histórica con origen archivado y autor revocado',JSON.stringify(restored.config.pedagogicalBinding)===JSON.stringify(frozen)&&restored.source_version_id===first.id);
+ await manage.updateAssistant(a,id,{...payload,baseVersionId:restored.id});check('guardar conserva snapshot sin reaplicar fuente retirada',(await read()).config.pedagogicalBinding.versionId===sv1);
+ await versions.lifecycle(a,id,{action:'restore',versionId:detached.id,note:'Restaurar versión sin vínculo sin heredar el actual.'});check('restaurar sin vínculo no hereda el de otra versión',(await read()).config.pedagogicalBinding===null);
+ await reject('restauración de otro asistente rechazada',()=>versions.lifecycle(a,id,{action:'restore',versionId:forged.latestVersionId,note:'Versión ajena que no debe restaurarse.'}),404);
+ await sql`UPDATE users SET approval_status='APPROVED' WHERE id=${peer.id}`;await library.actOnTemplate(peer,sid,{action:'archive',archived:false});
+ const current=await read();let immutable=false;try{await sql`UPDATE assistant_versions SET config='{}' WHERE id=${first.id}`;}catch{immutable=true;}check('snapshot de vínculo protegido por inmutabilidad SQL',immutable);
+ await sql`UPDATE users SET centre_id=${actors.teacher_b.centreId} WHERE id=${peer.id}`;await reject('cambio de centro del origen impide vínculo nuevo',()=>manage.createAssistant(a,{...payload,templateVersionId:sv2}),404);await sql`UPDATE users SET centre_id=${centre} WHERE id=${peer.id}`;
+ return {id,payload,sv1,sv2,templateId:sid,baseVersionId:current.id,firstVersionId:first.id,chatId:chat.id};
+}

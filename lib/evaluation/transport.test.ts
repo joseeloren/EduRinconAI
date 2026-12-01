@@ -1,0 +1,10 @@
+import {afterEach,describe,it,expect,vi} from 'vitest';
+import {comparisonCall} from './transport';
+afterEach(()=>vi.unstubAllGlobals());
+describe('transporte de comparación local',()=>{
+ it('solo llama loopback fijo, sin redirecciones, con límite temporal y autenticación',async()=>{const fetcher=vi.fn().mockResolvedValue(new Response('{"data":[]}'));vi.stubGlobal('fetch',fetcher);await expect(comparisonCall(8081,'models','private',null)).resolves.toEqual({data:[]});expect(fetcher.mock.calls[0][0]).toBe('http://127.0.0.1:8081/v1/models');expect(fetcher.mock.calls[0][1].redirect).toBe('error');expect(fetcher.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);expect(fetcher.mock.calls[0][1].headers.Authorization).toBe('Bearer private');});
+ it('rechaza puertos y rutas arbitrarios antes de enviar secretos',async()=>{const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);await expect(comparisonCall(80,'models','private',null)).rejects.toThrow('INVALID_LOCAL_ENDPOINT');await expect(comparisonCall(8081,'http://evil.invalid','private',null)).rejects.toThrow('INVALID_LOCAL_ENDPOINT');expect(fetcher).not.toHaveBeenCalled();});
+ it('no propaga cuerpos de error del proveedor',async()=>{vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response('private-provider-text',{status:503})));await expect(comparisonCall(8081,'models','private',null)).rejects.toThrow('ENGINE_HTTP_503');});
+ it('rechaza JSON roto y limita bytes antes de parsear',async()=>{vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response('broken')));await expect(comparisonCall(8081,'models','private',null)).rejects.toThrow('INVALID_ENGINE_JSON');vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response('x'.repeat(2000001))));await expect(comparisonCall(8081,'models','private',null)).rejects.toThrow('ENGINE_RESPONSE_TOO_LARGE');});
+ it('conserva timeout como fallo para detener la tanda sin reintentos',async()=>{const fetcher=vi.fn().mockRejectedValue(new DOMException('timeout','TimeoutError'));vi.stubGlobal('fetch',fetcher);await expect(comparisonCall(8081,'models','private',null)).rejects.toHaveProperty('name','TimeoutError');expect(fetcher).toHaveBeenCalledTimes(1);});
+});

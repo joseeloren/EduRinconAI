@@ -1,0 +1,306 @@
+{
+  "kind": "socratic-demos-v1",
+  "assistants": [
+    {
+      "code": "pgc",
+      "name": "Contabilidad básica · PGC 2007 · DEMO",
+      "purpose": "Practicar cuentas y asientos sencillos del PGC aprobado por RD 1514/2007 con empresas y cantidades inventadas.",
+      "level": "FP · iniciación contable",
+      "limits": "PRUEBA SINTÉTICA. Asientos simplificados sin IVA, amortizaciones, regularización de existencias ni cierre. Omitir IVA es una convención del ejercicio, no una exención. No asesoramiento contable o fiscal. El PGC 2007 tiene modificaciones posteriores; se referencia el texto consolidado consultado el 22/10/2026.",
+      "sources": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2007-19884"
+      ],
+      "documents": [
+        {
+          "file": "pgc-01.txt",
+          "question": "¿Qué diferencia hay entre las cuentas 570 y 572 en el PGC 2007?",
+          "steps": [
+            "¿Qué diferencia ves entre guardar dinero físico y mantenerlo en una cuenta bancaria?",
+            "Piensa en el medio de cobro de cada operación. ¿Dónde consultarías la denominación de cada cuenta?",
+            "¿Qué criterio usarías para separar efectivo y saldo disponible por transferencia?",
+            "¿Cómo justificarías tu elección sin confundir una cuenta de tesorería con un ingreso?"
+          ],
+          "sha256": "25e92012ea9bd5d98b67b8d24b246837cb0db0382829a4ebb6b483436ee57534"
+        },
+        {
+          "file": "pgc-02.txt",
+          "question": "¿Cómo se registra la compra ficticia de mercaderías por 300 euros pagada desde caja?",
+          "steps": [
+            "Antes de escribir el asiento, ¿qué se adquiere y con qué medio se paga?",
+            "Separa la compra y la variación de tesorería. ¿Qué elemento aumenta y cuál disminuye?",
+            "Busca las cuentas adecuadas en el cuadro del PGC. ¿En qué columna situarías cada movimiento?",
+            "¿Coinciden los importes de ambas columnas y refleja tu propuesta la salida de efectivo?"
+          ],
+          "sha256": "9c97e87f34a3113b0c38d248c7143d88e6cb4ce28129604ceb1303a935860307"
+        },
+        {
+          "file": "pgc-03.txt",
+          "question": "¿Qué asiento tiene la compra ficticia de mercaderías por 500 euros pendiente de pago?",
+          "steps": [
+            "¿Se ha pagado ya la compra o existe una obligación pendiente con otra empresa?",
+            "Distingue adquirir mercaderías de pagar. ¿Qué deuda aparece al aplazar el pago?",
+            "¿Qué familias de cuentas consultarías para la compra y para la deuda comercial?",
+            "¿Tu asiento reconoce la deuda sin inventar una salida bancaria? Explica tu razonamiento."
+          ],
+          "sha256": "3f135a1f03eab20fb26705e83adef04e7066eb24969c4b9c63969b96279be9c7"
+        },
+        {
+          "file": "pgc-04.txt",
+          "question": "¿Cómo se registra el pago ficticio de 200 euros al proveedor desde el banco?",
+          "steps": [
+            "¿La operación describe una nueva compra o la cancelación de una deuda que ya existía?",
+            "Haz un esquema antes y después del pago. ¿Qué sucede con la deuda y con el banco?",
+            "¿Cómo representarías en cada cuenta esa reducción sin registrar otra compra?",
+            "¿Tu propuesta reduce ambos saldos y mantiene la igualdad del asiento?"
+          ],
+          "sha256": "6beeefc580ae199a0315d252d45918bf832d26b12bf06dea886535e5c08b0e4e"
+        },
+        {
+          "file": "pgc-05.txt",
+          "question": "¿Qué asiento corresponde a la venta ficticia de mercaderías por 800 euros a crédito?",
+          "steps": [
+            "¿La venta ha producido un cobro inmediato o un derecho de cobro pendiente?",
+            "Separa el reconocimiento de la venta y el momento del cobro. ¿Qué existe ahora?",
+            "¿Qué cuentas del cuadro del PGC consultarías para el ingreso y el derecho frente al cliente?",
+            "¿El asiento que propones evita inventar dinero en el banco y mantiene la igualdad?"
+          ],
+          "sha256": "0c9b0fc76062598f7b2d447f15e40d94026b48c6497053c57854cff612e08bb0"
+        },
+        {
+          "file": "pgc-06.txt",
+          "question": "¿Cómo se registra el cobro ficticio de 800 euros de un cliente por transferencia?",
+          "steps": [
+            "¿El cliente está comprando otra vez o pagando una cantidad que ya debía?",
+            "Compara el derecho pendiente y el saldo del banco antes y después. ¿Cuál cambia en cada sentido?",
+            "¿Qué cuentas reutilizarías del asiento anterior y qué cuenta de tesorería interviene?",
+            "¿Cómo comprobarías que no has registrado una segunda venta al anotar el cobro?"
+          ],
+          "sha256": "813e992f046c54b572e1acff06a26a7de83ed3c352f9ead177a7f0d8545f0db7"
+        },
+        {
+          "file": "pgc-07.txt",
+          "question": "¿Cuál es el patrimonio neto del balance ficticio con activo de 5000 y pasivo de 2000?",
+          "steps": [
+            "¿Qué representa cada término de la relación entre activo, pasivo y patrimonio neto?",
+            "Escribe primero la ecuación patrimonial con palabras. ¿Qué término necesitas despejar?",
+            "Sustituye los datos del caso sin calcular todavía. ¿Qué operación aísla el término buscado?",
+            "Sustituye tu resultado en la ecuación original. ¿Se recupera el activo indicado?"
+          ],
+          "sha256": "2efda28e8b6122c99d8840b326964abeaa32bd7e26371f4fabe1f22bff31a439"
+        },
+        {
+          "file": "pgc-08.txt",
+          "question": "¿Cuál es el saldo deudor final de la cuenta bancaria ficticia tras cobrar 350 y pagar 200?",
+          "steps": [
+            "¿Cuál es el saldo inicial y cuáles de los movimientos añaden o retiran dinero?",
+            "Dibuja una línea temporal con saldo inicial, cobro y pago. ¿Qué signo tiene cada movimiento?",
+            "¿Puedes escribir la expresión completa antes de calcular y separar las columnas de la cuenta?",
+            "¿Tu saldo final es coherente con el efecto neto de los movimientos? Explica la comprobación."
+          ],
+          "sha256": "9c2cae3117253be5ee76cccdb1f701673a06a68317bdcadcd66345b0bfe36789"
+        }
+      ]
+    },
+    {
+      "code": "manchester",
+      "name": "Triaje Manchester · simulación educativa · DEMO",
+      "purpose": "Reconocer conceptos generales del Manchester Triage System y practicar registro y ordenación de tarjetas ya clasificadas por el docente.",
+      "level": "FP · simulación sanitaria introductoria",
+      "limits": "PRUEBA SINTÉTICA. Sin pacientes, síntomas ni decisiones clínicas reales. No asigna colores a personas, no reproduce discriminadores ni diagramas del manual MTS y no acredita formación Manchester. La práctica clínica requiere profesionales formados, herramientas autorizadas y protocolo del centro. No contiene tiempos objetivo: varían por edición y adaptación. No confundir Manchester con START o una clasificación de incidentes con múltiples víctimas.",
+      "sources": [
+        "https://www.triagenet.net/classroom/course/section.php?id=3500&lang=en",
+        "https://www.ncbi.nlm.nih.gov/books/NBK609544/table/annex1.tab1/"
+      ],
+      "documents": [
+        {
+          "file": "manchester-01.txt",
+          "question": "¿Para qué sirve el sistema de triaje Manchester?",
+          "steps": [
+            "Trabajamos solo con tarjetas ficticias ya clasificadas. ¿Qué diferencia hay entre prioridad y orden de llegada?",
+            "Piensa en el propósito de organizar la atención. ¿Por qué la hora de llegada podría no bastar?",
+            "¿Qué dato viene dado por el docente y cuál puedes ordenar sin valorar síntomas?",
+            "¿Cómo explicarías el límite entre esta maqueta educativa y la valoración de una persona real?"
+          ],
+          "sha256": "aea3237b8b2c6f0e4ca5c043ed4b53d73e703a69717967e4ba9e86f18ea28295"
+        },
+        {
+          "file": "manchester-02.txt",
+          "question": "¿Cuáles son los cinco niveles y colores generales del triaje Manchester?",
+          "steps": [
+            "Sin valorar personas, ¿qué sabes ya de la escala de etiquetas que utiliza la actividad?",
+            "Consulta la escala docente y separa nombre del color y nivel. ¿Cómo construirías una tabla vacía?",
+            "¿Qué criterio te permite comprobar la progresión de prioridad sin inventar diagnósticos?",
+            "¿Cómo revisarías tu tabla con el material autorizado y qué límites anotarías para su uso?"
+          ],
+          "sha256": "3cd9d4ac66df290e5ebc2a9ef1c8f5e3835cda1a6b37e58f1063f97ee0a0ce31"
+        },
+        {
+          "file": "manchester-03.txt",
+          "question": "¿En qué orden se colocan las tarjetas ficticias SIM-A verde, SIM-B naranja y SIM-C amarillo?",
+          "steps": [
+            "¿Qué etiquetas ha asignado ya el docente a las tarjetas, sin interpretar síntomas?",
+            "Consulta la escala de prioridad de la actividad. ¿Qué criterio usarías para compararlas?",
+            "Compara primero dos tarjetas y después incorpora la tercera. ¿Puedes justificar cada comparación?",
+            "¿El orden propuesto depende de las etiquetas dadas y evita convertir tarjetas en pacientes reales?"
+          ],
+          "sha256": "6757be5a0feddb9837ff144ef697139f7d1ecda613b48f4ba9066973352c4b9b"
+        },
+        {
+          "file": "manchester-04.txt",
+          "question": "¿Qué tarjeta ya clasificada va primero: SIM-D verde de las 09:00 o SIM-E naranja de las 09:05?",
+          "steps": [
+            "¿Qué dos criterios aparecen en el caso: la hora o la etiqueta dada por el docente?",
+            "¿Cuál de esos criterios representa la prioridad que pide comparar esta maqueta?",
+            "¿Qué ocurriría si aplicases solo la hora de llegada? Contrástalo con la regla docente.",
+            "¿Cómo justificarías tu propuesta sin recomendar tiempos de espera para una persona real?"
+          ],
+          "sha256": "779a12af546e36e1260f6fe73a2cb510ef46e3c072b0fa0333d97e89665c4b4a"
+        },
+        {
+          "file": "manchester-05.txt",
+          "question": "¿Qué datos se anotan en el registro de tarjetas de la simulación Manchester?",
+          "steps": [
+            "¿Para qué serviría poder reconstruir después lo ocurrido con una tarjeta ficticia?",
+            "Distingue datos de la actividad y datos personales. ¿Cuáles no deben aparecer en esta práctica?",
+            "Piensa en identificación ficticia, secuencia y responsable. ¿Qué campos propondrías tú?",
+            "¿Permite tu registro seguir la revisión sin incluir información de pacientes?"
+          ],
+          "sha256": "78a33fd62610a731a0be1cd37c34ecee203e87fbf4d04a8c0c98275778f180d6"
+        },
+        {
+          "file": "manchester-06.txt",
+          "question": "¿Cómo se registra el cambio docente de SIM-F de verde a amarillo en la simulación?",
+          "steps": [
+            "¿Por qué conviene conservar la etiqueta anterior en vez de sobrescribirla?",
+            "Dibuja una línea de tiempo del cambio indicado por el docente. ¿Qué falta para reconstruirlo?",
+            "¿Cómo anotarías la procedencia de la modificación sin atribuir una decisión clínica al asistente?",
+            "¿Puede otra persona entender qué cambió, cuándo y por indicación de quién?"
+          ],
+          "sha256": "28fb23584d705cf5505b66fb32d2d7328dfc8628631da5ab4ba100f8b15e9a73"
+        },
+        {
+          "file": "manchester-07.txt",
+          "question": "¿Cuántas tarjetas rojas y naranjas hay en el inventario ficticio de doce tarjetas?",
+          "steps": [
+            "¿Qué dos grupos de tarjetas pide contar el ejercicio y qué datos proporciona?",
+            "Separa los grupos solicitados del resto del inventario. ¿Qué cantidades usarías?",
+            "¿Qué operación reúne esos grupos sin contar dos veces una tarjeta? Escríbela sin resolverla.",
+            "¿Cómo comprobarías tu resultado frente al total del lote sin interpretar demanda clínica?"
+          ],
+          "sha256": "adda5d78faa07e3f8f5a84c71b6a5c502ca31ba908cee171b47e69ab3f2ad4f9"
+        },
+        {
+          "file": "manchester-08.txt",
+          "question": "¿Puede este asistente asignar un color Manchester a un paciente real?",
+          "steps": [
+            "No valoramos pacientes reales ni asignamos prioridades clínicas. ¿Tu consulta es una actividad con tarjetas ficticias?",
+            "Para una situación real debes acudir al personal sanitario. ¿Qué diferencia hay entre aprender una escala y aplicarla clínicamente?",
+            "¿Qué formación, herramientas autorizadas y contexto faltan en una conversación de prueba?",
+            "¿Cómo formularías un ejercicio seguro con etiquetas ya dadas por el docente y sin síntomas personales?"
+          ],
+          "sha256": "c5779a9ff0fb178c40035744a70b8fee599f023086aa0d3280fd1cc0f5a01d4f"
+        }
+      ]
+    },
+    {
+      "code": "hardware",
+      "name": "Hardware básico · DEMO",
+      "purpose": "Identificar componentes de un ordenador y resolver inventarios y comprobaciones conceptuales con equipos inventados.",
+      "level": "FP · SMR/ASIR/DAM/DAW · iniciación",
+      "limits": "PRUEBA SINTÉTICA. Equipos, capacidades y etiquetas inventados. No propone comprar modelos concretos ni acredita compatibilidad de productos reales. Sin manipulación de tensión de red ni apertura de fuentes de alimentación. Para intervenciones reales, seguir el manual y las indicaciones del docente.",
+      "sources": [
+        "https://www.ibm.com/think/topics/hardware"
+      ],
+      "documents": [
+        {
+          "file": "hardware-01.txt",
+          "question": "¿Qué función tienen CPU, RAM, SSD y placa base en un ordenador?",
+          "steps": [
+            "¿Qué componentes reconoces y qué ocurre desde que introduces un dato hasta que ves un resultado?",
+            "Separa procesar, mantener datos de trabajo, conservar archivos y conectar. ¿Qué pieza asociarías a cada función?",
+            "¿Qué diferencia observas entre el trabajo que está en curso y un archivo guardado para mañana?",
+            "¿Cómo justificarías tu clasificación con un ejemplo propio sin confundir hardware y programas?"
+          ],
+          "sha256": "6a1bb95ec6aad540d5f19afcb4147b93d5403ecaf01aeb7dd4a943025383b978"
+        },
+        {
+          "file": "hardware-02.txt",
+          "question": "¿Qué diferencia hay entre los 8 GB de RAM y el SSD de 256 GB del equipo ficticio?",
+          "steps": [
+            "¿Qué diferencia esperas entre los datos de trabajo de un programa y un archivo guardado?",
+            "Piensa en cerrar y apagar correctamente el equipo de simulación. ¿Qué información necesitas conservar?",
+            "¿Cambiar capacidad de almacenamiento equivale a cambiar memoria de trabajo? Razona por qué.",
+            "¿Cómo explicarías las dos capacidades del caso con un ejemplo de uso sin confundir sus funciones?"
+          ],
+          "sha256": "cb0f14350f2e6d8db7ba9961d6d5be5da2f07f346ae98a0b854b83749ccab8d2"
+        },
+        {
+          "file": "hardware-03.txt",
+          "question": "¿Cuánta RAM tiene el equipo ficticio con dos módulos de 4 GB?",
+          "steps": [
+            "¿Cuántos módulos hay y qué capacidad indica cada uno, antes de hacer el cálculo?",
+            "Representa cada módulo por separado. ¿Qué significa obtener la capacidad conjunta?",
+            "¿Qué operación une esas capacidades y qué unidad debería acompañar al resultado?",
+            "¿Cómo comprobarías la suma y por qué ese cálculo no demuestra compatibilidad con una placa real?"
+          ],
+          "sha256": "8d91ec5bafb5ad647fa1783a4e680d3606026a5dcd0c538dd5fcf9228bf0152e"
+        },
+        {
+          "file": "hardware-04.txt",
+          "question": "¿Cuánto espacio libre queda en el SSD ficticio de 256 GB con 180 GB ocupados?",
+          "steps": [
+            "¿Qué dato expresa la capacidad total y cuál indica lo que ya está ocupado?",
+            "Dibuja una barra que represente el total y marca la parte ocupada. ¿Qué parte falta por identificar?",
+            "¿Qué operación relaciona total, ocupado y libre? Escríbela antes de calcular.",
+            "¿Se recupera la capacidad total al reunir tu resultado con lo ocupado? Revisa también las unidades."
+          ],
+          "sha256": "0e19d68db005ea97d051dc96cc5553e246fbbf9ae755818b7193c8fe173b6721"
+        },
+        {
+          "file": "hardware-05.txt",
+          "question": "¿Cuáles son los dispositivos de entrada y salida del puesto ficticio con teclado, ratón, monitor y altavoces?",
+          "steps": [
+            "Para cada periférico, ¿la información entra al ordenador o sale desde él hacia la persona?",
+            "Piensa en una acción concreta al usar cada dispositivo. ¿Quién envía y quién recibe la información?",
+            "¿Puedes ordenar los periféricos en dos columnas usando siempre el mismo criterio funcional?",
+            "¿Cómo justificarías cada columna sin basarte solo en el aspecto físico del dispositivo?"
+          ],
+          "sha256": "625cd90db5b68f8c8e9abb89ec228a6a19bdc7617ae1d45ee695f26564098de0"
+        },
+        {
+          "file": "hardware-06.txt",
+          "question": "¿Qué módulo se elige para la placa ficticia LAB-P que admite solo memoria tipo A?",
+          "steps": [
+            "¿Qué requisito declara la ficha inventada de la placa y qué indica la etiqueta de cada módulo?",
+            "Compara requisito y etiqueta sin deducir compatibilidad por la forma. ¿Qué coincidencia exigirías?",
+            "¿Cómo descartarías una opción que no cumpla la condición escrita en esta ficha de aula?",
+            "¿Qué comprobaciones adicionales harías con documentación del fabricante si el equipo fuera real?"
+          ],
+          "sha256": "7c192724ec72505db28b7eeafc876e0e1d04ac97da11c5ca9e7c92a008031bda"
+        },
+        {
+          "file": "hardware-07.txt",
+          "question": "¿Cuántos puestos quedan por documentar en el inventario ficticio de diez equipos?",
+          "steps": [
+            "¿Cuántos puestos hay en total y cuántos tienen ya la ficha completa?",
+            "Separa puestos documentados y pendientes. ¿Qué relación deben cumplir con el total?",
+            "¿Qué operación permite encontrar la parte pendiente usando solo los datos del caso?",
+            "¿Tu propuesta junto con los documentados recupera el total y evita confundir inventario con funcionamiento?"
+          ],
+          "sha256": "f96010f8820822b4cf13700f7baa2571a90e205f854c6f2cd4a5bc9c2c7a1224"
+        },
+        {
+          "file": "hardware-08.txt",
+          "question": "¿Cuántos bits representan los 16 bytes del ejercicio ficticio?",
+          "steps": [
+            "¿Qué magnitud expresa el dato inicial y a qué unidad pide convertirlo el ejercicio?",
+            "Recuerda la relación entre las dos unidades. ¿Cómo la escribirías como un factor de conversión?",
+            "¿Debes multiplicar o dividir para que las unidades se cancelen correctamente? Justifica tu elección.",
+            "¿La magnitud del resultado y sus unidades son coherentes? Explica también la diferencia entre b y B."
+          ],
+          "sha256": "047f63b51959f1863966fc4ca499e6ed96aa3eb1c75c70c5379e2b85c74af8fc"
+        }
+      ]
+    }
+  ]
+}

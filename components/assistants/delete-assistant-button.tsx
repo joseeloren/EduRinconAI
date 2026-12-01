@@ -58,14 +58,14 @@ export function DeleteAssistantButton({
             <AlertDialogTrigger asChild>
                 <Button variant="destructive" size="sm">
                     <Trash2 className="h-4 w-4 mr-2" />
-                    {t('deleteButton')}
+                    Desactivar
                 </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle>{t('deleteTitle')}</AlertDialogTitle>
+                    <AlertDialogTitle>Desactivar asistente</AlertDialogTitle>
                     <AlertDialogDescription>
-                        {t('deleteDescription')} <strong>{assistantName}</strong> {t('deleteDescriptionExtra')}
+                        Se retirará el acceso del alumnado a <strong>{assistantName}</strong>. Se conservarán las versiones y las conversaciones. Para reactivarlo será necesaria una nueva revisión y publicación.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
@@ -75,7 +75,7 @@ export function DeleteAssistantButton({
                         disabled={loading}
                         className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
-                        {loading ? t('deleting') : t('delete')}
+                        {loading ? 'Desactivando…' : 'Desactivar'}
                     </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>

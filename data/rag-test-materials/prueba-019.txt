@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 1º CFGS Administración y Finanzas — Presencial
+Tema: Comunicación y atención al cliente
+Ficha: PRUEBA-019 · Atención ficticia
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: En una simulación se reciben 9 consultas. Se contestan 7 y las otras 2 se derivan al responsable. El registro del aula anota asunto y estado, sin nombres reales.
+Actividad: ¿Cuántas consultas se derivan al responsable ficticio?
+Solución del ejercicio: Se derivan 2 consultas: 9 - 7 = 2.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

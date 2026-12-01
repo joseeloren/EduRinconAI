@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Desarrollo de Aplicaciones Multiplataforma | Programación
+Caso REF-DAM-03 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El pseudocódigo empieza con total=0 y suma, por este orden, los valores 1, 2 y 3. No hay otras operaciones.
+Actividad: ¿Cuál es el valor final de total en el pseudocódigo?
+Solución del ejercicio: El valor final es 6: 0 + 1 + 2 + 3 = 6.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

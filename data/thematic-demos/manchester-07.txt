@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Inventario de tarjetas
+Caso de aula: Un lote inventado contiene 12 tarjetas: 2 rojas, 3 naranjas, 4 amarillas, 2 verdes y 1 azul.
+Pregunta de práctica: ¿Cuántas tarjetas rojas y naranjas hay en el inventario ficticio de doce tarjetas?
+Solución del ejercicio: Hay cinco tarjetas rojas y naranjas: 2 + 3 = 5. Las doce tarjetas son objetos de aprendizaje con etiquetas previas, no pacientes ni estimaciones de demanda asistencial.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

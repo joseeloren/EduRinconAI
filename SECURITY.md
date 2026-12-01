@@ -1,5 +1,10 @@
 # SECURITY.md - EduRinconAI
 
+## Estado de permisos en 0.1.4
+
+La política y los límites actuales se detallan en [la entrega del primer sprint](docs/SPRINT_1_PERMISOS.md). Las comprobaciones de centro y propiedad se aplican en servidor. Los asistentes públicos se limitan a su centro y las conversaciones originales no se publican. Los documentos y ejemplos históricos de este fichero no acreditan que estén implementadas funcionalidades futuras como RAG o analítica.
+
+
 ## 🔒 Políticas de Seguridad
 
 Este documento describe las medidas de seguridad implementadas en EduRinconAI para proteger datos sensibles de evaluación y garantizar privacidad de los estudiantes.
@@ -11,13 +16,13 @@ Este documento describe las medidas de seguridad implementadas en EduRinconAI pa
 1. **ADMIN**
    - Acceso completo a todas las funcionalidades
    - Gestión de usuarios
-   - Visualización de todas las métricas
+   - Acceso administrativo global; la analítica educativa está pendiente de implementación
 
 2. **TEACHER** (Profesor)
    - Crear y gestionar asistentes propios
    - Subir y gestionar documentos
    - Asignar asistentes a alumnos específicos
-   - Ver analíticas de sus  propios asistentes
+   - Acceder a sus asistentes; la analítica educativa está pendiente de implementación
    - **NO PUEDE**: Ver asistentes de otros profesores (a menos que sean públicos)
 
 3. **STUDENT** (Alumno)
@@ -39,8 +44,8 @@ Este documento describe las medidas de seguridad implementadas en EduRinconAI pa
 ### NextAuth.js v5
 
 - **Estrategia**: JWT con cookies HTTP-only
-- **Provider**: Credentials (email/password)
-- **Hash**: bcryptjs con salt rounds = 10
+- **Provider**: Credentials (usuario/contraseña, aprobación administrativa)
+- **Hash**: bcryptjs con salt rounds = 12
 - **Session**: Incluye `id`, `email`, `name`, `role`
 
 ### Mejores Prácticas

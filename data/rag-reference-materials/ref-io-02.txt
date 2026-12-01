@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGB Informática de Oficina | Operaciones auxiliares para la configuración y la explotación
+Caso REF-IO-02 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: El puesto ficticio requiere comprobar teclado, pantalla e inicio de sesión. Ya funcionan teclado y pantalla, pero no se ha probado la sesión.
+Actividad: ¿Qué paso falta para completar la comprobación del puesto?
+Solución del ejercicio: Falta comprobar el inicio de sesión según la lista de la práctica.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 2º CFGM Gestión Administrativa — Presencial
+Tema: Operaciones auxiliares de gestión de tesorería
+Ficha: PRUEBA-012 · Presupuesto ficticio
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: El presupuesto de aula es de 200 unidades monetarias. Se reservan 50 para material y 30 para una actividad. No se consideran intereses ni impuestos.
+Actividad: ¿Qué presupuesto queda disponible en la simulación?
+Solución del ejercicio: Quedan disponibles 120 unidades monetarias: 200 - 50 - 30 = 120.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

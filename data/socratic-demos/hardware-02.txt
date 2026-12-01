@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué diferencia hay entre los 8 GB de RAM y el SSD de 256 GB del equipo ficticio?
+Caso de aula: AULA-HW-01 tiene 8 GB de RAM y un SSD de 256 GB. Se cierra y apaga correctamente el equipo de simulación.
+Paso 1: ¿Qué diferencia esperas entre los datos de trabajo de un programa y un archivo guardado?
+Paso 2: Piensa en cerrar y apagar correctamente el equipo de simulación. ¿Qué información necesitas conservar?
+Paso 3: ¿Cambiar capacidad de almacenamiento equivale a cambiar memoria de trabajo? Razona por qué.
+Paso 4: ¿Cómo explicarías las dos capacidades del caso con un ejemplo de uso sin confundir sus funciones?

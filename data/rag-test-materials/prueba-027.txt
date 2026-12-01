@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 2º CFGS Administración y Finanzas — Presencial
+Tema: Contabilidad y fiscalidad
+Ficha: PRUEBA-027 · Registro numérico ficticio
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: La caja de una empresa inventada empieza con 100 unidades monetarias, registra un cobro de 40 y un pago de 25. Es una suma de movimientos, sin asientos ni normativa tributaria.
+Actividad: ¿Cuál es el saldo final de la caja ficticia?
+Solución del ejercicio: El saldo final es 115 unidades monetarias: 100 + 40 - 25 = 115.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

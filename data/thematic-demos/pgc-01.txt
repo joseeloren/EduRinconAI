@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Cuentas de tesorería
+Caso de aula: La empresa ficticia Aula Cuenta distingue dinero en caja y saldo bancario.
+Pregunta de práctica: ¿Qué diferencia hay entre las cuentas 570 y 572 en el PGC 2007?
+Solución del ejercicio: La cuenta 570 corresponde a Caja, euros; la 572, a Bancos e instituciones de crédito c/c vista, euros. En Aula Cuenta se registran 80 euros de efectivo en 570 y 900 euros en 572.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

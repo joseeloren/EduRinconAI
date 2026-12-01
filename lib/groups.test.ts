@@ -1,60 +1,22 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createGroup, addStudentToGroup, addTeacherToGroup, assignAssistantToGroup } from './groups';
-import { db } from '@/db';
-
-// Mock the db
-vi.mock('@/db', () => ({
-    db: {
-        insert: vi.fn(() => ({
-            values: vi.fn(() => ({
-                returning: vi.fn().mockResolvedValue([{ id: 'mock-id' }]),
-            })),
-        })),
-    },
-}));
-
-describe('Groups Management', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
+import { describe, it, expect } from 'vitest';
+import { curriculumInput } from './curriculum/input';
+const id='10000000-0000-4000-8000-000000000001';
+describe('contratos curriculares y de grupos',()=>{
+    it('rechaza fechas imposibles y campos de autorización inyectados',()=>{
+        expect(curriculumInput.safeParse({kind:'period',name:'Curso',centreId:id,startsOn:'2026-02-30',endsOn:'2026-06-30'}).success).toBe(false);
+        expect(curriculumInput.safeParse({kind:'group',name:'Grupo',courseId:id,periodId:id,centreId:id,createdById:id}).success).toBe(false);
     });
-
-    it('should create a new group', async () => {
-        const groupData = {
-            name: 'Grupo A',
-            description: 'Matemáticas de primero',
-        };
-
-        const result = await createGroup(groupData);
-
-        expect(db.insert).toHaveBeenCalled();
-        expect(result).toHaveProperty('id', 'mock-id');
+    it('no permite mover un grupo ni utilizar identificadores inválidos',()=>{
+        expect(curriculumInput.safeParse({kind:'groupState',id,courseId:id,isActive:true}).success).toBe(false);
+        expect(curriculumInput.safeParse({kind:'member',id:'invalid',userId:id}).success).toBe(false);
     });
-
-    it('should add a student to a group', async () => {
-        const groupId = 'group-1';
-        const studentId = 'student-1';
-
-        await addStudentToGroup(groupId, studentId);
-
-        expect(db.insert).toHaveBeenCalled();
+    it('exige una decisión explícita y booleana para activar un grupo',()=>{
+        expect(curriculumInput.safeParse({kind:'groupState',id,isActive:'true'}).success).toBe(false);
+        expect(curriculumInput.safeParse({kind:'groupState',id,isActive:false}).success).toBe(true);
     });
-
-    it('should add a teacher to a group', async () => {
-        const groupId = 'group-1';
-        const teacherId = 'teacher-1';
-
-        await addTeacherToGroup(groupId, teacherId);
-
-        expect(db.insert).toHaveBeenCalled();
-    });
-
-    it('should assign an assistant to a group', async () => {
-        const groupId = 'group-1';
-        const assistantId = 'assistant-1';
-        const assignedBy = 'admin-1';
-
-        await assignAssistantToGroup(groupId, assistantId, assignedBy);
-
-        expect(db.insert).toHaveBeenCalled();
+    it('acepta fechas reales, nombres acotados y operaciones de retirada',()=>{
+        expect(curriculumInput.safeParse({kind:'period',name:'2026',centreId:id,startsOn:'2026-09-01',endsOn:'2027-06-30'}).success).toBe(true);
+        expect(curriculumInput.safeParse({kind:'module',name:'a'.repeat(121),courseId:id}).success).toBe(false);
+        expect(curriculumInput.parse({kind:'member',id,userId:id,remove:true})).toMatchObject({remove:true});
     });
 });

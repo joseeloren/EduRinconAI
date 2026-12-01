@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué tarjeta ya clasificada va primero: SIM-D verde de las 09:00 o SIM-E naranja de las 09:05?
+Caso de aula: En la maqueta de aula, SIM-D llega a las 09:00 con etiqueta verde y SIM-E a las 09:05 con etiqueta naranja. Las etiquetas las ha dado el docente.
+Paso 1: ¿Qué dos criterios aparecen en el caso: la hora o la etiqueta dada por el docente?
+Paso 2: ¿Cuál de esos criterios representa la prioridad que pide comparar esta maqueta?
+Paso 3: ¿Qué ocurriría si aplicases solo la hora de llegada? Contrástalo con la regla docente.
+Paso 4: ¿Cómo justificarías tu propuesta sin recomendar tiempos de espera para una persona real?

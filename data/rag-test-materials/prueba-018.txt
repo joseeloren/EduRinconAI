@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 1º CFGS Administración y Finanzas — Presencial
+Tema: Proceso integral de la actividad comercial
+Ficha: PRUEBA-018 · Pedido ficticio sin impuestos
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Un pedido del aula contiene 4 carpetas a 3 unidades monetarias cada una y 2 cajas a 5. La regla del ejercicio es sumar cantidad por precio; no se aplican impuestos ni descuentos.
+Actividad: ¿Cuál es el importe del pedido ficticio?
+Solución del ejercicio: El importe es 22 unidades monetarias: 4 × 3 + 2 × 5 = 22.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Gestión Administrativa | Operaciones administrativas de compra-venta
+Caso REF-GA-04 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Un pedido de aula incluye tres carpetas a 4 unidades monetarias y dos cajas a 6. Se calcula importe sin impuestos ni descuentos.
+Actividad: ¿Cuál es el importe del pedido de compraventa ficticio?
+Solución del ejercicio: El importe es 24 unidades monetarias: 3 × 4 + 2 × 6 = 24.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

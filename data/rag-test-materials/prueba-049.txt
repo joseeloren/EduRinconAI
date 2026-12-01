@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 2º CFGS Administración y Finanzas — Semipresencial
+Tema: Gestión logística y comercial
+Ficha: PRUEBA-049 · Almacén ficticio
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: El almacén de aula dispone de 20 cajas; recibe 8 y entrega 6. En esta simulación no se consideran mermas ni otros movimientos.
+Actividad: ¿Cuántas cajas quedan en el almacén ficticio?
+Solución del ejercicio: Quedan 22 cajas: 20 + 8 - 6 = 22.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

@@ -28,6 +28,9 @@ export default async function EditUserPage({ params }: PageProps) {
             id: true,
             name: true,
             email: true,
+            username: true,
+            centreId: true,
+            courseId: true,
             role: true,
         },
     });

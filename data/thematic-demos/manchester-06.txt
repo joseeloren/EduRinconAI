@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Cambios durante la práctica
+Caso de aula: El docente cambia la etiqueta de SIM-F de verde a amarillo y pide conservar el registro anterior.
+Pregunta de práctica: ¿Cómo se registra el cambio docente de SIM-F de verde a amarillo en la simulación?
+Solución del ejercicio: Se añade una revisión con la hora del cambio, la etiqueta anterior verde, la nueva amarilla y la indicación del docente. No se borra el registro previo ni se interpreta el cambio como una decisión clínica del asistente.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

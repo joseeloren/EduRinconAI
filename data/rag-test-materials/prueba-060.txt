@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 2º CFGS Asistencia a la Dirección — Semipresencial
+Tema: Organización de eventos empresariales
+Ficha: PRUEBA-060 · Evento ficticio
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Se preparan 24 plazas para una simulación y se ocupan 18. La actividad consiste en calcular las plazas libres y explicar la resta; no se recogen inscripciones reales.
+Actividad: ¿Cuántas plazas quedan libres en el evento ficticio?
+Solución del ejercicio: Quedan 6 plazas libres: 24 - 18 = 6.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

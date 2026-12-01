@@ -1,0 +1,18 @@
+# Use an existing, retained application image (or an explicit immutable image id).
+ARG BASE_IMAGE=mentoria-app:0.1.67
+FROM ${BASE_IMAGE}
+USER root
+WORKDIR /app
+COPY scripts/tts/requirements-omnivoice.txt /tmp/requirements-omnivoice.txt
+# Separate environment; never replace Piper's packages or the application's runtime.
+RUN python3 -m venv /opt/omnivoice && \
+    /opt/omnivoice/bin/pip install --no-cache-dir pip==25.1.1 && \
+    /opt/omnivoice/bin/pip install --no-cache-dir torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128 && \
+    /opt/omnivoice/bin/pip install --no-cache-dir -r /tmp/requirements-omnivoice.txt && \
+    /opt/omnivoice/bin/pip freeze > /opt/omnivoice/installed-packages.txt
+COPY --chown=node:node data/omni-voices.json /app/data/omni-voices.json
+COPY --chown=node:node scripts/tts/omnivoice-service.py scripts/tts/omnivoice-install.py /app/scripts/tts/
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMNIVOICE_MODEL_DIR=/models OMNIVOICE_DEVICE=cuda:0
+USER node
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 CMD /opt/omnivoice/bin/python -c "import os,urllib.request; r=urllib.request.Request('http://127.0.0.1:8091/health',headers={'Authorization':'Bearer '+os.environ['OMNIVOICE_API_KEY']}); urllib.request.urlopen(r,timeout=3).close()"
+CMD ["/opt/omnivoice/bin/python", "scripts/tts/omnivoice-service.py"]

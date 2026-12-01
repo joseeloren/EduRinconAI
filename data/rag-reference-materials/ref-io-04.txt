@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGB Informática de Oficina | Instalación y mantenimiento de redes para transmisión de datos
+Caso REF-IO-04 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: En un simulador hay cuatro enlaces: tres pasan el comprobador y uno figura como sin continuidad. No se trabaja con instalaciones reales.
+Actividad: ¿Qué enlace requiere revisión en el simulador?
+Solución del ejercicio: Requiere revisión el enlace marcado sin continuidad; los otros tres han pasado el comprobador.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

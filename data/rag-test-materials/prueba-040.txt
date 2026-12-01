@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 1º CFGS Administración y Finanzas — Semipresencial
+Tema: Itinerario personal para la empleabilidad I
+Ficha: PRUEBA-040 · Plan personal ficticio
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Una persona inventada planifica 5 tareas de preparación y completa 3. En esta actividad solo se revisa el avance del plan; no se evalúa a una persona real ni se predice su empleabilidad.
+Actividad: ¿Cuántas tareas quedan pendientes en el plan ficticio?
+Solución del ejercicio: Quedan 2 tareas pendientes: 5 - 3 = 2.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

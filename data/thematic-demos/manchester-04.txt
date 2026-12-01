@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Urgencia y llegada
+Caso de aula: En la maqueta de aula, SIM-D llega a las 09:00 con etiqueta verde y SIM-E a las 09:05 con etiqueta naranja. Las etiquetas las ha dado el docente.
+Pregunta de práctica: ¿Qué tarjeta ya clasificada va primero: SIM-D verde de las 09:00 o SIM-E naranja de las 09:05?
+Solución del ejercicio: Se coloca primero SIM-E, con etiqueta naranja, aunque llegó después. La actividad ilustra que la urgencia preasignada puede prevalecer sobre la llegada; no autoriza tiempos de espera ni decisiones sobre pacientes.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

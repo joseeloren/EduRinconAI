@@ -1,0 +1,4 @@
+Memoria RAM: capacidad, uso y compatibilidad
+La memoria de trabajo disponible depende de la capacidad instalada y del consumo de aplicaciones y sistema. Observar el uso de RAM, los procesos y el momento del problema ayuda a contrastar una hipótesis; no basta una captura aislada para demostrar una avería.
+Los módulos tienen generación, formato y especificaciones. DDR4 y DDR5 no son intercambiables por compartir una capacidad. La placa y el procesador imponen compatibilidad y límites; se consultan los manuales antes de intervenir. El número de ranuras y su ocupación también importan.
+Si el alumno ya comprobó un dato, se utiliza para decidir una nueva observación, sin pedir de nuevo la misma comprobación ni recomendar directamente una compra. Los casos de aula pueden comparar el comportamiento de pocas aplicaciones con muchas aplicaciones abiertas, manteniendo las demás condiciones.

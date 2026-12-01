@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuánta RAM tiene el equipo ficticio con dos módulos de 4 GB?
+Caso de aula: AULA-HW-02 tiene dos módulos ficticios de 4 GB cada uno.
+Paso 1: ¿Cuántos módulos hay y qué capacidad indica cada uno, antes de hacer el cálculo?
+Paso 2: Representa cada módulo por separado. ¿Qué significa obtener la capacidad conjunta?
+Paso 3: ¿Qué operación une esas capacidades y qué unidad debería acompañar al resultado?
+Paso 4: ¿Cómo comprobarías la suma y por qué ese cálculo no demuestra compatibilidad con una placa real?

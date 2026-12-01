@@ -1,0 +1,13 @@
+# CharacterStudio tras el proxy HTTPS · 0.1.48
+
+El 22/10/2026 se reprodujo un HTTP 500 al abrir el editor privado en Isard. Next construía la URL de la reescritura con el esquema HTTPS recibido del proxy y trataba de conectar por TLS a localhost:3301, cuyo listener es HTTP. El registro mostraba EPROTO / wrong version number. No faltaban los activos del editor.
+
+La reescritura utiliza HTTP exclusivamente cuando el destino interno es localhost, 127.0.0.1 o ::1. Los destinos públicos conservan HTTPS y no se toma un destino nuevo de cabeceras reenviadas. La ruta sigue pasando por la API autenticada, aprobación y roles; no se publica public/character-studio como contenido estático. Se corrige también la misma condición en descargas heredadas privadas. No se modifican los originales ni las revisiones de avatares.
+
+Validación: 14 pruebas unitarias/UI de rutas, editor y KTX; nueve de guía; build y tipos Linux correctos. Integración Linux con dos procesos, base sintética y recursos reales del editor de solo lectura: 144 comprobaciones, incluidas cuatro de la ruta con X-Forwarded-Proto=https para anónimo, alumno, docente y administrador. Base sintética eliminada. Los dos dominios reales pasaron editor, JavaScript, manifiesto, KTX, lectura parcial y rechazo anónimo, además de login, guía, historial y operación en 0.1.48.
+
+Verificación visual en HTTPS, dentro de la ficha de creación: abrir el iframe, crear personaje Anata Male, acceder a apariencia, exportar GLB con ambos atlas a 1024. MentorIA-FP mostró «Exportación recibida» y «Archivo preparado: Anon.glb». No se validó ni añadió el archivo al catálogo, ni se guardó un asistente de prueba. Esto acredita el flujo comprobado; no todos los personajes, prendas o formatos del editor ni sus licencias.
+
+Antes del cambio se creó backup-1792628465384-9b29b479ca90 y se verificó su restauración en otra base: 53 tablas, cinco archivos, 9668 ms; destino temporal eliminado. Imagen y fuente anteriores conservadas. Se pausaron admisión e ingesta sin trabajos activos y se restauraron sus valores después. Se mantienen 240 asistentes, 791 versiones, 20 migraciones y 53 tablas. No hay cambios de esquema.
+
+La guía explica cerrar la ventana que conserve el error anterior, recargar la ficha y abrir nuevamente CharacterStudio; los pasos de procedencia, licencia y validación se mantienen. Evidencias privadas remotas en /home/isard/mentoria-production/evidence-studio-0148; captura local en .local-inference/studio-fix/characterstudio-export.png. No incluyen claves ni cookies. La aplicación y ambos dominios quedan en 0.1.48 con reinicio automático conservado.

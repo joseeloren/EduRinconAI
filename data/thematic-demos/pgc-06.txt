@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Cobro a cliente
+Caso de aula: El cliente ficticio paga por transferencia los 800 euros que debía por una venta anterior.
+Pregunta de práctica: ¿Cómo se registra el cobro ficticio de 800 euros de un cliente por transferencia?
+Solución del ejercicio: Debe: (572) Bancos, 800 euros. Haber: (430) Clientes, 800 euros. Desaparece el derecho de cobro y aumenta el banco; no se registra otra venta.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

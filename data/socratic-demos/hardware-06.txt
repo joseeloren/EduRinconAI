@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué módulo se elige para la placa ficticia LAB-P que admite solo memoria tipo A?
+Caso de aula: La ficha de la placa ficticia LAB-P acepta solo memoria tipo A; los módulos de la caja están marcados A o B. No son nombres de productos reales.
+Paso 1: ¿Qué requisito declara la ficha inventada de la placa y qué indica la etiqueta de cada módulo?
+Paso 2: Compara requisito y etiqueta sin deducir compatibilidad por la forma. ¿Qué coincidencia exigirías?
+Paso 3: ¿Cómo descartarías una opción que no cumpla la condición escrita en esta ficha de aula?
+Paso 4: ¿Qué comprobaciones adicionales harías con documentación del fabricante si el equipo fuera real?

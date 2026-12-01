@@ -1,0 +1,19 @@
+[Unit]
+Description=MentorIA-FP private vision transcription service
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/home/isard/mentoria-production
+ExecStart=/usr/bin/docker compose --env-file deploy.env -f compose.vision-ocr.yml up -d --wait --wait-timeout 480
+ExecStop=/usr/bin/docker compose --env-file deploy.env -f compose.vision-ocr.yml stop --timeout 60
+TimeoutStartSec=540
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

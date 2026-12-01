@@ -1,0 +1,2 @@
+import fs from 'node:fs';import {buildMaterials} from './test-materials.mjs';
+const output='data/rag-test-materials';fs.mkdirSync(output,{recursive:true});const rows=buildMaterials(JSON.parse(fs.readFileSync('data/mentoria-assistant-catalogue.json','utf8')));for(const row of rows)fs.writeFileSync(output+'/'+row.file,row.text);fs.writeFileSync(output+'/manifest.json',JSON.stringify(rows.map(({text,...r})=>r),null,2)+'\n');console.log('Generadas '+rows.length+' fichas sintéticas.');

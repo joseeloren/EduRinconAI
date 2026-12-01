@@ -2,19 +2,58 @@ services:
   postgres:
     image: pgvector/pgvector:pg16
     container_name: edurinconai-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: edurinconai
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d edurinconai"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  app:
+    profiles: [app]
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env.docker.local
+        required: false
+    environment:
+      NODE_ENV: production
+      BACKUP_DIR: /app/backups
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3301}:3301"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./public/models/uploads:/app/public/models/uploads
+      - ./public/character-studio:/app/public/character-studio:ro
+      - ./backups:/app/backups:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3301/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  inference:
+    profiles: [inference]
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - inference_models:/root/.ollama
+
 volumes:
   postgres_data:
+  inference_models:

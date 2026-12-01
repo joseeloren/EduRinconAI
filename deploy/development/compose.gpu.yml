@@ -1,0 +1,6 @@
+# Optional profile for the development machine. Keep the model alias and weights.
+services:
+  llm:
+    image: ${LLAMACPP_CUDA_IMAGE:?Pin the official llama.cpp CUDA image by digest}
+    gpus: all
+    command: [-m, /models/qwen2.5-coder-1.5b.gguf, --alias, mentoria-dev-qwen-coder, --host, 0.0.0.0, --port, "8080", -ngl, "99", -c, "4096", -np, "1", -t, "3", -b, "256", -ub, "128", --no-ui]

@@ -1,3 +1,4 @@
+import { chatScope } from '@/lib/auth/access';
 import { auth } from '@/auth';
 import { redirect } from '@/i18n/navigation';
 import { db } from '@/db';
@@ -22,7 +23,7 @@ export default async function ChatsHistoryPage({ params }: { params: Promise<{ l
     }
 
     const userChats = await db.query.chats.findMany({
-        where: eq(chats.userId, session.user.id),
+        where: chatScope(session.user),
         with: {
             assistant: {
                 columns: {

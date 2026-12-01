@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Cocina y Gastronomía | Procesos básicos de pastelería y repostería
+Caso REF-CG-04 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: La receta ficticia utiliza 200 g de harina para cuatro porciones. Para ocho porciones, el ejercicio mantiene las proporciones y duplica cada cantidad.
+Actividad: ¿Cuánta harina requiere la receta ficticia para ocho porciones?
+Solución del ejercicio: Requiere 400 g de harina: 200 × 2 = 400.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

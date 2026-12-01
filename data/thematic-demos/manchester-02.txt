@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Cinco niveles generales
+Caso de aula: Solo se estudian nombres y colores; no hay criterios para clasificar a pacientes.
+Pregunta de práctica: ¿Cuáles son los cinco niveles y colores generales del triaje Manchester?
+Solución del ejercicio: Los niveles generales son 1 rojo, inmediato; 2 naranja, muy urgente; 3 amarillo, urgente; 4 verde, estándar; y 5 azul, no urgente. Son categorías de prioridad, no diagnósticos. Este material no aporta discriminadores ni permite asignarlas a personas reales.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

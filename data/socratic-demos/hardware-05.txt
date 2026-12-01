@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuáles son los dispositivos de entrada y salida del puesto ficticio con teclado, ratón, monitor y altavoces?
+Caso de aula: El puesto ficticio tiene teclado, ratón, monitor y altavoces.
+Paso 1: Para cada periférico, ¿la información entra al ordenador o sale desde él hacia la persona?
+Paso 2: Piensa en una acción concreta al usar cada dispositivo. ¿Quién envía y quién recibe la información?
+Paso 3: ¿Puedes ordenar los periféricos en dos columnas usando siempre el mismo criterio funcional?
+Paso 4: ¿Cómo justificarías cada columna sin basarte solo en el aspecto físico del dispositivo?

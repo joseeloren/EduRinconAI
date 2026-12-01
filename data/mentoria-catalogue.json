@@ -1,0 +1,115 @@
+{
+    "reviewedAt": "2026-10-15",
+    "description": "Catálogo confirmado en correos de MentorIA-FP. Solo nombres académicos, sin datos de contactos ni cuerpos de correo.",
+    "centres": [
+        {
+            "name": "IES El Rincón",
+            "cycles": [
+                {
+                    "name": "Sistemas Microinformáticos y Redes (SMR)",
+                    "level": "CFGM",
+                    "modality": null,
+                    "years": [],
+                    "source": {
+                        "messageId": "1a0f264100b51a5a",
+                        "date": "2026-09-30"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "IES Mesa y López",
+            "cycles": [
+                {
+                    "name": "Gestión Administrativa",
+                    "level": "CFGM",
+                    "modality": "Presencial",
+                    "years": [
+                        1,
+                        2
+                    ],
+                    "source": {
+                        "messageId": "1a1361065af05f29",
+                        "date": "2026-10-13",
+                        "attachment": "ESPECIALIDADES Y MÓDULOS.docx"
+                    }
+                },
+                {
+                    "name": "Administración y Finanzas",
+                    "level": "CFGS",
+                    "modality": "Presencial",
+                    "years": [
+                        1,
+                        2
+                    ],
+                    "source": {
+                        "messageId": "1a1361065af05f29",
+                        "date": "2026-10-13",
+                        "attachment": "ESPECIALIDADES Y MÓDULOS.docx"
+                    }
+                },
+                {
+                    "name": "Administración y Finanzas",
+                    "level": "CFGS",
+                    "modality": "Semipresencial",
+                    "years": [
+                        1,
+                        2
+                    ],
+                    "source": {
+                        "messageId": "1a1361065af05f29",
+                        "date": "2026-10-13",
+                        "attachment": "ESPECIALIDADES Y MÓDULOS.docx"
+                    }
+                },
+                {
+                    "name": "Asistencia a la Dirección",
+                    "level": "CFGS",
+                    "modality": "Semipresencial",
+                    "years": [
+                        1,
+                        2
+                    ],
+                    "source": {
+                        "messageId": "1a1361065af05f29",
+                        "date": "2026-10-13",
+                        "attachment": "ESPECIALIDADES Y MÓDULOS.docx"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "CIFP Los Gladiolos",
+            "cycles": [
+                {
+                    "name": "Prótesis Dentales",
+                    "level": "CFGS",
+                    "modality": null,
+                    "years": [
+                        1,
+                        2
+                    ],
+                    "source": {
+                        "messageId": "1a115b7790ef4a90",
+                        "date": "2026-10-07"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "CIFP San Cristóbal",
+            "cycles": [
+                {
+                    "name": "Dirección en Cocina",
+                    "level": "CFGS",
+                    "modality": null,
+                    "years": [],
+                    "source": {
+                        "messageId": "1a103363ce901cd7",
+                        "date": "2026-10-03"
+                    }
+                }
+            ]
+        }
+    ]
+}

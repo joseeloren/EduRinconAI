@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGM Gestión Administrativa | Digitalización aplicada a los sectores productivos (Grado Medio)
+Caso REF-GA-13 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Una campaña de simulación registra 100 visitas y 10 solicitudes. Para este ejercicio, la tasa se define como solicitudes divididas entre visitas, multiplicado por 100. No son métricas de personas reales.
+Actividad: ¿Cuál es la tasa de solicitudes de la campaña ficticia?
+Solución del ejercicio: La tasa es del 10 %: 10 / 100 × 100 = 10 %.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

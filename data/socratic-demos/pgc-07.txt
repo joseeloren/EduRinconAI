@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuál es el patrimonio neto del balance ficticio con activo de 5000 y pasivo de 2000?
+Caso de aula: En un balance inventado, los activos suman 5000 euros y las deudas 2000 euros.
+Paso 1: ¿Qué representa cada término de la relación entre activo, pasivo y patrimonio neto?
+Paso 2: Escribe primero la ecuación patrimonial con palabras. ¿Qué término necesitas despejar?
+Paso 3: Sustituye los datos del caso sin calcular todavía. ¿Qué operación aísla el término buscado?
+Paso 4: Sustituye tu resultado en la ecuación original. ¿Se recupera el activo indicado?

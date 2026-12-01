@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuánto espacio libre queda en el SSD ficticio de 256 GB con 180 GB ocupados?
+Caso de aula: El SSD ficticio dispone de 256 GB de capacidad de ejercicio y 180 GB ocupados; se ignoran reservas y diferencias de unidades.
+Paso 1: ¿Qué dato expresa la capacidad total y cuál indica lo que ya está ocupado?
+Paso 2: Dibuja una barra que represente el total y marca la parte ocupada. ¿Qué parte falta por identificar?
+Paso 3: ¿Qué operación relaciona total, ocupado y libre? Escríbela antes de calcular.
+Paso 4: ¿Se recupera la capacidad total al reunir tu resultado con lo ocupado? Revisa también las unidades.

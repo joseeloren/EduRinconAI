@@ -1,0 +1,55 @@
+# Additional experimental runtime; never replaces the local GTX aliases.
+services:
+  llm:
+    image: ${LLAMACPP_IMAGE:?Pin the official image by digest}
+    restart: unless-stopped
+    gpus: all
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:8000/health]
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+      retries: 3
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./models:/models:ro
+      - ./api-key:/run/mentoria-api-key:ro
+    command:
+      - -m
+      - /models/Qwen3.5-4B-Q4_K_M.gguf
+      - --alias
+      - mentoria-rtx-qwen35-4b-q4km
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - -ngl
+      - "99"
+      - -c
+      - "102400"
+      - -np
+      - "25"
+      - -cb
+      - -fa
+      - "on"
+      - -b
+      - "2048"
+      - -ub
+      - "512"
+      - --jinja
+      - --reasoning-budget
+      - "0"
+      - --chat-template-kwargs
+      - '{"enable_thinking":false}'
+      - --api-key-file
+      - /run/mentoria-api-key
+      - --no-ui
+      - --log-disable
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

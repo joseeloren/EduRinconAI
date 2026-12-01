@@ -1,0 +1,13 @@
+# Preserve /var/lib/caddy certificate storage when installing or updating.
+mentoriafp.ieselrincon.es, a4642b4f-1d72-4a94-bc7a.6e2792ab74af.sites.escritorios.ieselrincon.es {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3301 {
+        # Next's locale middleware can build redirects from its internal listener.
+        # Keep the same public HTTPS host, leaving external destinations untouched.
+        header_down Location "^https?://(localhost|127[.]0[.]0[.]1):3301(/.*)$" "https://{http.request.host}$2"
+    }
+    handle_errors {
+        header Cache-Control "no-store"
+        respond "MentorIA-FP no está disponible temporalmente. Inténtalo más tarde." 503
+    }
+}

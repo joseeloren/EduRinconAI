@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Pago a proveedor
+Caso de aula: Aula Cuenta paga 200 euros desde su banco para cancelar parte de una deuda con un proveedor.
+Pregunta de práctica: ¿Cómo se registra el pago ficticio de 200 euros al proveedor desde el banco?
+Solución del ejercicio: Debe: (400) Proveedores, 200 euros. Haber: (572) Bancos, 200 euros. Se reduce la deuda y se reduce el saldo bancario; este pago no es una segunda compra ni un gasto nuevo.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

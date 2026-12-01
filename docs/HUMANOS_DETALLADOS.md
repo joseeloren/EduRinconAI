@@ -1,0 +1,31 @@
+# Humanos detallados de CharacterStudio
+
+Se añade un editor propio de MentorIA-FP basado únicamente en recursos gráficos de MakeHuman/CharacterCreator. La revisión fijada es `852e48f316b90a0937234886630e4fb4cdfd1f78`; `data/human-assets.json` registra tamaño y SHA-256 de cada archivo. El instalador descarga los recursos de esa revisión y verifica el inventario CC0. La licencia de los recursos se conserva en `public/character-studio/humans/LICENSE-NOTES.md`. El código GPL del editor externo no se copia, ejecuta ni integra en el cliente; se utilizan sus exportaciones CC0 y los metadatos de articulaciones y prendas.
+
+Fuentes: https://github.com/kblood/CharacterCreator/blob/852e48f316b90a0937234886630e4fb4cdfd1f78/LICENSE-NOTES.md y https://static.makehumancommunity.org/about/license.html. Los modelos originales descargados permanecen intactos y bajo la ruta autenticada de CharacterStudio, sin carga externa durante la creación.
+
+El cuerpo original contiene 36.924 triángulos antes de ocultar zonas cubiertas y añadir ropa y pelo, frente a unos pocos miles de los modelos estilizados. Incluye piel, ojos, cejas, pestañas, dientes y lengua con texturas; no se subdivide un personaje low poly para aparentar una anatomía nueva. Se elige cuerpo adulto masculino/femenino, ocho peinados, tres prendas superiores, dos pantalones y dos calzados. Cinco rasgos faciales moderados se aplican a posiciones de cuerpo y piezas. Los desplazamientos de articulaciones siguen los mismos morphs antes de recalcular los inversos de enlace.
+
+La composición conserva un esqueleto común de 53 huesos, elimina los triángulos de piel cubiertos por la combinación, fija las deformaciones en la copia, recalcula normales y une mallas con grupos de materiales. La copia exporta un solo skin y conserva UV y texturas PBR incrustadas. No conserva los 92 morphs del original, física de ropa ni animaciones faciales. Los brazos se relajan respecto a la pose de enlace y el chat utiliza las seis articulaciones de gestos. Se reconoce `spine_01` sin confundirlo con `spine_02` o `spine_03`.
+
+El límite de imágenes pasa de ocho a 16 para conservar piel, ojos, pelo y prendas sin borrar mapas. Se mantienen 10 MiB, 100.000 triángulos, 128 dibujos, 64 MiB de geometría expandida, 2048 por dimensión y 16 millones de píxeles totales. El chat utiliza antialias y DPR acotado a 1,5. Esto no certifica rendimiento de todos los dispositivos ni un ensayo con 25 navegadores.
+
+Los borradores locales están aislados por usuario, centro y asistente y separados de los del catálogo estilizado. Exportar prepara un archivo y créditos; no sube ni publica automáticamente. El guardado privado, las comprobaciones por docente/centro, el historial de asistentes y las conversaciones anteriores se conservan. Ninguna ficha existente cambia automáticamente de avatar.
+
+Pruebas de geometría en Node omiten intencionalmente la decodificación de texturas: verifican huellas, ambos cuerpos, los ocho pelos, variantes de ropa, morphs fijados, seis gestos, originales intactos y exportación/reapertura con el validador real. La exportación con texturas y la visualización se verifican aparte en navegador. Los modelos son sintéticos con texturas humanas; no son escaneos ni una garantía de fotorrealismo o ausencia de intersecciones de ropa en cualquier gesto.
+
+## Ampliación de vestuario 0.1.73
+
+Se añaden vestido, falda, chaqueta y gabardina de la misma revisión fijada. Los ocho peinados publicados por ese repositorio ya estaban instalados. El vestido ocupa la selección superior e inferior; chaqueta y gabardina solo se permiten sobre camiseta/camisa. `humanGarments` centraliza la selección y cada malla elimina sus zonas cubiertas únicamente por prendas de una capa superior. El color del abrigo es independiente. Las recetas anteriores incorporan valores por defecto sin reescribir archivos ni versiones. Se conservan los originales y no se incluye física de tela.
+
+El catálogo poligonal de Quaternius se amplía de nueve a 21 bases (11 masculinas, 10 femeninas) y de siete a 15 peinados extraíbles. Se conservan identificadores, archivos y miniaturas anteriores; las nuevas piezas mantienen autor, licencia y huella. El pantalón `Farmer_Pants` se reconoce como pieza de piernas sin renombrar el GLB fuente. Solo se incluyen las cuatro piezas elegidas; una mochila independiente del archivo fuente no se arrastra al elegir su rostro. Gafas de dos formas, pendientes y auriculares procedurales se vinculan a la cabeza y sobreviven a exportar/reabrir. No se mezclan familias ni se amplían presupuestos de seguridad.
+
+Docente y robot geométricos añaden ropa y accesorios locales. El docente ofrece tres pelos; la gorra oculta el pelo seleccionado mientras se lleva. Estas opciones se guardan en la presentación versionada con valores por defecto para el historial anterior; no requieren migración SQL.
+
+## Accesorios humanos 0.1.79
+
+El editor humano incorpora monturas redondas o rectangulares, pendientes de aro y auriculares de diadema, con tres colores independientes. Son geometrías procedurales propias; no se modifica ni sustituye ningún GLB del catálogo. Los borradores anteriores recuperan los accesorios desactivados. No hay cambios de esquema ni alteración automática de asistentes, versiones o archivos privados existentes.
+
+La composición mide piel, ojos y pelo en la copia ya deformada antes de unir las mallas. Sitúa las monturas sobre los ojos y adapta la diadema al volumen del peinado. Los grupos se vinculan al hueso `head` conservando su transformación; siguen el reposo y los gestos y sobreviven a exportar y reabrir. No requieren texturas nuevas ni otro skin. Se mantienen todos los presupuestos del validador. Las monturas no incluyen cristales refractivos y los auriculares son visuales: no cambian la fuente de voz. No hay colisiones ni simulación; revisar el ajuste girando la vista, especialmente con pelo largo o voluminoso.
+
+Las pruebas cubren ambos cuerpos, las dos monturas y ocho peinados más Sin pelo con todos los accesorios, morphs de cara, seguimiento del movimiento, exportación, reapertura y validación de geometría. La prueba de navegador comprueba además texturas, borrador y una exportación completa. El catálogo y sus huellas originales se conservan.

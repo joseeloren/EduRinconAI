@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Administración de Sistemas Informáticos en Red | Implantación de sistemas operativos
+Caso REF-ASIR-01 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: La lista de comprobación del aula exige instalar, crear una cuenta de prueba y verificar el inicio. Se han completado las dos primeras acciones.
+Actividad: ¿Qué comprobación falta en la instalación ficticia?
+Solución del ejercicio: Falta verificar el inicio con la cuenta de prueba antes de marcar la instalación como terminada.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

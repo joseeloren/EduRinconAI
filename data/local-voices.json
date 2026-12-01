@@ -1,0 +1,95 @@
+{
+  "revision": "c10ece1aade47bb51c153c893d14e5bf8e5b7117",
+  "models": [
+    {
+      "id": "es_ES-davefx-medium",
+      "folder": "es/es_ES/davefx/medium",
+      "files": {
+        "es_ES-davefx-medium.onnx": "6658b03b1a6c316ee4c265a9896abc1393353c2d9e1bca7d66c2c442e222a917",
+        "es_ES-davefx-medium.onnx.json": "0e0dda87c732f6f38771ff274a6380d9252f327dca77aa2963d5fbdf9ec54842",
+        "MODEL_CARD": "420703b5d8ea239b729f13d83f31eea9bae5fcb89447de23ebc94aa8a4768f95"
+      },
+      "license": "Dataset CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Davefx; catálogo rhasspy/piper-voices"
+    },
+    {
+      "id": "es_ES-sharvard-medium",
+      "folder": "es/es_ES/sharvard/medium",
+      "files": {
+        "es_ES-sharvard-medium.onnx": "40febfb1679c69a4505ff311dc136e121e3419a13a290ef264fdf43ddedd0fb1",
+        "es_ES-sharvard-medium.onnx.json": "7438c9b699c72b0c3388dae1b68d3f364dc66a2150fe554a1c11f03372957b2c",
+        "MODEL_CARD": "37655314d08fe8a0900abc628d3bcbee48ffbdd8fad9306b89525a0ada20fefc"
+      },
+      "license": "Dataset CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Spanish Harvard corpus, University of Edinburgh, doi:10.3109/14992027.2014.907507; modelo rhasspy/piper-voices"
+    },
+    {
+      "id": "en_GB-cori-medium",
+      "folder": "en/en_GB/cori/medium",
+      "files": {
+        "en_GB-cori-medium.onnx": "1899f98e5fb8310154f3c2973f4b8a929ba7245e722b3d3a85680b833d95f10d",
+        "en_GB-cori-medium.onnx.json": "e262c16d7f192f69d4edd6b4ef8a5915379e67495fcc402f1ab15eeb33da3d36",
+        "MODEL_CARD": "38d76dfde845837b184668f8bab1c6426ad740b1af0fcebc349037822739e536"
+      },
+      "license": "Dataset de dominio público (LibriVox)",
+      "licenseUrl": "https://librivox.org",
+      "attribution": "Cori, Bryce Beattie; grabaciones LibriVox; modelo rhasspy/piper-voices"
+    },
+    {
+      "id": "en_US-ryan-medium",
+      "folder": "en/en_US/ryan/medium",
+      "files": {
+        "en_US-ryan-medium.onnx": "abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a",
+        "en_US-ryan-medium.onnx.json": "44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d",
+        "MODEL_CARD": "3a24ae5f7aa856199f338ad9af784cda796734f397f7e1b4a1bd3c07d06945b1"
+      },
+      "license": "Dataset CC BY-NC-SA 4.0 (no comercial)",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution": "RyanSpeech, Rohola Zandie y colaboradores; modelo rhasspy/piper-voices"
+    }
+  ],
+  "voices": [
+    {
+      "id": "es_ES-davefx-medium",
+      "modelId": "es_ES-davefx-medium",
+      "name": "Davefx",
+      "language": "es-ES",
+      "gender": "male",
+      "speakerId": null
+    },
+    {
+      "id": "es_ES-sharvard-medium-male",
+      "modelId": "es_ES-sharvard-medium",
+      "name": "Sharvard M",
+      "language": "es-ES",
+      "gender": "male",
+      "speakerId": 0
+    },
+    {
+      "id": "es_ES-sharvard-medium-female",
+      "modelId": "es_ES-sharvard-medium",
+      "name": "Sharvard F",
+      "language": "es-ES",
+      "gender": "female",
+      "speakerId": 1
+    },
+    {
+      "id": "en_GB-cori-medium",
+      "modelId": "en_GB-cori-medium",
+      "name": "Cori",
+      "language": "en-GB",
+      "gender": "female",
+      "speakerId": null
+    },
+    {
+      "id": "en_US-ryan-medium",
+      "modelId": "en_US-ryan-medium",
+      "name": "Ryan",
+      "language": "en-US",
+      "gender": "male",
+      "speakerId": null
+    }
+  ]
+}

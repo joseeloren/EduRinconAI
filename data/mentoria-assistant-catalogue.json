@@ -1,0 +1,170 @@
+{
+  "description": "Borradores basados en comunicaciones de docentes. Los nombres de módulos no constituyen un corpus didáctico ni una validación docente.",
+  "retire": [
+    {
+      "id": "b2736127-70c0-4c64-8b5a-553a5e2d10b5",
+      "name": "Dr. Triaje"
+    },
+    {
+      "id": "e0da03e7-c11b-4db5-93ff-79ac7e12cbec",
+      "name": "Test"
+    },
+    {
+      "id": "05700aea-2869-48f4-9739-d33aa734a2f2",
+      "name": "Test Curso IA"
+    }
+  ],
+  "courses": [
+    {
+      "centre": "IES Mesa y López",
+      "course": "1º CFGM Gestión Administrativa — Presencial",
+      "modules": [
+        "Comunicación empresarial y atención al cliente",
+        "Operaciones administrativas de compraventa",
+        "Empresa y administración",
+        "Tratamiento informático de la información",
+        "Técnica contable",
+        "Inglés profesional",
+        "Digitalización aplicada a los sectores productivos",
+        "Itinerario personal para la empleabilidad I"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "IES Mesa y López",
+      "course": "2º CFGM Gestión Administrativa — Presencial",
+      "modules": [
+        "Operaciones administrativas de recursos humanos",
+        "Tratamiento de la documentación contable",
+        "Empresa en el aula",
+        "Operaciones auxiliares de gestión de tesorería",
+        "Sostenibilidad aplicada al sistema productivo",
+        "Itinerario personal para la empleabilidad II",
+        "Proyecto Inter modular",
+        "Módulo profesional optativo"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "IES Mesa y López",
+      "course": "1º CFGS Administración y Finanzas — Presencial",
+      "modules": [
+        "Gestión de la documentación jurídica y empresarial",
+        "Proceso integral de la actividad comercial",
+        "Comunicación y atención al cliente",
+        "Ofimática y proceso de la información",
+        "Itinerario personal para la empleabilidad I",
+        "Recursos humanos y responsabilidad social corporativa",
+        "Inglés profesional",
+        "Digitalización aplicada a los sectores productivos"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "IES Mesa y López",
+      "course": "2º CFGS Administración y Finanzas — Presencial",
+      "modules": [
+        "Gestión de recursos humanos",
+        "Gestión financiera",
+        "Contabilidad y fiscalidad",
+        "Gestión logística y comercial",
+        "Simulación empresarial",
+        "Sostenibilidad aplicada al sistema productivo",
+        "Itinerario personal para la empleabilidad II",
+        "Proyecto Inter modular de administración y finanzas"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "IES Mesa y López",
+      "course": "1º CFGS Administración y Finanzas — Semipresencial",
+      "modules": [
+        "Gestión de la documentación jurídica y empresarial",
+        "Recursos humanos y responsabilidad social corporativa",
+        "Ofimática y proceso de la información",
+        "Proceso integral de la actividad comercial",
+        "Comunicación y atención al cliente",
+        "Inglés Profesional",
+        "Digitalización aplicada a los sectores productivos",
+        "Itinerario personal para la empleabilidad I"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "IES Mesa y López",
+      "course": "2º CFGS Administración y Finanzas — Semipresencial",
+      "modules": [
+        "Contabilidad y fiscalidad",
+        "Gestión financiera",
+        "Gestión de recursos humanos",
+        "Simulación empresarial",
+        "Sostenibilidad",
+        "Proyecto Inter modular",
+        "Gestión fiscal y administrativa del trabajador autónomo",
+        "Itinerario personal para la empleabilidad II",
+        "Gestión logística y comercial"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "IES Mesa y López",
+      "course": "1º CFGS Asistencia a la Dirección — Semipresencial",
+      "modules": [
+        "Gestión de la documentación jurídica y empresarial",
+        "Recursos humanos y responsabilidad social corporativa",
+        "Ofimática y proceso de la información",
+        "Proceso integral de la actividad comercial",
+        "Comunicación y atención al cliente",
+        "Inglés Profesional",
+        "Digitalización aplicada a los sectores productivos",
+        "Itinerario personal para la empleabilidad I"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "IES Mesa y López",
+      "course": "2º CFGS Asistencia a la Dirección — Semipresencial",
+      "modules": [
+        "Protocolo empresarial",
+        "Proyecto Inter modular",
+        "Organización de eventos empresariales",
+        "Sostenibilidad",
+        "Gestión avanzada de la información",
+        "Marketing digital",
+        "Itinerario personal para la empleabilidad II",
+        "Francés"
+      ],
+      "source": "Correo 1a1361065af05f29, 13/10/2026; adjunto ESPECIALIDADES Y MÓDULOS.docx. Solo se han normalizado puntos finales y capitalización inicial."
+    },
+    {
+      "centre": "CIFP Los Gladiolos",
+      "course": "1º CFGS Prótesis Dentales",
+      "modules": [
+        "Prótesis Completas"
+      ],
+      "source": "Correo 1a115b7790ef4a90, 07/10/2026."
+    },
+    {
+      "centre": "CIFP Los Gladiolos",
+      "course": "2º CFGS Prótesis Dentales",
+      "modules": [
+        "Restauraciones y estructuras metálicas sobre prótesis fija"
+      ],
+      "source": "Correo 1a115b7790ef4a90, 07/10/2026."
+    },
+    {
+      "centre": "CIFP San Cristóbal",
+      "course": "CFGS Dirección en Cocina",
+      "modules": [
+        "Control de Aprovisionamientos de materias primas"
+      ],
+      "source": "Correo 1a103363ce901cd7, 03/10/2026. Año no confirmado."
+    },
+    {
+      "centre": "IES El Rincón",
+      "course": "CFGM Sistemas Microinformáticos y Redes (SMR)",
+      "modules": [],
+      "source": "Correo 1a0f264100b51a5a, 30/09/2026. Ciclo confirmado; módulos y año no confirmados."
+    }
+  ]
+}

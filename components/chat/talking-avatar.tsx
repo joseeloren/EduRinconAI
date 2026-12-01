@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { BRAND } from '@/lib/brand';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -135,9 +136,12 @@ export function TalkingAvatar({
                     fill
                     className={`object-cover transition-transform duration-200 ${isSpeaking ? 'animate-pulse-subtle' : ''}`}
                     onError={(e) => {
-                        // Fallback using Boring Avatars source or similar if local image fails
+                        // Use the local application icon if the selected avatar fails.
                         const target = e.target as HTMLImageElement;
-                        target.src = `https://source.boringavatars.com/beam/120/EduRinconAI?colors=264653,2a9d8f,e9c46a,f4a261,e76f51`;
+                        if (!target.src.endsWith(BRAND.icon)) {
+                            target.srcset = '';
+                            target.src = BRAND.icon;
+                        }
                     }}
                 />
 

@@ -1,0 +1,18 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+backups
+logs
+coverage
+tmp-research
+docs/api
+*.log
+*.tsbuildinfo
+public/models/uploads
+public/character-studio
+
+# Private native runtimes, model weights, API keys and local test evidence
+.local-inference

@@ -1,27 +1,32 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from "next/font/google";
+import { BRAND } from '@/lib/brand';
+import localFont from 'next/font/local';
 import '../globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 
-const geistSans = Geist({
+const geistSans = localFont({
     variable: "--font-geist-sans",
-    subsets: ["latin"],
+    src: '../fonts/Geist-latin.woff2',
+    weight: '100 900',
+    display: 'swap',
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
     variable: "--font-geist-mono",
-    subsets: ["latin"],
+    src: '../fonts/GeistMono-latin.woff2',
+    weight: '100 900',
+    display: 'swap',
 });
 
 export const metadata: Metadata = {
-    title: "MentorAI",
-    description: "Sistema de asistentes educativos con IA",
+    title: BRAND.name,
+    description: BRAND.description,
     icons: {
-        icon: '/logo-mentorai.png',
-        shortcut: '/logo-mentorai.png',
-        apple: '/logo-mentorai.png',
+        icon: BRAND.icon,
+        shortcut: BRAND.icon,
+        apple: BRAND.icon,
     },
 };
 

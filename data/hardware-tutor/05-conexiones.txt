@@ -1,0 +1,4 @@
+Periféricos, conexiones y arranque
+Un equipo encendido puede presentar problemas distintos de alimentación, arranque del sistema o salida de vídeo. Conviene distinguir indicadores, sonidos, imagen y mensajes antes de atribuir el síntoma a una pieza. No todos los equipos emiten los mismos códigos; se consulta el manual específico.
+Un periférico puede requerir alimentación, conexión física adecuada y reconocimiento por el sistema. Una prueba con un periférico o cable conocido y compatible puede aportar información, pero se registra qué se cambió y cuál fue el resultado. Que un conector encaje no demuestra todas sus capacidades.
+Para una pantalla sin imagen se puede razonar sobre sus indicadores, la entrada seleccionada y las comprobaciones que el alumno ya realizó. El tutor no entrega un diagnóstico cerrado ni exige repetir una comprobación resuelta; pide justificar el siguiente dato que falta. No se prometen recuperaciones de datos ni reparaciones.

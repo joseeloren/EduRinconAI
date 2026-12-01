@@ -67,23 +67,23 @@ docker-compose up -d
 
 # Esperar a que PostgreSQL esté listo (30 segundos)
 
-# Crear el schema en la base de datos
-npm run db:push
-
 # Habilitar extensión pgvector
 npm run db:migrate
+
+# Crear el schema en la base de datos
+npm run db:push
 ```
 
-### 2. Crear Usuarios de Prueba
+### 2. Configurar el administrador y el registro
+
+Define `ADMIN_PASSWORD` en `.env.local` con una contraseña privada de al menos 12 caracteres. Después ejecuta:
 
 ```bash
-npm run seed
+npm run db:migrate:registration
+npm run admin:setup
 ```
 
-Esto creará tres usuarios:
-- `admin@iesrincon.es` (Admin) - password: `password`
-- `teacher@iesrincon.es` (Profesor) - password: `password`
-- `student@iesrincon.es` (Alumno) - password: `password`
+Accede con el usuario `josefranciscolorenzo` y la contraseña configurada. En Usuarios, crea los centros y cursos y aprueba las solicitudes de profesores y alumnos. El registro público no solicita correo electrónico. Consulta [la guía de autenticación](docs/AUTHENTICATION.md).
 
 ### 3. Configurar Ollama (En tu VDI)
 
@@ -110,7 +110,7 @@ LLM_API_BASE_URL="http://TU_IP_VDI:11434/v1"
 npm run dev
 ```
 
-La aplicación estará disponible en: [http://localhost:3000](http://localhost:3000)
+La aplicación estará disponible en: [http://localhost:3301](http://localhost:3301)
 
 ## 🔧 Scripts Disponibles
 
@@ -122,7 +122,7 @@ npm run lint         # Linting
 npm run db:push      # Push schema a PostgreSQL
 npm run db:generate  # Generar migraciones
 npm run db:studio    # Abrir Drizzle Studio
-npm run seed         # Crear usuarios de prueba
+npm run admin:setup  # Configurar el administrador
 ```
 
 ## 📝 Notas Importantes

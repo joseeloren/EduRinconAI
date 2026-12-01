@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué diferencia hay entre las cuentas 570 y 572 en el PGC 2007?
+Caso de aula: La empresa ficticia Aula Cuenta distingue dinero en caja y saldo bancario.
+Paso 1: ¿Qué diferencia ves entre guardar dinero físico y mantenerlo en una cuenta bancaria?
+Paso 2: Piensa en el medio de cobro de cada operación. ¿Dónde consultarías la denominación de cada cuenta?
+Paso 3: ¿Qué criterio usarías para separar efectivo y saldo disponible por transferencia?
+Paso 4: ¿Cómo justificarías tu elección sin confundir una cuenta de tesorería con un ingreso?

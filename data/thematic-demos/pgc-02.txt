@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Compra al contado
+Caso de aula: Aula Cuenta compra mercaderías por 300 euros y paga desde caja. El ejercicio omite IVA.
+Pregunta de práctica: ¿Cómo se registra la compra ficticia de mercaderías por 300 euros pagada desde caja?
+Solución del ejercicio: Debe: (600) Compras de mercaderías, 300 euros. Haber: (570) Caja, euros, 300 euros. Total Debe = total Haber = 300 euros; disminuye el efectivo. Se omite IVA solo para esta práctica.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

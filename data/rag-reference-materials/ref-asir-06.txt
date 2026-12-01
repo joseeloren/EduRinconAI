@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Administración de Sistemas Informáticos en Red | Administración de sistemas operativos
+Caso REF-ASIR-06 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: En la simulación, el grupo Lectura solo consulta y el grupo Edición puede modificar. La cuenta aula pertenece únicamente a Lectura.
+Actividad: ¿Puede modificar archivos la cuenta aula en esta simulación?
+Solución del ejercicio: No. La cuenta aula solo pertenece a Lectura y tiene permiso de consulta, no de modificación.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.

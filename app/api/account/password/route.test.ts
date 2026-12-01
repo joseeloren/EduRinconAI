@@ -1,0 +1,17 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+const state=vi.hoisted(()=>({session:null as any,change:vi.fn()}));
+vi.mock('@/auth',()=>({passwordChangeSession:async()=>state.session}));
+vi.mock('@/lib/auth/change-password',async original=>({...await original<typeof import('@/lib/auth/change-password')>(),changeOwnPassword:state.change}));
+vi.mock('@/db',()=>({client:vi.fn()}));
+import {POST} from './route';
+import {PasswordChangeError} from '@/lib/auth/change-password';
+const call=(body:unknown,origin='https://school.invalid')=>POST(new Request('https://school.invalid/api/account/password',{method:'POST',headers:{origin,host:'school.invalid'},body:JSON.stringify(body)}));
+const input={currentPassword:'current-secret',newPassword:'different-secret'};
+beforeEach(()=>{vi.clearAllMocks();state.session={user:{id:'own-id',role:'STUDENT'}};state.change.mockResolvedValue(undefined);});
+it('requires a session',async()=>{state.session=null;expect((await call(input)).status).toBe(401);expect(state.change).not.toHaveBeenCalled();});
+it('rejects cross-origin and missing origins',async()=>{expect((await call(input,'https://other.invalid')).status).toBe(403);expect((await call(input,'')).status).toBe(403);expect(state.change).not.toHaveBeenCalled();});
+it.each(['STUDENT','TEACHER','ADMIN'])('changes only the authenticated %s account',async role=>{state.session.user.role=role;const response=await call(input);expect(response.status).toBe(200);expect(response.headers.get('cache-control')).toBe('no-store');expect(state.change).toHaveBeenCalledWith('own-id',input);});
+it.each([{...input,id:'victim-id'},{...input,newPassword:'short'},{...input,newPassword:input.currentPassword},{...input,newPassword:'é'.repeat(37)}])('rejects invalid inputs or a supplied target',async body=>{expect((await call(body)).status).toBe(400);expect(state.change).not.toHaveBeenCalled();});
+it('returns rate limits without exposing credentials',async()=>{state.change.mockRejectedValue(new PasswordChangeError(429,'Espera 15 minutos.'));const response=await call(input);expect(response.status).toBe(429);expect(await response.text()).not.toContain(input.currentPassword);});
+it('does not expose internal errors',async()=>{state.change.mockRejectedValue(new Error('private database details'));const response=await call(input);expect(response.status).toBe(503);expect(await response.text()).not.toContain('private');});
+it('allows a restricted student to complete the mandatory password change',async()=>{state.session.user.mustChangePassword=true;expect((await call(input)).status).toBe(200);expect(state.change).toHaveBeenCalledWith('own-id',input);});

@@ -1,0 +1,14 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+const state=vi.hoisted(()=>({user:{id:'owner',role:'TEACHER'} as any,owner:vi.fn(),synthesize:vi.fn()}));
+vi.mock('@/auth',()=>({auth:async()=>({user:state.user})}));
+vi.mock('@/lib/tts/personal-store',()=>({currentVoiceOwner:(...a:any[])=>state.owner(...a)}));
+vi.mock('@/lib/tts/preview-server',()=>({previewSpeech:(...a:any[])=>state.synthesize(...a)}));
+vi.mock('@/lib/tts/server',()=>({VoiceError:class extends Error{status=503;}}));
+import {POST} from '@/app/api/voice/preview/route';
+import {PersonalVoiceError} from './personal-config';
+const valid={source:'piper',voiceId:'',rate:1,centreId:null};
+const request=(body:any=valid,origin='https://local.test')=>new Request('https://local.test/api/voice/preview',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+beforeEach(()=>{vi.clearAllMocks();state.user={id:'owner',role:'TEACHER'};state.owner.mockResolvedValue(state.user);state.synthesize.mockResolvedValue(Buffer.from('wave'));});
+it('exige sesión, origen y docente/administrador vigente antes de sintetizar',async()=>{state.user=null;expect((await POST(request())).status).toBe(401);state.user={id:'owner'};expect((await POST(request(valid,'https://foreign.invalid'))).status).toBe(403);state.owner.mockRejectedValue(new PersonalVoiceError(403,'Solo docentes'));expect((await POST(request())).status).toBe(403);expect(state.synthesize).not.toHaveBeenCalled();});
+it('no admite texto libre, referencias, rutas ni parámetros extra del navegador',async()=>{for(const body of [{...valid,text:'Inventado'},{...valid,reference:{audio:'private'}},{...valid,path:'/model'},{...valid,rate:4},{...valid,source:'browser'}])expect((await POST(request(body))).status).toBe(400);expect(state.synthesize).not.toHaveBeenCalled();});
+it('WAV de prueba es privado y no cacheable, sin crear asistentes ni conversaciones',async()=>{const response=await POST(request());expect(response.status).toBe(200);expect(response.headers.get('content-type')).toBe('audio/wav');expect(response.headers.get('cache-control')).toBe('private, no-store');expect(state.synthesize).toHaveBeenCalledWith(state.user,valid,expect.any(AbortSignal));});

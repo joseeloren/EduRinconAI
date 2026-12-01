@@ -1,0 +1,12 @@
+# Temporary public endpoint until the application and data are migrated.
+# Preserve Caddy's certificate storage; never proxy the public site to an LLM API.
+a4642b4f-1d72-4a94-bc7a.6e2792ab74af.sites.escritorios.ieselrincon.es {
+    header {
+        Content-Type "text/html; charset=utf-8"
+        Cache-Control "no-store"
+        X-Content-Type-Options "nosniff"
+        Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+        Retry-After "3600"
+    }
+    respond "<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content=width=device-width,initial-scale=1><title>MentorIA-FP · En preparación</title><main><h1>MentorIA-FP</h1><h2>Servicio en preparación</h2><p>La aplicación todavía no está disponible en esta dirección. Inténtalo más tarde.</p></main></html>" 503
+}

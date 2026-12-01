@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Auditoría del registro ficticio
+Caso de aula: El registro del aula guarda código de tarjeta, hora, etiqueta dada por el docente, motivo de revisión y responsable de la práctica.
+Pregunta de práctica: ¿Qué datos se anotan en el registro de tarjetas de la simulación Manchester?
+Solución del ejercicio: Se anotan código ficticio, hora, etiqueta proporcionada por el docente, motivo de revisión y responsable de la práctica. No se escriben nombres, historias clínicas, teléfonos ni datos de pacientes reales.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

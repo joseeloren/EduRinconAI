@@ -1,0 +1,8 @@
+'use client';
+import {DismissibleError} from './dismissible-error';
+import {useState} from 'react';
+export function OcrObservation({url}:{url:string}){
+ const [data,setData]=useState<any>(null),[error,setError]=useState('');
+ if(!url.startsWith('/api/chat/'))return null;
+ return <details onToggle={e=>{if(e.currentTarget.open&&!data)void fetch(url+'?ocr=1',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('OCR no disponible');setData(await r.json());}).catch(e=>setError(e.message));}} className="text-xs"><summary>Adjunto privado: OCR o visión · no es una fuente documental</summary>{error&&<DismissibleError onClose={()=>setError('')}>{error}</DismissibleError>}{data?.ocr.mode==='vision'&&<p>Imagen enviada al modelo visual de la conversación. No se calculó OCR; consulta la respuesta y su versión fijada.</p>}{data&&data.ocr.mode!=='vision'&&<>{data.ocr.visual&&<div className="space-y-1"><p className="font-semibold">Observación visual automática · puede contener errores</p><p className="whitespace-pre-wrap">{data.ocr.visual.description||'No se distinguen detalles visuales útiles.'}</p>{data.ocr.visual.uncertainties&&<p className="whitespace-pre-wrap">Incertidumbres: {data.ocr.visual.uncertainties}</p>}</div>}<p>{data.ocr.confidence===null?'Modelo visual sin índice de confianza ni regiones por palabra':'Índice OCR '+Math.round(data.ocr.confidence)+'/100'} · {data.ocr.engine} · página 1 · región 0,0,{data.width},{data.height}</p><pre className="max-h-48 overflow-auto whitespace-pre-wrap">{data.ocr.text||'Sin texto legible; consulta la observación visual si está disponible.'}</pre><p className="break-all">SHA-256 original: {data.originalHash}</p></>}</details>;
+}

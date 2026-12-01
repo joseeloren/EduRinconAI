@@ -1,0 +1,19 @@
+# Referencias personales de OmniVoice
+
+La ficha incluye «Escuchar voz seleccionada» para probar una frase fija antes de guardar, con la voz y velocidad del formulario. Navegador utiliza Web Speech; Piper/OmniVoice utilizan POST /api/voice/preview. No se crean asistentes, versiones, chats ni mensajes. La muestra generada es transitoria, privada y no cacheable. Cambiar selección o salir cancela y revoca el audio; si autoplay se bloquea, Reproducir muestra reutiliza el WAV generado.
+
+La ruta de preescucha exige docente/administrador aprobado, mismo origen y JSON estricto de fuente, voz, centro y velocidad; rechaza texto libre y referencias aportadas por el cliente. Las voces personales se autorizan por propietario/centro/retirada antes, durante y después del turno. Comparte la cola VOICE y el límite por usuario con el chat. `--voice-preview` en el ensayo de inferencia comprueba motores reales en una base desechable y ausencia de cambios en asistentes/chats.
+
+La ficha de creación/edición incluye grabación con MediaRecorder y subida de audio. No se abre el micrófono hasta una acción explícita; los tracks se cierran al terminar, cambiar de centro o desmontar, incluso con permisos pendientes. Solo se guarda al confirmar la voz propia y pulsar Guardar. No se cambia la configuración del asistente automáticamente.
+
+`POST /api/personal-voices` exige sesión docente/administrador vigente, mismo origen, multipart con campos únicos, archivo ≤10 MiB y consentimiento `own-voice-v1`. Nombre 1–100 caracteres, transcripción exacta 10–2.000, idioma es/en. El centro debe pertenecer al docente; administración elige un centro o ámbito sin centro. El límite es 20 referencias por propietario, incluidas las retiradas; los nombres no se reutilizan.
+
+La migración `0020_personal_voices.sql` guarda WAV PCM mono 24 kHz de 3–30 segundos, SHA-256, transcripción y autorización en bytea privado. ffmpeg convierte por stdin/stdout con protocolo pipe, sin rutas, red ni ficheros temporales, plazo de 15 s y salida acotada. Bloqueo asesor PostgreSQL global no bloqueante limita las conversiones a una entre procesos. Se descartan metadatos y se rechazan silencio/saturación excesiva. No hay ASR ni verificación de identidad.
+
+GET de biblioteca entrega solo metadatos propios. GET de referencia requiere propietario aprobado y centro vigente; ni alumnado ni otros docentes ni administración pueden escuchar muestras ajenas. Las respuestas llevan private/no-store y nosniff; el audio original nunca entra en public. DELETE retira definitivamente, sin borrar evidencia: las referencias y nombres son inmutables por trigger y se conservan en copias privadas de PostgreSQL. No hay borrado físico desde la interfaz.
+
+Una selección nueva exige referencia propia, activa y del centro del asistente, además de OmniVoice preparado. El nombre guardado procede de DB, no del cliente. Cada versión fija `voiceId=personal:UUID` y `voiceName`; editar o restaurar conserva versiones/chats anteriores. Las versiones históricas pueden mantenerse pero una voz retirada no se sintetiza.
+
+La API pública de síntesis no acepta audio, rutas, voz ni texto libre: resuelve referencia desde la versión del chat propio y únicamente para respuestas guardadas. Revalida acceso, centro del propietario y retirada durante cola, síntesis y antes de devolver WAV. El servicio autenticado en 127.0.0.1 recibe una referencia canónica acotada, verifica SHA y usa `ref_audio=(tensor,24000)` y `ref_text` sin descargar modelos de transcripción. Se conserva Piper.
+
+Pruebas: Vitest para WAV, UI con micrófono simulado, permisos y transporte; Python para protocolo autenticado; `node scripts/test-inference-integration.mjs --voice --personal-voices` en imagen compilada y DB desechable con Piper/OmniVoice reales. La referencia de integración es audio artificial de Piper. No se certifican identidad/parecido, calidad por oyentes ni capacidad 25 alumnos de OmniVoice. Pesos CC-BY-NC; español experimental.

@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿En qué orden se colocan las tarjetas ficticias SIM-A verde, SIM-B naranja y SIM-C amarillo?
+Caso de aula: El docente entrega las tarjetas ficticias SIM-A verde, SIM-B naranja y SIM-C amarillo. No representan pacientes.
+Paso 1: ¿Qué etiquetas ha asignado ya el docente a las tarjetas, sin interpretar síntomas?
+Paso 2: Consulta la escala de prioridad de la actividad. ¿Qué criterio usarías para compararlas?
+Paso 3: Compara primero dos tarjetas y después incorpora la tercera. ¿Puedes justificar cada comparación?
+Paso 4: ¿El orden propuesto depende de las etiquetas dadas y evita convertir tarjetas en pacientes reales?

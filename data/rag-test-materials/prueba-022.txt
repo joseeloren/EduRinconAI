@@ -1,0 +1,10 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+IES Mesa y López | 1º CFGS Administración y Finanzas — Presencial
+Tema: Recursos humanos y responsabilidad social corporativa
+Ficha: PRUEBA-022 · Planificación ficticia
+Finalidad: probar búsqueda documental y citas. No es temario oficial ni material validado por docentes. Todos los casos y datos son inventados.
+Caso: Un equipo de aula tiene tres personas ficticias, con 2 horas disponibles cada una. La regla del ejercicio es sumar las disponibilidades; no representa un contrato ni una jornada laboral real.
+Actividad: ¿Cuántas horas disponibles tiene el equipo ficticio?
+Solución del ejercicio: El equipo tiene 6 horas disponibles: 2 + 2 + 2 = 6.
+Autoevaluación: identifica los datos, explica la operación y contrasta tu resultado con la solución. Si no coincide, revisa cada paso.
+Límite: este caso no autoriza decisiones profesionales, clínicas, fiscales o académicas reales.

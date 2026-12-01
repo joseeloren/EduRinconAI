@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Cuántas tarjetas rojas y naranjas hay en el inventario ficticio de doce tarjetas?
+Caso de aula: Un lote inventado contiene 12 tarjetas: 2 rojas, 3 naranjas, 4 amarillas, 2 verdes y 1 azul.
+Paso 1: ¿Qué dos grupos de tarjetas pide contar el ejercicio y qué datos proporciona?
+Paso 2: Separa los grupos solicitados del resto del inventario. ¿Qué cantidades usarías?
+Paso 3: ¿Qué operación reúne esos grupos sin contar dos veces una tarjeta? Escríbela sin resolverla.
+Paso 4: ¿Cómo comprobarías tu resultado frente al total del lote sin interpretar demanda clínica?

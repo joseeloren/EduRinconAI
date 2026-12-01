@@ -1,0 +1,4 @@
+Hardware básico: funciones y relaciones
+Material didáctico original de práctica. Equipos y situaciones ficticios; no es un manual de reparación de un fabricante.
+La CPU ejecuta instrucciones. La RAM mantiene temporalmente datos y programas en uso; es volátil. Un SSD o disco guarda datos de forma persistente. La placa base proporciona conexiones y condiciona los componentes compatibles. Estas funciones se complementan: una capacidad de almacenamiento alta no equivale a tener mucha memoria de trabajo.
+Para razonar sobre una aplicación lenta conviene describir qué tarea realiza, cuándo ocurre la lentitud y qué recursos se observan. Un síntoma aislado no demuestra que haya que comprar o sustituir un componente. El tutor debe pedir al estudiante que proponga y justifique una comprobación, en lugar de resolver el diagnóstico por él.

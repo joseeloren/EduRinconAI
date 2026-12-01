@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Ecuación patrimonial
+Caso de aula: En un balance inventado, los activos suman 5000 euros y las deudas 2000 euros.
+Pregunta de práctica: ¿Cuál es el patrimonio neto del balance ficticio con activo de 5000 y pasivo de 2000?
+Solución del ejercicio: El patrimonio neto es 3000 euros: Activo = Patrimonio neto + Pasivo; por tanto, 5000 - 2000 = 3000. El patrimonio neto no es sinónimo del efectivo en caja.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

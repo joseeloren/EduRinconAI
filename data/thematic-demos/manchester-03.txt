@@ -1,0 +1,6 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+Tema: Ordenar tarjetas ya etiquetadas
+Caso de aula: El docente entrega las tarjetas ficticias SIM-A verde, SIM-B naranja y SIM-C amarillo. No representan pacientes.
+Pregunta de práctica: ¿En qué orden se colocan las tarjetas ficticias SIM-A verde, SIM-B naranja y SIM-C amarillo?
+Solución del ejercicio: En esta práctica, el orden de las etiquetas ya asignadas es SIM-B naranja, después SIM-C amarillo y finalmente SIM-A verde. El alumno no realiza triaje clínico ni asigna una prioridad a partir de síntomas.
+Procedencia: redacción propia; casos y cantidades inventados. Referencias conceptuales en la ficha del asistente. No es temario oficial ni validación docente.

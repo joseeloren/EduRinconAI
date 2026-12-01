@@ -1,0 +1,7 @@
+MENTORIA_SOCRATIC_V1
+Pregunta: ¿Qué asiento corresponde a la venta ficticia de mercaderías por 800 euros a crédito?
+Caso de aula: Aula Cuenta vende mercaderías por 800 euros a crédito. No se estudian IVA ni coste de existencias.
+Paso 1: ¿La venta ha producido un cobro inmediato o un derecho de cobro pendiente?
+Paso 2: Separa el reconocimiento de la venta y el momento del cobro. ¿Qué existe ahora?
+Paso 3: ¿Qué cuentas del cuadro del PGC consultarías para el ingreso y el derecho frente al cliente?
+Paso 4: ¿El asiento que propones evita inventar dinero en el banco y mantiene la igualdad?

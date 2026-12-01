@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import {BlockedMarkdownImage} from '@/lib/vision/markdown';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -15,6 +16,8 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+                // Attachments use their own protected viewer. Generated Markdown must not load remote beacons.
+                img: BlockedMarkdownImage,
                 code({ node, inline, className, children, ...props }: any) {
                     const match = /language-(\w+)/.exec(className || '');
                     return !inline && match ? (

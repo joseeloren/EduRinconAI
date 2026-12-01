@@ -1,0 +1,9 @@
+MATERIAL SINTÉTICO DE PRUEBA · MentorIA-FP
+PRUEBA · CFGS Desarrollo de Aplicaciones Multiplataforma | Programación de servicios y procesos
+Caso REF-DAM-09 · módulo
+No es temario oficial ni actividad validada por docentes. Datos y reglas de aula inventados; sin adscripción a un centro real ni a primero o segundo.
+Caso: Dos procesos del ejercicio leen contador=0 antes de escribir. Cada uno escribe 1 usando su lectura antigua y no hay exclusión mutua.
+Actividad: ¿Qué valor final puede quedar en este caso de actualización perdida?
+Solución del ejercicio: Puede quedar 1 en lugar de 2: ambos procesos escriben el mismo incremento calculado sobre 0.
+Comprobación: explica el resultado con los datos del caso y contrástalo con la solución.
+Límite: ejemplo breve, no programación completa ni guía de decisiones profesionales. La optativa depende de la comunidad y del centro.
